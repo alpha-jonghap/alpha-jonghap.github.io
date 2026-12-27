@@ -1433,7 +1433,7 @@
         </div>
         <div class="chips" id="chipsHome" role="group" aria-label="카테고리"></div>
         <div class="grid-bar">
-          <span class="count-label" id="countHome">총 <b>10</b>개</span>
+          <span class="count-label" id="countHome">전체 상품</span>
           <span class="sort-wrap">
             <select id="sortHome" aria-label="정렬">
               <option value="reco">추천순</option>
@@ -1461,7 +1461,7 @@
       </div>
       <div class="chips" id="chipsCat" role="group" aria-label="카테고리"></div>
       <div class="grid-bar">
-        <span class="count-label" id="countCat">총 <b>10</b>개</span>
+        <span class="count-label" id="countCat">상품 목록</span>
         <span class="sort-wrap">
           <select id="sortCat" aria-label="정렬">
             <option value="reco">추천순</option>
@@ -1497,7 +1497,7 @@
         <button class="quick-word" type="button" data-word="안전">안전</button>
       </div>
       <div class="grid-bar">
-        <span class="count-label" id="countSearch">총 <b>10</b>개</span>
+        <span class="count-label" id="countSearch">검색 결과</span>
       </div>
       <div class="grid" id="gridSearch"></div>
       <div class="empty" id="searchEmpty" hidden><strong>검색 결과가 없어요.</strong>다른 단어로 검색하거나 카톡으로 문의해 주세요.</div>
@@ -1581,7 +1581,7 @@
       </div>
       <div class="chips" id="chipsCatalog" role="group" aria-label="카테고리"></div>
       <div class="grid-bar">
-        <span class="count-label" id="countCatalog">총 <b>10</b>개</span>
+        <span class="count-label" id="countCatalog">상품 목록</span>
         <span class="catalog-tools">
           <button class="sec-hint-btn" id="featHintCatalog" type="button">상품 터치 → 수량별 단가</button>
           <span class="sort-wrap">
@@ -1976,7 +1976,7 @@
         <div class="total-row quote-total"><span>예상 합계 <small>VAT 포함</small></span><strong id="quoteTotal">0원</strong></div>
         <p class="fine">모든 금액은 부가세·배송비 포함 단가이며, 관내(안양·과천·군포·의왕) 무료 직배송입니다. 견적서 유효기간 7~14일 (발송일 기준).</p>
         <div class="quote-cta">
-          <a class="quote-main" id="quoteFormBtn" href="https://docs.google.com/forms/d/e/1FAIpQLSeFmGY9Hq1h0JjIMcy70H1xN8fhnwcRCnOXtNkGs8KBlh0yYg/viewform">정식 견적서 신청하기</a>
+          <a class="quote-main" id="quoteFormBtn" href="https://docs.google.com/forms/d/e/1FAIpQLSdKto6-hDjX_6rK9Ln0iMf8nOWEfqm7rWgGG4APQA6uoLYGsQ/viewform">정식 견적서 신청하기</a>
           <p class="quote-main-note">포장·스티커·하역까지 한 번에 선택 · 누르면 자동 복사</p>
           <a class="quote-sub-link" id="quoteKakaoLink" href="https://pf.kakao.com/_EwFxhn/chat">사진 첨부·궁금한 점만 카톡으로 묻기 ›</a>
           <details class="quote-more" id="quoteMore">
@@ -2695,7 +2695,6 @@
   function renderHome() {
     renderChips($("chipsHome"), state.homeCat);
     var list = sortList(PRODUCTS.filter(function (p) { return matchesFilter(p, state.homeCat); }), state.sortHome);
-    $("countHome").innerHTML = "총 <b>" + list.length + "</b>개";
     $("gridHome").innerHTML = list.map(cardHtml).join("");
     $("sortHome").value = state.sortHome;
   }
@@ -2703,7 +2702,6 @@
   function renderCatalog() {
     renderChips($("chipsCatalog"), state.catalogCat);
     var list = sortList(PRODUCTS.filter(function (p) { return matchesFilter(p, state.catalogCat); }), state.sortCatalog);
-    $("countCatalog").innerHTML = "총 <b>" + list.length + "</b>개";
     $("gridCatalog").innerHTML = list.map(cardHtml).join("");
     $("catalogEmpty").hidden = list.length > 0;
     $("sortCatalog").value = state.sortCatalog;
@@ -2729,7 +2727,6 @@
     $("catDesc").textContent = desc;
     renderChips($("chipsCat"), CHIPS.indexOf(f) >= 0 ? f : "");
     var list = sortList(PRODUCTS.filter(function (p) { return matchesFilter(p, f); }), state.sortCat);
-    $("countCat").innerHTML = "총 <b>" + list.length + "</b>개";
     $("gridCat").innerHTML = list.map(cardHtml).join("");
     $("catEmpty").hidden = list.length > 0;
     $("sortCat").value = state.sortCat;
@@ -2738,7 +2735,6 @@
   function renderSearch() {
     var q = state.search || "";
     var list = sortList(PRODUCTS.filter(function (p) { return matchesSearch(p, q); }), "reco");
-    $("countSearch").innerHTML = "총 <b>" + list.length + "</b>개";
     $("gridSearch").innerHTML = list.map(cardHtml).join("");
     $("searchEmpty").hidden = list.length > 0 || !q;
   }
@@ -2934,7 +2930,6 @@
     }
     var list = homeSearchList(q);
     $("homeResultsTitle").textContent = "‘" + q + "’ 검색 결과";
-    $("homeResultsCount").innerHTML = "총 <b>" + list.length + "</b>개";
     $("gridHomeSearch").innerHTML = list.map(cardHtml).join("");
     if (!list.length) {
       state.homeMissOpen = true;

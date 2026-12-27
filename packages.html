@@ -1324,7 +1324,7 @@
       <section id="allProducts" aria-label="인기 패키지 상품">
         <div class="chips" id="chipsHome" role="group" aria-label="카테고리"></div>
         <div class="grid-bar">
-          <span class="count-label" id="countHome">총 <b>10</b>개</span>
+          <span class="count-label" id="countHome">전체 상품</span>
           <span class="grid-bar-right">
             <button class="sec-hint-btn" id="featHintBtn" type="button">수량별 단가</button>
             <span class="sort-wrap">
@@ -1355,7 +1355,7 @@
       </div>
       <div class="chips" id="chipsCat" role="group" aria-label="카테고리"></div>
       <div class="grid-bar">
-        <span class="count-label" id="countCat">총 <b>10</b>개</span>
+        <span class="count-label" id="countCat">상품 목록</span>
         <span class="sort-wrap">
           <select id="sortCat" aria-label="정렬">
             <option value="reco">추천순</option>
@@ -1391,7 +1391,7 @@
         <button class="quick-word" type="button" data-word="안전">안전</button>
       </div>
       <div class="grid-bar">
-        <span class="count-label" id="countSearch">총 <b>10</b>개</span>
+        <span class="count-label" id="countSearch">검색 결과</span>
       </div>
       <div class="grid" id="gridSearch"></div>
       <div class="empty" id="searchEmpty" hidden><strong>검색 결과가 없어요.</strong>다른 단어로 검색하거나 카톡으로 문의해 주세요.</div>
@@ -1475,7 +1475,7 @@
       </div>
       <div class="chips" id="chipsCatalog" role="group" aria-label="카테고리"></div>
       <div class="grid-bar">
-        <span class="count-label" id="countCatalog">총 <b>10</b>개</span>
+        <span class="count-label" id="countCatalog">상품 목록</span>
         <span class="catalog-tools">
           <button class="sec-hint-btn" id="featHintCatalog" type="button">상품 터치 → 수량별 단가</button>
           <span class="sort-wrap">
@@ -2585,7 +2585,6 @@
   function renderHome() {
     renderChips($("chipsHome"), state.homeCat);
     var list = sortList(PRODUCTS.filter(function (p) { return matchesFilter(p, state.homeCat); }), state.sortHome);
-    $("countHome").innerHTML = "총 <b>" + list.length + "</b>개";
     $("gridHome").innerHTML = list.map(cardHtml).join("");
     $("sortHome").value = state.sortHome;
   }
@@ -2593,7 +2592,6 @@
   function renderCatalog() {
     renderChips($("chipsCatalog"), state.catalogCat);
     var list = sortList(PRODUCTS.filter(function (p) { return matchesFilter(p, state.catalogCat); }), state.sortCatalog);
-    $("countCatalog").innerHTML = "총 <b>" + list.length + "</b>개";
     $("gridCatalog").innerHTML = list.map(cardHtml).join("");
     $("catalogEmpty").hidden = list.length > 0;
     $("sortCatalog").value = state.sortCatalog;
@@ -2619,7 +2617,6 @@
     $("catDesc").textContent = desc;
     renderChips($("chipsCat"), CHIPS.indexOf(f) >= 0 ? f : "");
     var list = sortList(PRODUCTS.filter(function (p) { return matchesFilter(p, f); }), state.sortCat);
-    $("countCat").innerHTML = "총 <b>" + list.length + "</b>개";
     $("gridCat").innerHTML = list.map(cardHtml).join("");
     $("catEmpty").hidden = list.length > 0;
     $("sortCat").value = state.sortCat;
@@ -2628,7 +2625,6 @@
   function renderSearch() {
     var q = state.search || "";
     var list = sortList(PRODUCTS.filter(function (p) { return matchesSearch(p, q); }), "reco");
-    $("countSearch").innerHTML = "총 <b>" + list.length + "</b>개";
     $("gridSearch").innerHTML = list.map(cardHtml).join("");
     $("searchEmpty").hidden = list.length > 0 || !q;
   }
@@ -2824,7 +2820,6 @@
     }
     var list = homeSearchList(q);
     $("homeResultsTitle").textContent = "‘" + q + "’ 검색 결과";
-    $("homeResultsCount").innerHTML = "총 <b>" + list.length + "</b>개";
     $("gridHomeSearch").innerHTML = list.map(cardHtml).join("");
     if (!list.length) {
       state.homeMissOpen = true;
