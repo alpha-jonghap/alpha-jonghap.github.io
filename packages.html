@@ -1145,63 +1145,144 @@
   .docs-line { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: #FFFBE6; border: 1px solid #F0E2A0; font-size: 12px; color: #5A4A1D; line-height: 1.5; }
   .find-cta .docs-line { position: relative; z-index: 1; margin: 12px 0 0; background: rgba(255, 216, 59, 0.12); border-color: rgba(255, 216, 59, 0.35); color: #FFF3C4; }
 
-  /* ---------- 링크 상품 카드 (최대 10개 반복) ---------- */
+  /* ---------- 링크 상품 입력 (입력창 1개 고정 + 담은 링크 목록 1줄 카드 · 최대 10개 · ②와 동일 UX) ---------- */
   .link-group { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; min-width: 0; }
-  .link-items { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-  .link-card {
-    display: flex; flex-direction: column; gap: 8px; min-width: 0;
-    padding: 10px 10px 12px; border: 1.5px solid #D5DBE4; border-radius: 14px; background: #FFFFFF;
+  .link-entry { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .link-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .link-field-label { display: block; font-size: 12px; font-weight: 700; color: #51606F; letter-spacing: -0.01em; }
+  .link-entry input, .link-entry select {
+    width: 100%; min-width: 0; min-height: 46px; padding: 0 13px;
+    border: 1.5px solid #D5DBE4; border-radius: 12px; background: #FFFFFF;
+    font-size: 16px; color: #1F242B;
   }
-  .link-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
-  .link-card-title { font-size: 12.5px; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; }
-  .link-del {
-    flex: none; min-height: 38px; padding: 0 10px; border-radius: 10px;
-    border: 1px solid #F1C9C3; background: #FFF4F2; color: #B42318;
-    font-size: 12px; font-weight: 700; white-space: nowrap;
-  }
-  .link-del:disabled { opacity: 0.4; cursor: default; }
-  .link-del:active:not(:disabled) { background: #FFE4DF; }
-  .link-field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-  .link-field-label { display: block; font-size: 11.5px; font-weight: 700; color: #51606F; letter-spacing: -0.01em; }
-  .link-card input {
-    width: 100%; min-width: 0; min-height: 44px; padding: 0 11px;
-    border: 1.5px solid #D5DBE4; border-radius: 10px; background: #FFFFFF;
-    font-size: 15px; color: #1F242B;
-  }
-  .link-card input::placeholder { color: #8A94A1; font-size: 13px; }
-  .link-card input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
-  .link-card input[type="number"]::-webkit-outer-spin-button,
-  .link-card input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-  .link-card input:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(19, 41, 74, 0.12); }
-  .link-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-  .link-opts label { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-  .link-qty-field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .link-entry input::placeholder { color: #8A94A1; font-size: 13.5px; }
+  .link-entry input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+  .link-entry input[type="number"]::-webkit-outer-spin-button,
+  .link-entry input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .link-entry input:focus, .link-entry select:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(19, 41, 74, 0.12); }
+  .link-qty-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
   .link-qty-combo { display: flex; gap: 6px; min-width: 0; }
   .link-qty-combo input { flex: 1 1 0; }
-  .link-card select {
-    flex: 0 0 auto; width: auto; max-width: 48%; min-height: 44px; padding: 0 8px;
-    border: 1.5px solid #D5DBE4; border-radius: 10px; background: #FFFFFF;
-    font-size: 15px; font-weight: 700; color: #1F242B;
-  }
-  .link-card select:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(19, 41, 74, 0.12); }
+  .link-entry select { flex: 0 0 auto; width: auto; max-width: 46%; font-weight: 700; padding: 0 10px; }
   .link-qty-field > input[hidden] { display: none; }
+  .link-opts-details { border-top: 1px dashed #C9D3E0; margin-top: 2px; }
+  .link-opts-summary {
+    list-style: none; display: flex; align-items: center; gap: 6px;
+    min-height: 46px; padding: 0 2px; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    font-size: 13.5px; font-weight: 700; letter-spacing: -0.02em; color: #33475C;
+  }
+  .link-opts-summary::-webkit-details-marker { display: none; }
+  .link-opts-summary::marker { content: ""; }
+  .link-opts-arrow { display: inline-block; flex: none; font-size: 11px; line-height: 1; color: #9A7B00; transition: transform 140ms ease-out; }
+  .link-opts-details[open] .link-opts-arrow { transform: rotate(90deg); }
+  .link-opts-opt { flex: none; font-weight: 600; color: #6B7280; font-size: 12px; }
+  .link-opts-badge {
+    margin-left: auto; max-width: 46%; min-width: 0; padding: 2px 8px; border-radius: 999px;
+    background: #FFF3C6; color: #6B4E00; font-size: 11.5px; font-weight: 800;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .link-opts-badge[hidden], .link-opts-details[open] .link-opts-badge { display: none; }
+  .link-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 0 0 4px; }
+  .link-opts label { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
   .link-tools { display: flex; align-items: center; gap: 8px; }
   .link-add {
-    flex: 1; min-width: 0; min-height: 44px; padding: 0 10px;
-    border: 1.5px dashed #B9C4D3; border-radius: 12px; background: #F7F9FC;
-    color: var(--navy); font-size: 13px; font-weight: 800; letter-spacing: -0.02em;
+    flex: 1; min-width: 0; min-height: 48px; padding: 0 10px;
+    border: 1.5px dashed #A9B6C7; border-radius: 12px; background: #F4F7FB;
+    color: var(--navy); font-size: 14px; font-weight: 800; letter-spacing: -0.02em;
   }
   .link-add:disabled { opacity: 0.45; cursor: default; }
   .link-add:active:not(:disabled) { background: var(--yellow); }
-  .link-count { flex: none; font-size: 11.5px; font-weight: 700; color: var(--muted); }
-  .find-cta .link-count { color: #C9D5E6; }
-  .find-cta .link-add { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.35); color: #FFFFFF; }
-  .find-cta .link-add:active:not(:disabled) { background: rgba(255, 255, 255, 0.2); }
-  .link-fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+  .link-cancel {
+    flex: none; min-height: 48px; padding: 0 14px; border-radius: 12px;
+    border: 1px solid #C9D3E0; background: #FFFFFF; color: #33475C;
+    font-size: 13px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap;
+  }
+  .link-cancel[hidden] { display: none; }
+  .link-list-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; min-width: 0; }
+  .link-list-title { font-size: 13px; font-weight: 800; letter-spacing: -0.02em; color: var(--navy); }
+  .link-count { font-weight: 700; color: #8A5B00; font-size: 12.5px; }
+  .link-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; min-width: 0; }
+  .link-list:empty { display: none; }
+  .link-row {
+    display: flex; align-items: center; gap: 4px; min-width: 0;
+    min-height: 48px; padding: 2px 3px 2px 6px; border-radius: 12px;
+    background: #F7F9FC; border: 1.5px solid #E1E7EF;
+  }
+  .link-row.is-editing { border-color: #D9AE00; box-shadow: 0 0 0 3px rgba(255, 216, 59, 0.32); }
+  .link-no {
+    flex: none; padding: 3px 6px; border-radius: 6px; background: var(--navy); color: var(--yellow);
+    font-size: 11.5px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em;
+  }
+  .link-row-main { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 4px; }
+  .link-row-url { flex: 1 1 0; min-width: 0; font-size: 12px; font-weight: 600; color: #1F242B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .link-row-meta {
+    flex: 0 1 auto; min-width: 0; max-width: 58%; padding: 2px 4px; border-radius: 6px;
+    background: #E7EEF7; color: var(--navy); font-size: 11px; font-weight: 800;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .link-row-meta.is-empty { background: #FFF3E6; color: #8A4A12; }
+  .link-edit {
+    flex: none; min-height: 44px; padding: 0 7px; border-radius: 9px;
+    border: 1px solid #D5DBE4; background: #FFFFFF; color: var(--navy);
+    font-size: 11.5px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap;
+  }
+  .link-edit:active { background: var(--yellow); }
+  .link-x {
+    flex: none; width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 9px;
+    background: #FFF4F2; color: #B42318; font-size: 19px; font-weight: 700; line-height: 1;
+  }
+  .link-x:active { background: #FFE4DF; }
+  .link-empty {
+    margin: 0; padding: 10px 12px; border-radius: 12px;
+    border: 1px dashed #C9D3E0; color: #5B6470;
+    font-size: 12px; line-height: 1.5; text-align: center; word-break: keep-all;
+  }
+  .link-empty[hidden] { display: none; }
+  .link-fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
   .link-fieldset legend { padding: 0; }
-  .link-fieldset .link-card input { font-size: 16px; padding: 0 13px; border-radius: 12px; min-height: 46px; }
-  .link-fieldset .link-card select { font-size: 16px; padding: 0 10px; border-radius: 12px; min-height: 46px; }
-  .link-fieldset .link-opts { gap: 6px; }
+  /* 다크 배경(맞춤 주문 뷰) 안에서는 ② link-order.html과 같은 색으로 */
+  .find-cta .link-field-label { color: #C9D5E6; }
+  .find-cta .link-entry input, .find-cta .link-entry select { border: 2px solid transparent; background: #FFFFFF; }
+  .find-cta .link-entry input:focus, .find-cta .link-entry select:focus { border-color: var(--yellow); box-shadow: 0 0 0 3px rgba(255, 216, 59, 0.28); }
+  .find-cta .link-opts-details { border-top: 1px dashed rgba(255, 255, 255, 0.2); }
+  .find-cta .link-opts-summary { color: #C9D5E6; }
+  .find-cta .link-opts-arrow { color: #FFE27A; }
+  .find-cta .link-opts-opt { color: #9FB0C7; }
+  .find-cta .link-opts-badge { background: rgba(255, 216, 59, 0.18); color: #FFE27A; }
+  .find-cta .link-add { border: 1.5px dashed rgba(255, 255, 255, 0.4); background: rgba(255, 255, 255, 0.08); color: #FFFFFF; }
+  .find-cta .link-add:active:not(:disabled) { background: rgba(255, 255, 255, 0.2); }
+  .find-cta .link-cancel { border: 1px solid rgba(255, 255, 255, 0.3); background: transparent; color: #C9D5E6; }
+  .find-cta .link-list-title { color: #FFFFFF; }
+  .find-cta .link-count { color: #FFE27A; }
+  .find-cta .link-row { background: #FFFFFF; border-color: transparent; }
+  .find-cta .link-row.is-editing { border-color: var(--yellow); box-shadow: 0 0 0 3px rgba(255, 216, 59, 0.28); }
+  .find-cta .link-row-meta { background: #EEF3F9; color: var(--navy); }
+  .find-cta .link-edit { background: #F7F9FC; }
+  .find-cta .link-empty { border: 1px dashed rgba(255, 255, 255, 0.24); color: #C9D5E6; }
+
+  /* ---------- 기준 패키지 구성품 (− 빼기 / + 복구) ---------- */
+  .pack-comps-wrap { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .pack-comps-wrap[hidden] { display: none; }
+  .pack-comp-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; min-width: 0; }
+  .pack-comp {
+    display: flex; align-items: center; gap: 6px; min-width: 0;
+    padding: 6px 6px 6px 11px; border: 1px solid #D5DBE4; border-radius: 12px; background: #FFFFFF;
+  }
+  .pack-comp-name { flex: 1 1 0; min-width: 0; font-size: 12.5px; font-weight: 600; line-height: 1.45; color: #1F242B; word-break: keep-all; overflow-wrap: anywhere; }
+  .pack-comp.is-omitted { background: #FFF7F5; border-color: #F1C9C3; }
+  .pack-comp.is-omitted .pack-comp-name { color: #98A1AC; text-decoration: line-through; }
+  .pack-comp-badge {
+    flex: none; padding: 2px 6px; border-radius: 6px; background: #FFE4DF; color: #B42318;
+    font-size: 10.5px; font-weight: 800; white-space: nowrap;
+  }
+  .pack-comp-btn {
+    flex: none; min-width: 44px; min-height: 44px; padding: 0 8px; border-radius: 10px;
+    border: 1px solid #C9D3E0; background: #F4F7FB; color: var(--navy);
+    font-size: 19px; font-weight: 800; line-height: 1;
+  }
+  .pack-comp-btn:active { background: var(--yellow); }
+  .pack-comp-btn.is-restore { font-size: 12px; font-weight: 800; white-space: nowrap; background: #FFFFFF; }
+  .pack-comps-help { margin: 0; }
   .time-memo-field { margin-top: 4px; }
   .sub-lead { margin: 0 16px; }
   .sub-lead-tag { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--muted); }
@@ -1518,13 +1599,41 @@
             <p class="share-note">※ 위 이미지처럼 ‘캐시 적립 없이 공유하기’로 링크를 복사해 주세요.</p>
           </div>
           <div class="cta-field">
-            <span class="cta-field-label">상품 링크 <em>선택 · 최대 10개 · 링크별 옵션 입력</em></span>
+            <span class="cta-field-label">상품 링크 <em>선택 · 최대 10개</em></span>
             <div class="link-group" data-link-group>
-              <div class="link-items" id="linkItems" data-link-items></div>
-              <div class="link-tools">
-                <button type="button" class="link-add" data-link-add>+ 링크 상품 추가</button>
-                <span class="link-count" data-link-count>1 / 10</span>
+              <div class="link-entry" data-link-entry>
+                <label class="link-field"><span class="link-field-label">상품 링크 (URL)</span>
+                  <input type="url" inputmode="url" autocomplete="off" maxlength="500" placeholder="https://... 상품 링크를 붙여 넣어 주세요" data-link-input="url" aria-label="상품 링크 URL"></label>
+                <div class="link-qty-field">
+                  <span class="link-field-label">수량 · 단위</span>
+                  <div class="link-qty-combo">
+                    <input type="number" inputmode="numeric" min="0" step="1" autocomplete="off" placeholder="예: 20" data-link-input="qty" aria-label="수량">
+                    <select data-link-input="qtyUnit" aria-label="수량 단위">
+                      <option value="개">개</option>
+                      <option value="세트">세트</option>
+                      <option value="박스">박스</option>
+                      <option value="장">장</option>
+                      <option value="권">권</option>
+                      <option value="직접입력">직접입력</option>
+                    </select>
+                  </div>
+                  <input type="text" maxlength="10" autocomplete="off" placeholder="단위 직접 입력 예: 묶음" data-link-input="qtyUnitEtc" aria-label="수량 단위 직접 입력" hidden>
+                </div>
+                <details class="link-opts-details" data-link-opts>
+                  <summary class="link-opts-summary"><span class="link-opts-arrow" aria-hidden="true">▸</span><span>색상·규격 추가</span><span class="link-opts-opt">(선택)</span><span class="link-opts-badge" data-opt-preview hidden></span></summary>
+                  <div class="link-opts">
+                    <label><span class="link-field-label">색상</span><input type="text" maxlength="30" placeholder="예: 검정" data-link-input="color" aria-label="색상"></label>
+                    <label><span class="link-field-label">크기/규격</span><input type="text" maxlength="30" placeholder="예: 대형" data-link-input="size" aria-label="크기/규격"></label>
+                  </div>
+                </details>
+                <div class="link-tools">
+                  <button type="button" class="link-add" data-link-add>+ 목록에 추가</button>
+                  <button type="button" class="link-cancel" data-link-cancel hidden>취소</button>
+                </div>
               </div>
+              <div class="link-list-head"><span class="link-list-title">담은 링크 목록 <span class="link-count" data-link-count>(0 / 10)</span></span></div>
+              <ol class="link-list" data-link-list aria-label="담은 링크 목록"></ol>
+              <p class="link-empty" data-link-empty>아직 담은 링크가 없습니다. 링크·수량을 입력한 뒤 ‘목록에 추가’ 버튼을 눌러 주세요.</p>
             </div>
           </div>
           <p class="cta-note">사진·링크 요청 상품은 재고·가격 사정에 따라 동일 규격·평점 우수 유사상품으로 대체 제안될 수 있으며, 반드시 담당자 사전 승인 후 진행됩니다.</p>
@@ -2331,8 +2440,8 @@
     school: "", pay: "s2b", dateMode: "fast", date: "", timeMemo: "", memo: "",
     basePack: "", removeMemo: "", links: "", optColor: "", optSize: "", optQty: "", optChecked: ""
   };
-  /* 링크 상품 카드 (최대 10개) — quoteMeta.links 에 JSON 문자열로 저장 · 모든 화면 공유 */
-  var linkItems = [{ url: "", color: "", size: "", qty: "", qtyUnit: "개", qtyUnitEtc: "" }];
+  /* 담은 링크 목록 (최대 10개) — quoteMeta.links 에 JSON 문자열로 저장 · 모든 화면 공유 */
+  var linkItems = [];
   var toastTimer = null;
 
   /* 저장소는 보기 전용 링크에서 차단/무시되므로 항상 try/catch로 감싼다 */
@@ -2947,18 +3056,16 @@
         var bp = byId(quoteMeta.basePack);
         lines.push("└ 기준 패키지: " + (bp ? bp.name : quoteMeta.basePack));
       }
-      if (quoteMeta.removeMemo) lines.push("└ 뺄 품목: " + quoteMeta.removeMemo.trim());
+      if (quoteMeta.removeMemo) lines.push("└ 제외 품목: " + quoteMeta.removeMemo.trim());
       var ot = optionText();
       if (ot) lines.push("└ 옵션: " + ot);
     }
-    if (linksHasContent()) {
+    var linkList = linkTextItems();
+    if (linkList.length) {
       lines.push("• 링크 상품 요청:");
-      var linkNo = 0;
-      linkItems.forEach(function (it) {
-        if (!linkHasContent(it)) return;
+      linkList.forEach(function (it, idx) {
         var lu = (it.url || "").trim(), lc = (it.color || "").trim(), ls = (it.size || "").trim(), lq = linkQtyText(it);
-        linkNo++;
-        lines.push("  " + linkNo + ") " + (lu || "링크 미입력") + " | 색상: " + (lc || "미지정") + " | 크기: " + (ls || "미지정") + " | 수량: " + (lq || "미지정"));
+        lines.push("  " + (idx + 1) + ") " + (lu || "링크 미입력") + " | 색상: " + (lc || "미지정") + " | 크기: " + (ls || "미지정") + " | 수량: " + (lq || "미지정"));
       });
     }
     if (hasCustomInfo()) lines.push("• 안내: " + SOLD_OUT_NOTE);
@@ -2997,48 +3104,80 @@
     }).join("");
   }
 
-  /* ---------------- 링크 상품 카드 (색상·크기·수량(단위 포함) 개별 입력 · 최대 10개) ---------------- */
-  var LINK_QTY_UNITS = ["개", "박스", "세트", "팩", "권", "봉", "기타"];
+  /* ---------------- 링크 상품 입력 (입력창 1개 고정 + 담은 링크 목록 1줄 카드 · 최대 10개) ----------------
+     ② link-order.html 최신 UX와 동일: 상품 링크(URL) → 수량·단위 → ▸ 색상·규격 추가(선택, 기본 접힘) → + 목록에 추가
+     · 담은 링크 목록은 quoteMeta.links 에 JSON 문자열로 저장(모든 화면 공유)
+     · 아직 ‘+ 목록에 추가’를 누르지 않은 입력창 값도 복사·제출 문구에 빠짐없이 포함한다. */
+  var LINK_QTY_UNITS = ["개", "세트", "박스", "장", "권", "직접입력"];
+  var DIRECT_UNIT = "직접입력";
   function blankLink() { return { url: "", color: "", size: "", qty: "", qtyUnit: "개", qtyUnitEtc: "" }; }
+  var linkDraft = blankLink();   // 입력창 1개에 남아 있는 현재 입력
+  var linkEditingIdx = -1;       // 수정 중인 담은 목록 번호 (-1이면 새 항목 추가)
   function linkHasContent(it) {
     if (!it) return false;
     return !!((it.url || "").trim() || (it.color || "").trim() || (it.size || "").trim() || (it.qty || "").trim() || (it.qtyUnitEtc || "").trim());
   }
-  // 수량 숫자 + 단위 → "20개" / "3박스" (단위 '기타'면 직접 입력한 단위 사용)
+  // 수량 숫자 + 단위 → "20개" / "3박스" (단위 '직접입력'이면 직접 입력한 단위 사용)
   function linkQtyText(it) {
     if (!it) return "";
     var q = String(it.qty || "").trim();
     var u = it.qtyUnit || "개";
-    if (u === "기타") u = String(it.qtyUnitEtc || "").trim();
-    if (!q) return (it.qtyUnit === "기타" && u) ? u : "";
+    if (u === DIRECT_UNIT) u = String(it.qtyUnitEtc || "").trim();
+    if (!q) return (it.qtyUnit === DIRECT_UNIT && u) ? u : "";
     return q + u;
   }
-  function linksHasContent() {
-    for (var i = 0; i < linkItems.length; i++) {
-      if (linkHasContent(linkItems[i])) return true;
-    }
-    return false;
+  function linkOptText(it) {
+    if (!it) return "";
+    var parts = [];
+    var c = String(it.color || "").trim(), s = String(it.size || "").trim();
+    if (c) parts.push(c);
+    if (s) parts.push(s);
+    return parts.join("/");
   }
+  function linkMetaText(it) {
+    var q = linkQtyText(it), o = linkOptText(it);
+    if (q && o) return q + "·" + o;
+    if (q) return q;
+    if (o) return o;
+    return "수량 미입력";
+  }
+  function shortUrl(u) {
+    var s = String(u || "").trim();
+    s = s.replace(/^https?:\/\//i, "").replace(/^www\./i, "");
+    return s || "링크 없음";
+  }
+  /* 문구에 넣을 링크 목록: 담은 목록(수정 중이면 현재 입력값으로 대체) + 아직 추가 안 한 현재 입력 */
+  function linkTextItems() {
+    var out = [];
+    for (var i = 0; i < linkItems.length; i++) {
+      var it = (i === linkEditingIdx ? linkDraft : linkItems[i]);
+      if (linkHasContent(it)) out.push(it);
+    }
+    if (linkEditingIdx < 0 && (linkDraft.url || "").trim()) out.push(linkDraft);
+    return out;
+  }
+  function linksHasContent() { return linkTextItems().length > 0; }
   // 예전 저장값(예: qty "20개")을 숫자 + 단위로 나눔
   function splitLegacyQty(raw) {
     raw = String(raw || "").trim();
     if (!raw) return { qty: "", qtyUnit: "개", qtyUnitEtc: "" };
     var m = raw.match(/^([0-9]+(?:\.[0-9]+)?)\s*(.*)$/);
-    if (!m) return { qty: "", qtyUnit: "기타", qtyUnitEtc: raw };
+    if (!m) return { qty: "", qtyUnit: DIRECT_UNIT, qtyUnitEtc: raw };
     var unit = (m[2] || "").trim();
     if (!unit) return { qty: m[1], qtyUnit: "개", qtyUnitEtc: "" };
-    if (LINK_QTY_UNITS.indexOf(unit) >= 0 && unit !== "기타") return { qty: m[1], qtyUnit: unit, qtyUnitEtc: "" };
-    return { qty: m[1], qtyUnit: "기타", qtyUnitEtc: unit };
+    if (LINK_QTY_UNITS.indexOf(unit) >= 0 && unit !== DIRECT_UNIT) return { qty: m[1], qtyUnit: unit, qtyUnitEtc: "" };
+    return { qty: m[1], qtyUnit: DIRECT_UNIT, qtyUnitEtc: unit };
   }
   function normalizeLinkItem(o) {
     o = o || {};
-    var base = { url: String(o.url || ""), color: String(o.color || ""), size: String(o.size || "") };
+    var base = { url: String(o.url || ""), color: String(o.color || ""), size: String(o.size || ""), qty: "", qtyUnit: "개", qtyUnitEtc: "" };
     if (o.qtyUnit !== undefined) {
       var u = String(o.qtyUnit || "개");
-      if (LINK_QTY_UNITS.indexOf(u) < 0) u = "개";
+      if (u === "기타") { base.qtyUnitEtc = String(o.qtyUnitEtc || ""); u = DIRECT_UNIT; }
+      else if (LINK_QTY_UNITS.indexOf(u) < 0) { base.qtyUnitEtc = u; u = DIRECT_UNIT; }
+      else base.qtyUnitEtc = (u === DIRECT_UNIT) ? String(o.qtyUnitEtc || "") : "";
       base.qty = String(o.qty || "");
       base.qtyUnit = u;
-      base.qtyUnitEtc = u === "기타" ? String(o.qtyUnitEtc || "") : "";
       return base;
     }
     // 단위가 없던 버전의 저장값 → 숫자/단위 분리
@@ -3060,55 +3199,144 @@
         arr = val.split(/\n+/).map(function (ln) { return { url: ln.trim(), color: "", size: "", qty: "" }; });
       }
     }
-    if (!arr || !arr.length) return [blankLink()];
+    if (!arr || !arr.length) return [];
     return arr.slice(0, LINK_MAX).map(normalizeLinkItem);
   }
-  function serializeLinks() { return linksHasContent() ? JSON.stringify(linkItems) : ""; }
+  function serializeLinks() {
+    var list = [];
+    for (var i = 0; i < linkItems.length; i++) { if (linkHasContent(linkItems[i])) list.push(linkItems[i]); }
+    return list.length ? JSON.stringify(list) : "";
+  }
   function persistLinks() {
     quoteMeta.links = serializeLinks();
     storeSet(META_PREFIX + "links", quoteMeta.links);
+    renderLinkItems();
     refreshOrderTexts();
   }
-  function linkCardHtml(it, i) {
-    var no = i + 1;
-    var dis = linkItems.length <= 1 ? " disabled" : "";
-    var unit = LINK_QTY_UNITS.indexOf(it.qtyUnit) >= 0 ? it.qtyUnit : "개";
-    var unitOpts = LINK_QTY_UNITS.map(function (u) {
-      return '<option value="' + u + '"' + (u === unit ? " selected" : "") + ">" + u + "</option>";
-    }).join("");
-    var etcHidden = unit === "기타" ? "" : " hidden";
+  function linkEntryHtml() {
+    var unitOpts = LINK_QTY_UNITS.map(function (u) { return '<option value="' + u + '">' + u + "</option>"; }).join("");
     return (
-      '<div class="link-card" data-link-card="' + i + '">' +
-        '<div class="link-card-head">' +
-          '<span class="link-card-title">링크 상품 #' + no + '</span>' +
-          '<button type="button" class="link-del" data-link-del="' + i + '" aria-label="링크 상품 ' + no + ' 삭제"' + dis + '>× 삭제</button>' +
-        '</div>' +
-        '<label class="link-field"><span class="link-field-label">상품 링크 #' + no + '</span>' +
-          '<input type="url" inputmode="url" autocomplete="off" maxlength="500" placeholder="https://... 상품 링크를 붙여 넣어 주세요" data-link-idx="' + i + '" data-link-field="url" aria-label="상품 링크 #' + no + ' URL" value="' + esc(it.url) + '">' +
-        '</label>' +
-        '<div class="link-opts">' +
-          '<label><span class="link-field-label">색상</span><input type="text" maxlength="30" placeholder="예: 검정" data-link-idx="' + i + '" data-link-field="color" aria-label="링크 상품 ' + no + ' 색상" value="' + esc(it.color) + '"></label>' +
-          '<label><span class="link-field-label">크기/규격</span><input type="text" maxlength="30" placeholder="예: 대형" data-link-idx="' + i + '" data-link-field="size" aria-label="링크 상품 ' + no + ' 크기/규격" value="' + esc(it.size) + '"></label>' +
-        '</div>' +
+      '<div class="link-entry" data-link-entry>' +
+        '<label class="link-field"><span class="link-field-label">상품 링크 (URL)</span>' +
+          '<input type="url" inputmode="url" autocomplete="off" maxlength="500" placeholder="https://... 상품 링크를 붙여 넣어 주세요" data-link-input="url" aria-label="상품 링크 URL"></label>' +
         '<div class="link-qty-field">' +
           '<span class="link-field-label">수량 · 단위</span>' +
           '<div class="link-qty-combo">' +
-            '<input type="number" inputmode="numeric" min="0" step="1" autocomplete="off" placeholder="예: 20" data-link-idx="' + i + '" data-link-field="qty" aria-label="링크 상품 ' + no + ' 수량" value="' + esc(it.qty) + '">' +
-            '<select data-link-idx="' + i + '" data-link-field="qtyUnit" aria-label="링크 상품 ' + no + ' 수량 단위">' + unitOpts + '</select>' +
-          '</div>' +
-          '<input type="text" maxlength="10" autocomplete="off" placeholder="단위 직접 입력 예: 묶음" data-link-idx="' + i + '" data-link-field="qtyUnitEtc" aria-label="링크 상품 ' + no + ' 수량 단위 직접 입력" value="' + esc(it.qtyUnitEtc) + '"' + etcHidden + '>' +
-        '</div>' +
-      '</div>'
+            '<input type="number" inputmode="numeric" min="0" step="1" autocomplete="off" placeholder="예: 20" data-link-input="qty" aria-label="수량">' +
+            '<select data-link-input="qtyUnit" aria-label="수량 단위">' + unitOpts + "</select>" +
+          "</div>" +
+          '<input type="text" maxlength="10" autocomplete="off" placeholder="단위 직접 입력 예: 묶음" data-link-input="qtyUnitEtc" aria-label="수량 단위 직접 입력" hidden>' +
+        "</div>" +
+        '<details class="link-opts-details" data-link-opts>' +
+          '<summary class="link-opts-summary"><span class="link-opts-arrow" aria-hidden="true">▸</span><span>색상·규격 추가</span><span class="link-opts-opt">(선택)</span><span class="link-opts-badge" data-opt-preview hidden></span></summary>' +
+          '<div class="link-opts">' +
+            '<label><span class="link-field-label">색상</span><input type="text" maxlength="30" placeholder="예: 검정" data-link-input="color" aria-label="색상"></label>' +
+            '<label><span class="link-field-label">크기/규격</span><input type="text" maxlength="30" placeholder="예: 대형" data-link-input="size" aria-label="크기/규격"></label>' +
+          "</div>" +
+        "</details>" +
+        '<div class="link-tools">' +
+          '<button type="button" class="link-add" data-link-add>+ 목록에 추가</button>' +
+          '<button type="button" class="link-cancel" data-link-cancel hidden>취소</button>' +
+        "</div>" +
+      "</div>" +
+      '<div class="link-list-head"><span class="link-list-title">담은 링크 목록 <span class="link-count" data-link-count>(0 / 10)</span></span></div>' +
+      '<ol class="link-list" data-link-list aria-label="담은 링크 목록"></ol>' +
+      '<p class="link-empty" data-link-empty>아직 담은 링크가 없습니다. 링크·수량을 입력한 뒤 ‘목록에 추가’ 버튼을 눌러 주세요.</p>'
     );
   }
+  function rowHtml(it, i) {
+    var no = i + 1;
+    var meta = linkMetaText(it);
+    var editing = linkEditingIdx === i;
+    var emptyQty = !linkQtyText(it) && !linkOptText(it);
+    return (
+      '<li class="link-row' + (editing ? ' is-editing' : '') + '" data-link-row="' + i + '">' +
+        '<span class="link-no">#' + no + '</span>' +
+        '<span class="link-row-main">' +
+          '<span class="link-row-url">' + esc(shortUrl(it.url)) + '</span>' +
+          '<span class="link-row-meta' + (emptyQty ? ' is-empty' : '') + '">' + esc(meta) + '</span>' +
+        '</span>' +
+        '<button type="button" class="link-edit" data-link-edit="' + i + '" aria-label="' + no + '번 링크 수정">수정</button>' +
+        '<button type="button" class="link-x" data-link-del="' + i + '" aria-label="' + no + '번 링크 빼기">×</button>' +
+      '</li>'
+    );
+  }
+  function writeLinkEntry(entry, d) {
+    d = d || blankLink();
+    var vals = { url: d.url || "", qty: d.qty || "", color: d.color || "", size: d.size || "", qtyUnitEtc: d.qtyUnitEtc || "" };
+    for (var k in vals) {
+      if (!Object.prototype.hasOwnProperty.call(vals, k)) continue;
+      var el = entry.querySelector('[data-link-input="' + k + '"]');
+      if (el && el.value !== vals[k]) el.value = vals[k];
+    }
+    var sel = entry.querySelector('[data-link-input="qtyUnit"]');
+    if (sel) sel.value = LINK_QTY_UNITS.indexOf(d.qtyUnit) >= 0 ? d.qtyUnit : "개";
+  }
+  function refreshLinkEntryDecor() {
+    var entries = document.querySelectorAll("[data-link-entry]");
+    for (var i = 0; i < entries.length; i++) {
+      var entry = entries[i];
+      var etc = entry.querySelector('[data-link-input="qtyUnitEtc"]');
+      if (etc) etc.hidden = (linkDraft.qtyUnit !== DIRECT_UNIT);
+      var badge = entry.querySelector("[data-opt-preview]");
+      if (badge) { var opt = linkOptText(linkDraft); badge.textContent = opt; badge.hidden = !opt; }
+      var add = entry.querySelector("[data-link-add]");
+      if (add) {
+        add.textContent = linkEditingIdx >= 0 ? "수정 반영" : "+ 목록에 추가";
+        add.disabled = (linkEditingIdx < 0 && linkItems.length >= LINK_MAX);
+      }
+      var cancel = entry.querySelector("[data-link-cancel]");
+      if (cancel) cancel.hidden = linkEditingIdx < 0;
+    }
+  }
+  function syncLinkEntries() {
+    var entries = document.querySelectorAll("[data-link-entry]");
+    for (var i = 0; i < entries.length; i++) writeLinkEntry(entries[i], linkDraft);
+    refreshLinkEntryDecor();
+  }
   function renderLinkItems() {
-    var html = linkItems.map(linkCardHtml).join("");
-    var boxes = document.querySelectorAll("[data-link-items]");
-    for (var i = 0; i < boxes.length; i++) boxes[i].innerHTML = html;
+    var html = linkItems.map(rowHtml).join("");
+    var lists = document.querySelectorAll("[data-link-list]");
+    for (var i = 0; i < lists.length; i++) lists[i].innerHTML = html;
+    var empties = document.querySelectorAll("[data-link-empty]");
+    for (var e = 0; e < empties.length; e++) empties[e].hidden = linkItems.length > 0;
     var counts = document.querySelectorAll("[data-link-count]");
-    for (var j = 0; j < counts.length; j++) counts[j].textContent = linkItems.length + " / " + LINK_MAX;
-    var adds = document.querySelectorAll("[data-link-add]");
-    for (var k = 0; k < adds.length; k++) adds[k].disabled = linkItems.length >= LINK_MAX;
+    for (var j = 0; j < counts.length; j++) counts[j].textContent = "(" + linkItems.length + " / " + LINK_MAX + ")";
+    syncLinkEntries();
+  }
+  function closeLinkOpts() {
+    var ds = document.querySelectorAll("[data-link-opts]");
+    for (var i = 0; i < ds.length; i++) ds[i].open = false;
+  }
+  function focusLinkUrl() {
+    var el = document.querySelector("[data-link-entry] [data-link-input=\"url\"]");
+    if (el) { try { el.focus({ preventScroll: true }); } catch (e) { try { el.focus(); } catch (e2) {} } }
+  }
+  function addOrUpdateLink() {
+    var cur = normalizeLinkItem({ url: String(linkDraft.url || "").trim(), qty: String(linkDraft.qty || "").trim(), qtyUnit: linkDraft.qtyUnit, qtyUnitEtc: String(linkDraft.qtyUnitEtc || "").trim(), color: String(linkDraft.color || "").trim(), size: String(linkDraft.size || "").trim() });
+    if (!cur.url) { toast("상품 링크를 먼저 입력해 주세요"); focusLinkUrl(); return; }
+    if (linkEditingIdx >= 0 && linkEditingIdx < linkItems.length) {
+      var fixNo = linkEditingIdx + 1;
+      linkItems[linkEditingIdx] = cur;
+      linkEditingIdx = -1;
+      linkDraft = blankLink();
+      closeLinkOpts();
+      persistLinks();
+      toast("링크 " + fixNo + "번을 수정했어요.");
+      focusLinkUrl();
+      return;
+    }
+    if (linkItems.length >= LINK_MAX) { toast("링크 상품은 최대 " + LINK_MAX + "개까지 담을 수 있어요."); return; }
+    linkItems.push(cur);
+    var idx = linkItems.length - 1;
+    linkEditingIdx = -1;
+    linkDraft = blankLink();
+    closeLinkOpts();
+    persistLinks();
+    var row = document.querySelector('[data-link-row="' + idx + '"]');
+    if (row) { try { row.scrollIntoView({ block: "nearest" }); } catch (err) {} }
+    toast("링크 " + (idx + 1) + "번을 목록에 담았어요. (" + linkItems.length + " / " + LINK_MAX + ")");
+    focusLinkUrl();
   }
   function photoGuideHtml() {
     return (
@@ -3147,16 +3375,15 @@
       "</fieldset>" +
       '<label class="field"><span class="field-label">기준 패키지 <em>선택</em></span>' +
         '<select data-meta="basePack">' + packOpts + "</select></label>" +
+      '<div class="pack-comps-wrap" data-pack-comps-wrap hidden>' +
+        '<span class="field-label">기준 패키지 구성품 <em>− 빼기 · + 복구</em></span>' +
+        '<ul class="pack-comp-list" data-pack-comps></ul>' +
+        '<p class="field-help pack-comps-help">− 를 누르면 ‘뺄 품목 메모’에 제외 품목으로 자동 합쳐집니다.</p>' +
+      "</div>" +
       '<label class="field"><span class="field-label">뺄 품목 메모 <em>선택</em></span>' +
-        '<input type="text" maxlength="80" placeholder="예: 우단 상장 세트에서 각대봉투 제외" data-meta="removeMemo"></label>' +
-      '<fieldset class="field link-fieldset"><legend class="field-label">상품 링크 <em>선택 · 최대 10개 · 링크별 옵션 입력</em></legend>' +
-        '<div class="link-group" data-link-group>' +
-          '<div class="link-items" data-link-items></div>' +
-          '<div class="link-tools">' +
-            '<button type="button" class="link-add" data-link-add>+ 링크 상품 추가</button>' +
-            '<span class="link-count" data-link-count>1 / 10</span>' +
-          '</div>' +
-        '</div>' +
+        '<input type="text" maxlength="400" placeholder="예: 우단 상장 세트에서 각대봉투 제외" data-meta="removeMemo"></label>' +
+      '<fieldset class="field link-fieldset"><legend class="field-label">상품 링크 <em>선택 · 최대 10개</em></legend>' +
+        '<div class="link-group" data-link-group>' + linkEntryHtml() + "</div>" +
       "</fieldset>" +
       photoGuideHtml() +
       '<fieldset class="field opt-field"><legend class="field-label">옵션 확인 <em>색상 · 사이즈 · 수량</em></legend>' +
@@ -3185,10 +3412,73 @@
       else if (el.value !== v) el.value = v;
       if (el.classList.contains("date-input")) el.hidden = (quoteMeta.dateMode !== "date");
     }
+    renderPackComps();
+  }
+  /* ---------------- 기준 패키지 구성품 (− 빼기 / + 복구 · 뺄 품목 메모 자동 합침) ---------------- */
+  function memoTokens(memo) {
+    var raw = String(memo || "").trim();
+    if (!raw) return [];
+    return raw.split(/,\s+/).map(function (s) { return s.trim(); }).filter(function (s) { return !!s; });
+  }
+  function packCompNames(bp) { return (bp && bp.comp) ? bp.comp : []; }
+  function memoTokensHas(memo, name) { return memoTokens(memo).indexOf(name) >= 0; }
+  function renderPackComps() {
+    var bp = byId(quoteMeta.basePack);
+    var names = packCompNames(bp);
+    var wraps = document.querySelectorAll("[data-pack-comps-wrap]");
+    var memo = quoteMeta.removeMemo || "";
+    for (var w = 0; w < wraps.length; w++) {
+      var wrap = wraps[w];
+      var list = wrap.querySelector("[data-pack-comps]");
+      if (!bp || !names.length) {
+        wrap.hidden = true;
+        if (list) list.innerHTML = "";
+        continue;
+      }
+      wrap.hidden = false;
+      var html = "";
+      for (var i = 0; i < names.length; i++) {
+        var nm = names[i];
+        var omitted = memoTokensHas(memo, nm);
+        html += '<li class="pack-comp' + (omitted ? " is-omitted" : "") + '" data-pack-comp="' + i + '">' +
+          '<span class="pack-comp-name">' + esc(nm) + "</span>" +
+          (omitted ? '<span class="pack-comp-badge">제외됨</span>' : "") +
+          '<button type="button" class="pack-comp-btn' + (omitted ? " is-restore" : "") + '" data-pack-toggle="' + i + '" aria-pressed="' + (omitted ? "true" : "false") + '" aria-label="' + esc(nm) + (omitted ? " 복구" : " 빼기") + '">' + (omitted ? "+ 복구" : "−") + "</button>" +
+          "</li>";
+      }
+      if (list) list.innerHTML = html;
+    }
+  }
+  function togglePackComp(idx) {
+    var bp = byId(quoteMeta.basePack);
+    var names = packCompNames(bp);
+    if (!names.length || !(idx >= 0 && idx < names.length)) return;
+    var nm = names[idx];
+    var toks = memoTokens(quoteMeta.removeMemo);
+    var at = toks.indexOf(nm);
+    var restoring = at >= 0;
+    if (restoring) toks.splice(at, 1); else toks.push(nm);
+    setMeta("removeMemo", toks.join(", "));
+    toast(restoring ? "‘" + nm + "’ 복구했어요" : "‘" + nm + "’ 제외 — 뺄 품목 메모에 합쳐졌어요");
   }
   function setMeta(k, v, src) {
+    var oldPack = quoteMeta.basePack;
     quoteMeta[k] = v;
     storeSet(META_PREFIX + k, v);
+    if (k === "basePack" && oldPack !== v) {
+      // 기준 패키지를 바꾸면 이전 패키지 구성품에서 자동으로 넣었던 제외 품목은 빼고, 직접 적은 메모는 유지
+      var oldNames = packCompNames(byId(oldPack));
+      if (oldNames.length) {
+        var newNames = packCompNames(byId(v));
+        var toks = memoTokens(quoteMeta.removeMemo);
+        var keep = toks.filter(function (t) { return oldNames.indexOf(t) < 0 || newNames.indexOf(t) >= 0; });
+        var next = keep.join(", ");
+        if (next !== (quoteMeta.removeMemo || "")) {
+          quoteMeta.removeMemo = next;
+          storeSet(META_PREFIX + "removeMemo", next);
+        }
+      }
+    }
     syncMetaUI(src);
     refreshOrderTexts();
   }
@@ -3237,11 +3527,45 @@
     $("quoteTotal").textContent = won(s.total);
     refreshOrderTexts();
   }
+  function customKakaoText() {
+    var bp = byId(quoteMeta.basePack);
+    var packName = bp ? bp.name : "(선택 전 / 없음)";
+    var removed = (quoteMeta.removeMemo || "").trim();
+    var school = (quoteMeta.school || "").trim();
+    var memo = (quoteMeta.memo || "").trim();
+    var opt = optionText();
+    var links = linkTextItems();
+    var lines = ["[알파종합 맞춤 주문 요청]"];
+    if (school) lines.push("• 학교·기관명: " + school);
+    lines.push("• 기준 패키지: " + packName);
+    lines.push("• 제외 품목: " + (removed || "-"));
+    if (links.length) {
+      lines.push("• 추가 요청·상품 링크:");
+      links.forEach(function (it, idx) {
+        var lu = (it.url || "").trim(), lc = (it.color || "").trim(), ls = (it.size || "").trim(), lq = linkQtyText(it);
+        lines.push("  " + (idx + 1) + ") " + (lu || "링크 미입력") + " | 색상: " + (lc || "미지정") + " | 크기: " + (ls || "미지정") + " | 수량: " + (lq || "미지정"));
+      });
+      if (opt) lines.push("  · 옵션: " + opt);
+    } else if (opt) {
+      lines.push("• 추가 요청·상품 링크: " + opt);
+    } else {
+      lines.push("• 추가 요청·상품 링크: -");
+    }
+    var qtySummary = linkQtySummary();
+    var delivery = deliveryText();
+    var qtyDelivery = (qtySummary && delivery) ? (qtySummary + " · " + delivery) : (qtySummary || delivery || "-");
+    lines.push("• 수량·납기: " + qtyDelivery);
+    lines.push("• 담당자·부서: " + (memo || "-"));
+    lines.push("• 결제 방식: " + payLabel());
+    lines.push("• 안내: " + SOLD_OUT_NOTE);
+    return lines.join("\n");
+  }
   function refreshOrderTexts() {
     var ot = $("orderText");
     var ct = $("customOrderText");
     if (ot) ot.value = cartCount() > 0 ? orderTextValue() : "";
-    if (ct) ct.value = customHasContent() ? orderTextValue() : "";
+    // 맞춤 주문 ‘카톡 주문 문구’는 아무것도 입력하지 않았어도 기본 양식을 항상 채워 두고, 폼 값이 바뀔 때마다 즉시 갱신
+    if (ct) ct.value = customKakaoText();
     refreshEmailLinks();
   }
   /* ---------------- 요청·이메일 양식 표준 항목 (단일화) ----------------
@@ -3283,17 +3607,15 @@
   }
   function emailLinksLines() {
     var lines = [];
-    var no = 0;
-    for (var i = 0; i < linkItems.length; i++) {
-      var it = linkItems[i];
-      if (!linkHasContent(it)) continue;
-      no++;
+    var items = linkTextItems();
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
       var lu = (it.url || "").trim(), lc = (it.color || "").trim(), ls = (it.size || "").trim(), lq = linkQtyText(it);
       var opt = (lc || ls) ? ((lc || "미지정") + " / " + (ls || "미지정")) : "미지정";
-      lines.push(no + ") 링크: " + lu);
+      lines.push((i + 1) + ") 링크: " + lu);
       lines.push("   옵션(색상·크기): " + opt + " / 수량: " + lq);
     }
-    for (var k = no; k < 3 && no > 0; k++) {
+    for (var k = items.length; k < 3 && items.length > 0; k++) {
       lines.push((k + 1) + ") 링크:");
       lines.push("   옵션(색상·크기): / 수량:");
     }
@@ -3301,26 +3623,21 @@
   }
   function linkLinesForForm() {
     var lines = [];
-    var no = 0;
-    for (var i = 0; i < linkItems.length; i++) {
-      var it = linkItems[i];
-      if (!linkHasContent(it)) continue;
-      no++;
+    var items = linkTextItems();
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
       var lu = (it.url || "").trim(), lc = (it.color || "").trim(), ls = (it.size || "").trim(), lq = linkQtyText(it);
       var opt = (lc || ls) ? ((lc || "미지정") + " / " + (ls || "미지정")) : "미지정";
-      lines.push(no + ") " + (lu || "링크 미입력") + " | 옵션(색상·크기): " + opt + " | 수량: " + (lq || "미지정"));
+      lines.push((i + 1) + ") " + (lu || "링크 미입력") + " | 옵션(색상·크기): " + opt + " | 수량: " + (lq || "미지정"));
     }
     return lines.join("\n");
   }
   function linkQtySummary() {
     var vals = [];
-    var no = 0;
-    for (var i = 0; i < linkItems.length; i++) {
-      var it = linkItems[i];
-      if (!linkHasContent(it)) continue;
-      no++;
-      var q = linkQtyText(it);
-      if (q) vals.push({ no: no, q: q });
+    var items = linkTextItems();
+    for (var i = 0; i < items.length; i++) {
+      var q = linkQtyText(items[i]);
+      if (q) vals.push({ no: i + 1, q: q });
     }
     if (vals.length === 1) return vals[0].q;
     if (vals.length > 1) return vals.map(function (v) { return v.no + ") " + v.q; }).join(" · ");
@@ -3332,7 +3649,7 @@
       var bp = byId(quoteMeta.basePack);
       parts.push("기준 패키지 " + (bp ? bp.name : quoteMeta.basePack));
     }
-    if (quoteMeta.removeMemo) parts.push("뺄 품목 " + quoteMeta.removeMemo.trim());
+    if (quoteMeta.removeMemo) parts.push("제외 품목 " + quoteMeta.removeMemo.trim());
     var ot = optionText();
     if (ot) parts.push(ot);
     return parts.join(" · ");
@@ -3420,60 +3737,54 @@
     } catch (e) {}
     return true;
   }
-  function copyOrderText(ta, emptyMsg) {
-    if (!ta.value) { toast(emptyMsg || "먼저 상품을 담아 주세요"); return; }
-    function done() { toast("복사되었습니다! 카톡 채팅에 붙여 넣어 주세요."); }
-    function fallback() {
-      var ok = false;
-      try {
-        ta.focus();
-        ta.select();
-        ta.setSelectionRange(0, ta.value.length);
-        ok = document.execCommand("copy");
-      } catch (e) { ok = false; }
-      if (ok) done();
-      else toast("문구를 선택했어요. 길게 눌러 복사해 주세요.");
-    }
-    try {
-      if (clipboardAllowed() && navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(ta.value).then(done, fallback);
-      } else {
-        fallback();
-      }
-    } catch (e) { fallback(); }
-  }
-
-  function copyKakaoAddress() {
-    var text = "pf.kakao.com/_EwFxhn/chat";
-    function done() { toast("카톡 주소를 복사했어요. 카톡 채팅창에 붙여 넣어 주세요."); }
-    function fallback() {
-      var ta = document.createElement("textarea");
+  /* 안드로이드 카톡 인앱 WebView 호환 동기 복사 —
+     textarea.select() + setSelectionRange(0, 999999) + document.execCommand("copy") */
+  function execCopyText(text, existingTa) {
+    var ta = existingTa || document.createElement("textarea");
+    var made = !existingTa;
+    if (made) {
       ta.value = text;
       ta.setAttribute("readonly", "");
       ta.setAttribute("aria-hidden", "true");
       ta.style.position = "fixed";
-      ta.style.left = "0"; ta.style.bottom = "0";
+      ta.style.left = "0"; ta.style.top = "0";
       ta.style.width = "1px"; ta.style.height = "1px";
       ta.style.opacity = "0.01"; ta.style.fontSize = "16px";
       document.body.appendChild(ta);
-      var ok = false;
-      try {
-        ta.focus();
-        ta.select();
-        ta.setSelectionRange(0, text.length);
-        ok = document.execCommand("copy");
-      } catch (e) { ok = false; }
-      document.body.removeChild(ta);
-      if (ok) done();
-      else toast("주소를 길게 눌러 복사해 주세요: " + text);
     }
+    var ok = false;
     try {
-      if (clipboardAllowed() && navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, fallback);
-      } else {
-        fallback();
-      }
-    } catch (e) { fallback(); }
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, 999999);
+      ok = document.execCommand("copy");
+    } catch (e) { ok = false; }
+    if (made) { try { document.body.removeChild(ta); } catch (e2) {} }
+    return ok;
+  }
+  function copyOrderText(ta, emptyMsg) {
+    if (!ta) return;
+    var text = ta.value || "";
+    if (!text) { toast(emptyMsg || "먼저 상품을 담아 주세요"); return; }
+    function done() { toast("복사되었습니다! 카톡 채팅에 붙여 넣어 주세요."); }
+    function fail() {
+      try { ta.focus(); ta.select(); ta.setSelectionRange(0, 999999); } catch (e) {}
+      toast("문구를 선택했어요. 길게 눌러 복사해 주세요.");
+    }
+    // 1순위: 동기 execCommand (WebView에서 확실)
+    try { if (execCopyText(text, ta)) { done(); return; } } catch (e) {}
+    // 2순위: 비동기 Clipboard API
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        var p = navigator.clipboard.writeText(text);
+        if (p && p.then) p.then(done, fail); else done();
+      } else fail();
+    } catch (e2) { fail(); }
+  }
+
+  function copyKakaoAddress() {
+    var text = "pf.kakao.com/_EwFxhn/chat";
+    copyPlainText(text, "카톡 주소를 복사했어요. 카톡 채팅창에 붙여 넣어 주세요.", "주소를 길게 눌러 복사해 주세요: " + text);
   }
 
   function copyPlainText(text, doneMsg, failMsg, after) {
@@ -3484,33 +3795,24 @@
       if (typeof after === "function") { try { after(); } catch (e) {} }
     }
     function done() { toast(doneMsg || "복사되었습니다! 카톡 채팅에 붙여 넣어 주세요."); finish(); }
-    function fallback() {
-      var ta = document.createElement("textarea");
-      ta.value = text;
-      ta.setAttribute("readonly", "");
-      ta.setAttribute("aria-hidden", "true");
-      ta.style.position = "fixed";
-      ta.style.left = "0"; ta.style.bottom = "0";
-      ta.style.width = "1px"; ta.style.height = "1px";
-      ta.style.opacity = "0.01"; ta.style.fontSize = "16px";
-      document.body.appendChild(ta);
-      var ok = false;
-      try {
-        ta.focus();
-        ta.select();
-        ta.setSelectionRange(0, text.length);
-        ok = document.execCommand("copy");
-      } catch (e) { ok = false; }
-      document.body.removeChild(ta);
-      if (ok) done(); else toast(failMsg || "텍스트를 길게 눌러 복사해 주세요.");
+    function fail() {
+      toast(failMsg || "텍스트를 길게 눌러 복사해 주세요.");
+      finish();
     }
+    // 1순위: 동기 execCommand (안드로이드 카톡 인앱 WebView 호환)
+    try { if (text && execCopyText(text)) { done(); return; } } catch (e) {}
+    // 2순위: 비동기 Clipboard API (Promise 미반환/무반응 WebView 대비 타임아웃 보완)
     try {
-      if (clipboardAllowed() && navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, fallback);
-      } else {
-        fallback();
-      }
-    } catch (e) { fallback(); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        var settled = false;
+        var timer = setTimeout(function () { if (!settled) { settled = true; fail(); } }, 900);
+        var p = navigator.clipboard.writeText(text);
+        if (p && p.then) {
+          p.then(function () { if (settled) return; settled = true; clearTimeout(timer); done(); },
+                 function () { if (settled) return; settled = true; clearTimeout(timer); fail(); });
+        } else { settled = true; clearTimeout(timer); done(); }
+      } else fail();
+    } catch (e2) { fail(); }
   }
 
   /* [요청 내용 복사 + 카톡 보내기] 공통 동작 —
@@ -3522,24 +3824,7 @@
      · 페이지가 넘어가기 전에 복사가 끝나도록 동기 복사(execCommand)를 먼저 시도하고,
        실패하면 비동기 클립보드 API(copyPlainText)로 보완한다. */
   function syncCopyText(text) {
-    var ok = false;
-    var ta = document.createElement("textarea");
-    ta.value = text;
-    ta.setAttribute("readonly", "");
-    ta.setAttribute("aria-hidden", "true");
-    ta.style.position = "fixed";
-    ta.style.left = "0"; ta.style.top = "0";
-    ta.style.width = "1px"; ta.style.height = "1px";
-    ta.style.opacity = "0.01"; ta.style.fontSize = "16px";
-    document.body.appendChild(ta);
-    try {
-      ta.focus();
-      ta.select();
-      ta.setSelectionRange(0, text.length);
-      ok = document.execCommand("copy");
-    } catch (e) { ok = false; }
-    document.body.removeChild(ta);
-    return ok;
+    return execCopyText(text);
   }
   function copyForNavigation(text, doneMsg, failMsg) {
     if (!text) return;
@@ -3782,7 +4067,7 @@
     if (target) {
       setTimeout(function () {
         var sc = $("customScroll");
-        var sel = target === "basePack" ? '#customForm [data-meta="basePack"]' : '#customForm [data-link-items] [data-link-field="url"]';
+        var sel = target === "basePack" ? '#customForm [data-meta="basePack"]' : '#customForm [data-link-entry] [data-link-input="url"]';
         var el = document.querySelector(sel);
         if (!sc || !el) return;
         var top = el.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - 90;
@@ -3933,56 +4218,79 @@
       copyPlainText(STICKER_FORM_TEXT, "스티커 문구 신청 양식을 복사했어요. 카톡 채팅에 붙여 넣어 주세요.", "양식을 길게 눌러 복사해 주세요.");
     });
 
-    // 링크 상품 카드: 입력값 화면 간 동기화 · 추가(최대 10개) · 삭제(최소 1개)
-    function onLinkFieldEdit(el) {
-      var idx = parseInt(el.getAttribute("data-link-idx"), 10);
-      var f = el.getAttribute("data-link-field");
-      if (!(idx >= 0) || !linkItems[idx] || !f) return;
+    // 링크 상품 입력(입력창 1개 고정): 입력값 동기화 · + 목록에 추가·수정·삭제 (② link-order.html 최신 UX와 동일)
+    function onLinkDraftEdit(el) {
+      var f = el.getAttribute("data-link-input");
+      if (!f) return;
       if (f === "qtyUnit" && LINK_QTY_UNITS.indexOf(el.value) < 0) return;
-      linkItems[idx][f] = el.value;
-      var peers = document.querySelectorAll('[data-link-field="' + f + '"][data-link-idx="' + idx + '"]');
+      linkDraft[f] = el.value;
+      var peers = document.querySelectorAll('[data-link-input="' + f + '"]');
       for (var i = 0; i < peers.length; i++) {
         if (peers[i] !== el && peers[i].value !== el.value) peers[i].value = el.value;
       }
-      if (f === "qtyUnit") {
-        var etcs = document.querySelectorAll('[data-link-field="qtyUnitEtc"][data-link-idx="' + idx + '"]');
-        for (var j = 0; j < etcs.length; j++) {
-          etcs[j].hidden = (el.value !== "기타");
-          if (el.value === "기타" && etcs[j] === document.activeElement) { try { etcs[j].focus(); } catch (err) {} }
-        }
-      }
-      persistLinks();
+      refreshLinkEntryDecor();
+      refreshOrderTexts();
     }
     document.addEventListener("input", function (e) {
-      var el = e.target && e.target.closest ? e.target.closest("[data-link-field]") : null;
-      if (el && el.tagName !== "SELECT") onLinkFieldEdit(el);
+      var el = e.target && e.target.closest ? e.target.closest("[data-link-input]") : null;
+      if (el && el.tagName !== "SELECT") onLinkDraftEdit(el);
     });
     document.addEventListener("change", function (e) {
-      var el = e.target && e.target.closest ? e.target.closest("[data-link-field]") : null;
-      if (el) onLinkFieldEdit(el);
+      var el = e.target && e.target.closest ? e.target.closest("[data-link-input]") : null;
+      if (el) {
+        onLinkDraftEdit(el);
+        if (el.getAttribute("data-link-input") === "qtyUnit" && el.value === DIRECT_UNIT) {
+          var box = el.closest("[data-link-entry]");
+          var etc = box ? box.querySelector('[data-link-input="qtyUnitEtc"]') : null;
+          if (etc) { try { etc.focus(); } catch (err) {} }
+        }
+      }
     });
     document.addEventListener("click", function (e) {
       if (!e.target || !e.target.closest) return;
+      var packToggle = e.target.closest("[data-pack-toggle]");
+      if (packToggle) { togglePackComp(parseInt(packToggle.getAttribute("data-pack-toggle"), 10)); return; }
       var add = e.target.closest("[data-link-add]");
-      if (add) {
-        if (linkItems.length >= LINK_MAX) { toast("링크 상품은 최대 " + LINK_MAX + "개까지 추가할 수 있어요."); return; }
-        var group = add.closest(".link-group");
-        linkItems.push(blankLink());
-        renderLinkItems();
+      if (add) { addOrUpdateLink(); return; }
+      var cancel = e.target.closest("[data-link-cancel]");
+      if (cancel) {
+        linkEditingIdx = -1;
+        linkDraft = blankLink();
+        closeLinkOpts();
         persistLinks();
-        var inp = group ? group.querySelector('[data-link-field="url"][data-link-idx="' + (linkItems.length - 1) + '"]') : null;
-        if (inp) { try { inp.scrollIntoView({ block: "center" }); } catch (err) {} inp.focus(); }
+        toast("수정을 취소했어요.");
+        return;
+      }
+      var edit = e.target.closest("[data-link-edit]");
+      if (edit) {
+        var ei = parseInt(edit.getAttribute("data-link-edit"), 10);
+        if (!(ei >= 0 && ei < linkItems.length)) return;
+        linkEditingIdx = ei;
+        linkDraft = normalizeLinkItem(linkItems[ei]);
+        syncLinkEntries();
+        var group = edit.closest(".link-group");
+        var entry = group ? group.querySelector("[data-link-entry]") : null;
+        var optsBox = entry ? entry.querySelector("[data-link-opts]") : null;
+        if (optsBox) optsBox.open = !!linkOptText(linkDraft);
+        renderLinkItems();
+        refreshOrderTexts();
+        if (entry) {
+          try { entry.scrollIntoView({ block: "center" }); } catch (err2) {}
+          var u = entry.querySelector('[data-link-input="url"]');
+          if (u) { try { u.focus({ preventScroll: true }); } catch (err3) { try { u.focus(); } catch (err4) {} } }
+        }
+        toast("링크 " + (ei + 1) + "번을 입력창에 불러왔어요. 고친 뒤 ‘수정 반영’을 눌러 주세요.");
         return;
       }
       var del = e.target.closest("[data-link-del]");
       if (del) {
-        if (linkItems.length <= 1) { toast("링크 상품은 최소 1개는 유지돼요."); return; }
         var di = parseInt(del.getAttribute("data-link-del"), 10);
         if (!(di >= 0 && di < linkItems.length)) return;
         linkItems.splice(di, 1);
-        renderLinkItems();
+        if (linkEditingIdx === di) { linkEditingIdx = -1; linkDraft = blankLink(); closeLinkOpts(); }
+        else if (linkEditingIdx > di) linkEditingIdx--;
         persistLinks();
-        toast("링크 상품을 삭제했어요.");
+        toast("링크 " + (di + 1) + "번을 목록에서 뺐어요.");
       }
     });
 
@@ -4202,6 +4510,7 @@
       saveCartItem(p.id, inp.value);
     });
     $("copyOrderBtn").addEventListener("click", function () {
+      refreshOrderTexts();
       copyOrderText($("orderText"), "먼저 상품을 담아 주세요");
     });
     $("quoteMailCopyBtn").addEventListener("click", function () {
@@ -4216,7 +4525,10 @@
     $("customBack").addEventListener("click", closeCustomSheet);
     $("customClose").addEventListener("click", closeCustomSheet);
     $("customCopyBtn").addEventListener("click", function () {
-      copyOrderText($("customOrderText"), "먼저 맞춤 주문 내용을 입력하거나 상품을 담아 주세요");
+      refreshOrderTexts();
+      var ta = $("customOrderText");
+      if (ta && !ta.value) ta.value = customKakaoText();
+      copyOrderText(ta, "먼저 맞춤 주문 내용을 입력하거나 상품을 담아 주세요");
     });
     $("featHintBtn").addEventListener("click", openFirstTier);
 
