@@ -655,6 +655,13 @@
   }
   .steps b { display: block; font-size: 14.5px; letter-spacing: -0.02em; }
   .steps li > div > span { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.5; margin-top: 2px; }
+  /* S2B 뷰: 절차 1번 제목 1줄 유지 · 3번 불릿 리스트 · 하단 탭바/플로팅 카톡 버튼 여백 보강 */
+  #view-s2b .steps > li > div { flex: 1; min-width: 0; }
+  #view-s2b .steps b { letter-spacing: -0.04em; }
+  .steps .step-bullets { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+  .steps .step-bullets li { display: block; padding-left: 10px; text-indent: -10px; font-size: 12px; letter-spacing: -0.03em; line-height: 1.55; color: var(--muted); }
+  #view-s2b { padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px)); }
+  .consult-band .kakao-note { font-size: 10.5px; letter-spacing: -0.04em; }
   .doc-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 13.5px; }
   .doc-list li { display: flex; gap: 8px; align-items: flex-start; }
   .doc-list li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--navy); flex: none; margin-top: 8px; }
@@ -1857,16 +1864,16 @@
           <b>S2B·서류·1:1 상담</b>
           <span>맞춤견적·불용예산 상담부터 S2B(학교장터) 1인 수의계약·증빙서류까지 1:1로 안내드립니다.</span>
         </div>
-        <a class="btn kakao small" href="https://pf.kakao.com/_EwFxhn/chat">카톡 1:1 상담</a>
-        <p class="kakao-note">※ 누르면 알파종합 공식 카톡 채널로 이동합니다.</p>
+        <a class="btn kakao small" id="s2bKakaoConsultBtn" href="https://pf.kakao.com/_EwFxhn/chat">카톡 1:1 상담</a>
+        <p class="kakao-note">※ 누르면 상담 양식이 복사되고 알파종합 공식 카톡 채널로 이동합니다.</p>
       </div>
 
       <div class="guide-block">
         <h2>진행 절차</h2>
         <ol class="steps">
-          <li><span class="step-no">1</span><div><b>S2B 학교장터 [1인수의(견적요청)]에서 '알파종합' 지정</b><span>지정 후 즉시 견적서·전자계약이 가능합니다.</span></div></li>
+          <li><span class="step-no">1</span><div><b>S2B [1인수의(견적요청)]에서 ‘알파종합’ 지정</b><span>지정 후 즉시 견적서·전자계약이 가능합니다.</span></div></li>
           <li><span class="step-no">2</span><div><b>수량 · 희망 납품일 확정</b><span>수량 구간별 단가로 견적서를 발행해 드립니다.</span></div></li>
-          <li><span class="step-no">3</span><div><b>결제 방식 · 에듀파인 연동</b><span>여성기업 5,000만 원 이하 S2B(학교장터) 1인 수의계약 · 학교 후불 결제 (전자세금계산서) · 학교 법인카드 현장결제 (200만 원 이하)가 가능합니다.</span></div></li>
+          <li><span class="step-no">3</span><div><b>결제 방식 · 에듀파인 연동</b><ul class="step-bullets"><li>• 여성기업 5,000만 원 이하 S2B(학교장터) 1인 수의계약</li><li>• 학교 후불 결제 (전자세금계산서)</li><li>• 학교 법인카드 현장결제 (200만 원 이하)</li></ul></div></li>
           <li><span class="step-no">4</span><div><b>관내(안양·과천·군포·의왕) 무료 직배송</b><span>계약 후 희망 배송일자를 지정해 행정실·보건실·교무실 등 원하는 곳으로 배송합니다.</span></div></li>
         </ol>
         <p class="guide-note">사진·링크 요청 상품은 재고·가격 사정에 따라 동일 규격·평점 우수 유사상품으로 대체 제안될 수 있으며, 반드시 담당자 사전 승인 후 진행됩니다.</p>
@@ -2530,6 +2537,7 @@
   var LINK_MAX = 10;
   var FAST_DELIVERY = "빠른 납품 희망(재고·일정 확인 후 확정)";
   var STICKER_FORM_TEXT = "1행: 색상(빨강·주황·노랑·초록·파랑·남색·보라 중 선택) · 00캠페인\n2행: 00학교\n3행: 문구(20자 내외)\n4행: 발신명/부서명\n\n작성 예시)\n파랑 · 건강 캠페인\n00초등학교\n봄철 황사 예방, 건강한 시작!\n보건실";
+  var S2B_CONSULT_TEXT = "[S2B·서류 1:1 상담 요청]\n• 기관명 / 담당자:\n• 문의 내용: (예: S2B 1인 수의 / 견적서·증빙서류 / 불용예산 상담)\n• 희망 납품일 · 수량:";
   var state = {
     view: "home",
     homeCat: "전체",
@@ -4349,6 +4357,7 @@
     $("copyStickerFormBtn").addEventListener("click", function () {
       copyPlainText(STICKER_FORM_TEXT, "스티커 문구 신청 양식을 복사했어요. 카톡 채팅에 붙여 넣어 주세요.", "양식을 길게 눌러 복사해 주세요.");
     });
+    bindCopyThenKakao($("s2bKakaoConsultBtn"), S2B_CONSULT_TEXT, "상담 양식을 복사했어요. 카톡 채팅에 붙여 넣어 보내 주세요.");
 
     // 링크 상품 입력(입력창 1개 고정): 입력값 동기화 · + 목록에 추가·수정·삭제 (② link-order.html 최신 UX와 동일)
     function onLinkDraftEdit(el) {
