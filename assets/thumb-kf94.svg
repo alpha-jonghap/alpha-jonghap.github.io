@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <rect width="600" height="600" fill="#F1F4F8"/>
+  <g font-family="Pretendard, 'Noto Sans CJK KR', 'Apple SD Gothic Neo', sans-serif">
+
+    <rect x="28" y="28" width="190" height="42" rx="21" fill="#FFFFFF" stroke="#DFE5EC" stroke-width="2"/>
+    <text x="123" y="56" font-size="20" font-weight="800" fill="#13294A" text-anchor="middle">KF94 대형 100매</text>
+
+    <!-- 마스크 -->
+    <path d="M300 122 L162 172 Q140 180 142 202 L168 342 Q174 380 214 384 L300 394 L386 384 Q426 380 432 342 L458 202 Q460 180 438 172 Z" fill="#FFFFFF" stroke="#9FB2C8" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M192 186 Q300 156 408 186" fill="none" stroke="#13294A" stroke-width="7" stroke-linecap="round"/>
+    <path d="M300 196 L300 388" stroke="#C9D5E6" stroke-width="4"/>
+    <path d="M232 214 Q240 300 252 380" fill="none" stroke="#C9D5E6" stroke-width="3.5"/>
+    <path d="M368 214 Q360 300 348 380" fill="none" stroke="#C9D5E6" stroke-width="3.5"/>
+    <path d="M146 214 Q84 246 134 292" fill="none" stroke="#13294A" stroke-width="5" stroke-linecap="round"/>
+    <path d="M454 214 Q516 246 466 292" fill="none" stroke="#13294A" stroke-width="5" stroke-linecap="round"/>
+    <rect x="264" y="268" width="72" height="30" rx="8" fill="#FFD83B"/>
+    <text x="300" y="290" font-size="18" font-weight="800" fill="#13294A" text-anchor="middle">KF94</text>
+
+    <!-- 하단 띠 -->
+    <rect x="0" y="466" width="600" height="134" fill="#13294A"/>
+    <text x="300" y="524" font-size="29" font-weight="800" fill="#FFFFFF" text-anchor="middle">숲의향 KF94 새부리형 대형</text>
+    <text x="300" y="562" font-size="19" font-weight="500" fill="#C9D5E6" text-anchor="middle">개별포장 · 100매/박스 · 1박스 단품</text>
+
+  </g>
+</svg>

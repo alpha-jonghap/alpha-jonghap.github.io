@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <rect width="600" height="600" fill="#F1F4F8"/>
+  <g font-family="Pretendard, 'Noto Sans CJK KR', 'Apple SD Gothic Neo', sans-serif">
+
+    <!-- 1. KF94 대형 100매 -->
+    <rect x="16" y="16" width="272" height="272" rx="22" fill="#FFFFFF" stroke="#E4E9F0" stroke-width="2"/>
+    <rect x="30" y="30" width="188" height="38" rx="19" fill="#EFF3F8"/>
+    <text x="46" y="56" font-size="19" font-weight="700" fill="#13294A">KF94 대형 100매</text>
+    <path d="M152 146 L88 178 Q80 183 82 194 L94 250 Q98 264 116 266 L152 270 L188 266 Q206 264 210 250 L222 194 Q224 183 216 178 Z" fill="#FFFFFF" stroke="#A9B8CB" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M110 190 Q152 178 194 190" fill="none" stroke="#13294A" stroke-width="4" stroke-linecap="round"/>
+    <path d="M152 176 L152 264" stroke="#C4D0DE" stroke-width="3"/>
+    <path d="M118 216 Q132 244 128 262" fill="none" stroke="#C4D0DE" stroke-width="2.5"/>
+    <path d="M186 216 Q172 244 176 262" fill="none" stroke="#C4D0DE" stroke-width="2.5"/>
+    <path d="M84 196 Q52 208 72 234" fill="none" stroke="#13294A" stroke-width="3" stroke-linecap="round"/>
+    <path d="M220 196 Q252 208 232 234" fill="none" stroke="#13294A" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- 2. 물티슈 10매×100팩 -->
+    <rect x="312" y="16" width="272" height="272" rx="22" fill="#FFFFFF" stroke="#E4E9F0" stroke-width="2"/>
+    <rect x="326" y="30" width="210" height="38" rx="19" fill="#EFF3F8"/>
+    <text x="342" y="56" font-size="19" font-weight="700" fill="#13294A">물티슈 10매×100팩</text>
+    <rect x="366" y="134" width="164" height="132" rx="18" fill="#BFE3F5" stroke="#6FA9C9" stroke-width="3"/>
+    <rect x="366" y="226" width="164" height="40" rx="14" fill="#4E9CC4"/>
+    <text x="448" y="253" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">휴대용 물티슈</text>
+    <rect x="408" y="154" width="80" height="38" rx="15" fill="#FFFFFF" stroke="#6FA9C9" stroke-width="3"/>
+    <path d="M420 154 Q430 120 462 126 Q484 130 470 154 Z" fill="#FFFFFF" stroke="#6FA9C9" stroke-width="3" stroke-linejoin="round"/>
+
+    <!-- 3. 화재대피 구조손수건 30개 -->
+    <rect x="16" y="312" width="272" height="272" rx="22" fill="#FFFFFF" stroke="#E4E9F0" stroke-width="2"/>
+    <rect x="30" y="326" width="188" height="38" rx="19" fill="#EFF3F8"/>
+    <text x="46" y="352" font-size="19" font-weight="700" fill="#13294A">구조손수건 30개</text>
+    <rect x="98" y="404" width="112" height="152" rx="20" fill="#D7412F" stroke="#9F2B1E" stroke-width="3"/>
+    <rect x="98" y="466" width="112" height="30" fill="#FFD83B"/>
+    <path d="M154 420 Q167 438 158 450 Q154 457 146 452 Q136 444 142 430 Q146 420 154 420 Z" fill="#FFD83B"/>
+    <text x="154" y="487" font-size="15" font-weight="800" fill="#13294A" text-anchor="middle">화재대피</text>
+    <text x="154" y="528" font-size="18" font-weight="800" fill="#FFFFFF" text-anchor="middle">구조손수건</text>
+
+    <!-- 4. 요약 타일 -->
+    <rect x="312" y="312" width="272" height="272" rx="22" fill="#13294A"/>
+    <text x="448" y="410" font-size="35" font-weight="800" fill="#FFD83B" text-anchor="middle">안전·위생</text>
+    <text x="448" y="452" font-size="26" font-weight="700" fill="#FFFFFF" text-anchor="middle">대비 세트</text>
+    <line x1="418" y1="478" x2="478" y2="478" stroke="#FFD83B" stroke-width="4" stroke-linecap="round"/>
+    <text x="448" y="514" font-size="19" font-weight="600" fill="#C9D5E6" text-anchor="middle">3종 구성</text>
+
+  </g>
+</svg>

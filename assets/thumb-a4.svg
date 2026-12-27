@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <rect width="600" height="600" fill="#F1F4F8"/>
+  <g font-family="Pretendard, 'Noto Sans CJK KR', 'Apple SD Gothic Neo', sans-serif">
+
+    <rect x="28" y="28" width="150" height="42" rx="21" fill="#FFFFFF" stroke="#DFE5EC" stroke-width="2"/>
+    <text x="103" y="56" font-size="20" font-weight="800" fill="#13294A" text-anchor="middle">A4 2,500매</text>
+
+    <!-- 종이 한 묶음(포장) -->
+    <rect x="170" y="112" width="264" height="70" rx="10" fill="#FFFFFF" stroke="#C4D0DE" stroke-width="3"/>
+    <rect x="170" y="112" width="264" height="20" rx="10" fill="#EAF0F8"/>
+    <line x1="196" y1="152" x2="300" y2="152" stroke="#C4D0DE" stroke-width="4" stroke-linecap="round"/>
+    <line x1="196" y1="164" x2="262" y2="164" stroke="#DCE4EE" stroke-width="4" stroke-linecap="round"/>
+    <text x="404" y="160" font-size="21" font-weight="800" fill="#13294A" text-anchor="end">A4 · 80g</text>
+
+    <!-- 복사용지 박스 -->
+    <rect x="126" y="182" width="348" height="238" rx="16" fill="#13294A"/>
+    <rect x="126" y="304" width="348" height="46" fill="#FFD83B"/>
+    <text x="300" y="336" font-size="24" font-weight="800" fill="#13294A" text-anchor="middle">페이퍼원</text>
+    <text x="300" y="292" font-size="26" font-weight="800" fill="#FFFFFF" text-anchor="middle">디지털 복사용지</text>
+    <text x="300" y="390" font-size="20" font-weight="600" fill="#C9D5E6" text-anchor="middle">2,500매 / 박스</text>
+
+    <!-- 하단 띠 -->
+    <rect x="0" y="466" width="600" height="134" fill="#13294A"/>
+    <text x="300" y="524" font-size="30" font-weight="800" fill="#FFFFFF" text-anchor="middle">페이퍼원 디지털 A4 복사용지</text>
+    <text x="300" y="562" font-size="19" font-weight="500" fill="#C9D5E6" text-anchor="middle">80g · 2,500매/박스 · 1박스 단품</text>
+
+  </g>
+</svg>
