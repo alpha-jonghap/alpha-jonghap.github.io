@@ -1062,7 +1062,9 @@
   .quote-more[open] .quote-more-arrow { transform: rotate(90deg); }
   .quote-more-body { display: flex; flex-direction: column; gap: 8px; padding: 2px 0; }
   .quote-more-body .order-text { min-height: 150px; }
-  .quote-more-btns { display: flex; flex-direction: column; gap: 8px; }
+  .quote-more-btns { display: flex; flex-direction: column; gap: 14px; }
+  .quote-more-item { display: flex; flex-direction: column; gap: 5px; }
+  .quote-more-desc { margin: 0; font-size: 11px; line-height: 1.45; color: var(--muted); text-align: center; word-break: keep-all; letter-spacing: -0.01em; }
   .quote-more-btn {
     display: flex; align-items: center; justify-content: center; width: 100%; min-height: 46px;
     padding: 0 14px; border-radius: 12px; border: 1px solid #C9D3E0; background: #FFFFFF;
@@ -1870,13 +1872,18 @@
           <p class="quote-main-note">포장·스티커·하역까지 한 번에 선택 · 누르면 자동 복사</p>
           <a class="quote-sub-link" id="quoteKakaoLink" href="https://pf.kakao.com/_EwFxhn/chat">사진 첨부·궁금한 점만 카톡으로 묻기 ›</a>
           <details class="quote-more" id="quoteMore">
-            <summary class="quote-more-summary"><span class="quote-more-arrow" aria-hidden="true">▸</span> 복사·이메일 등 다른 방법</summary>
+            <summary class="quote-more-summary"><span class="quote-more-arrow" aria-hidden="true">▸</span> 다른 방법 (메일·품의서)</summary>
             <div class="quote-more-body">
               <textarea class="order-text" id="orderText" readonly rows="9" aria-label="주문 문구 미리보기"></textarea>
               <div class="quote-more-btns">
-                <button class="quote-more-btn" id="copyOrderBtn" type="button">주문 내역 복사하기</button>
-                <button class="quote-more-btn" id="quoteMailCopyBtn" type="button">이메일 양식 복사</button>
-                <button class="quote-more-btn" id="copyKakaoBtn" type="button">카톡 주소 복사</button>
+                <div class="quote-more-item">
+                  <button class="quote-more-btn" id="copyOrderBtn" type="button">내부 품의서 작성용 텍스트 복사</button>
+                  <p class="quote-more-desc">에듀파인·품의서·메신저에 품목·수량·금액을 붙여넣을 때</p>
+                </div>
+                <div class="quote-more-item">
+                  <button class="quote-more-btn" id="quoteMailCopyBtn" type="button">이메일로 견적 요청하기 (양식 복사)</button>
+                  <p class="quote-more-desc">PC 메일(bowwow1013@gmail.com)에 그대로 붙여넣어 보낼 때</p>
+                </div>
               </div>
             </div>
           </details>
@@ -4197,7 +4204,6 @@
     $("copyOrderBtn").addEventListener("click", function () {
       copyOrderText($("orderText"), "먼저 상품을 담아 주세요");
     });
-    $("copyKakaoBtn").addEventListener("click", copyKakaoAddress);
     $("quoteMailCopyBtn").addEventListener("click", function () {
       copyMailForm(quoteEmailSubjectText(), quoteEmailBodyText());
     });

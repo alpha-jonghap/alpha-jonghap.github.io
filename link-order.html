@@ -1274,7 +1274,9 @@
   .link-more-summary::marker { content: ""; }
   .link-more-arrow { display: inline-block; font-size: 10px; line-height: 1; color: #FFE27A; transition: transform 140ms ease-out; }
   .link-more[open] .link-more-arrow { transform: rotate(90deg); }
-  .link-more-body { display: flex; flex-direction: column; gap: 8px; padding: 2px 0 2px; }
+  .link-more-body { display: flex; flex-direction: column; gap: 14px; padding: 2px 0 2px; }
+  .link-more-item { display: flex; flex-direction: column; gap: 5px; }
+  .link-more-desc { margin: 0; font-size: 11px; line-height: 1.45; color: #C4D0E0; text-align: center; word-break: keep-all; letter-spacing: -0.01em; }
   .link-more-btn {
     display: flex; align-items: center; justify-content: center; width: 100%; min-height: 46px;
     padding: 0 14px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.32);
@@ -1390,11 +1392,16 @@
           <p class="link-main-note">포장·스티커·하역까지 한 번에 선택 · 누르면 자동 복사</p>
           <a class="link-sub-link" id="linkOrderKakao" href="https://pf.kakao.com/_EwFxhn/chat">사진 첨부·궁금한 점만 카톡으로 묻기 ›</a>
           <details class="link-more" id="linkMore">
-            <summary class="link-more-summary"><span class="link-more-arrow" aria-hidden="true">▸</span> 복사·이메일 등 다른 방법</summary>
+            <summary class="link-more-summary"><span class="link-more-arrow" aria-hidden="true">▸</span> 다른 방법 (메일·품의서)</summary>
             <div class="link-more-body">
-              <button type="button" class="link-more-btn" id="linkCopyOrderBtn" data-link-copy>입력 내용 복사</button>
-              <button type="button" class="link-more-btn" id="linkMailCopyBtn">이메일 양식 복사</button>
-              <button type="button" class="link-more-btn" id="linkKakaoCopyBtn">카톡 주소 복사</button>
+              <div class="link-more-item">
+                <button type="button" class="link-more-btn" id="linkCopyOrderBtn" data-link-copy>내부 품의서 작성용 텍스트 복사</button>
+                <p class="link-more-desc">에듀파인·품의서·메신저에 품목·수량·금액을 붙여넣을 때</p>
+              </div>
+              <div class="link-more-item">
+                <button type="button" class="link-more-btn" id="linkMailCopyBtn">이메일로 견적 요청하기 (양식 복사)</button>
+                <p class="link-more-desc">PC 메일(bowwow1013@gmail.com)에 그대로 붙여넣어 보낼 때</p>
+              </div>
             </div>
           </details>
         </div>
@@ -1836,7 +1843,7 @@
     bindCopyThenOpen($("linkOrderForm"), linkOrderText, "입력한 링크·수량을 복사했어요. 복사한 내용을 참고해 열리는 신청서의 항목을 채워 주세요.");
     bindCopyThenOpen($("linkOrderKakao"), linkOrderText, "입력한 링크·수량을 복사했어요. 카톡 채팅에 붙여 넣어 주세요.");
 
-    // 통일 하단 액션 접이식 내부: 이메일 양식 복사 · 카톡 주소 복사
+    // 통일 하단 액션 접이식 내부: 이메일 양식 복사
     var linkMailCopyBtn = $("linkMailCopyBtn");
     if (linkMailCopyBtn) linkMailCopyBtn.addEventListener("click", function () {
       saveDraft();
@@ -1844,10 +1851,6 @@
       if (!mailTxt) { toast("먼저 상품 링크를 입력해 주세요"); focusUrl(true); return; }
       var mailFull = "받는 사람: bowwow1013@gmail.com\n제목: [알파종합] 링크 상품 주문·견적 문의\n\n" + mailTxt;
       copyPlainText(mailFull, "이메일 양식이 복사되었습니다. bowwow1013@gmail.com 으로 붙여넣어 보내 주세요", "양식을 길게 눌러 복사해 주세요.");
-    });
-    var linkKakaoCopyBtn = $("linkKakaoCopyBtn");
-    if (linkKakaoCopyBtn) linkKakaoCopyBtn.addEventListener("click", function () {
-      copyPlainText("pf.kakao.com/_EwFxhn/chat", "카톡 주소를 복사했어요. 카톡 채팅창에 붙여 넣어 주세요.", "주소를 길게 눌러 복사해 주세요.");
     });
 
     // 뒤로가기·앱 전환·창 닫기 직전에 입력 내용 보관 (돌아오면 그대로 복원)
