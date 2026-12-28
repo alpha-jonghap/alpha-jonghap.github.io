@@ -608,6 +608,17 @@
   .foot .foot-mail { font-weight: 600; color: var(--navy); user-select: text; -webkit-user-select: text; }
   .request-preview { user-select: text; -webkit-user-select: text; }
   .foot .fine { color: #6B7280; font-size: 11.5px; margin-top: 10px; }
+  /* ---------- 하단 푸터 공유 버튼 ---------- */
+  .foot-share {
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    width: 100%; min-height: 46px; margin: 16px 0 0; padding: 10px 14px;
+    border: 1px solid #C8D2DF; border-radius: 12px; background: #FFFFFF;
+    color: var(--navy); font-size: 13.5px; font-weight: 700; letter-spacing: -0.02em;
+    line-height: 1.35; word-break: keep-all; text-align: center;
+    box-shadow: 0 1px 2px rgba(19, 41, 74, 0.04);
+  }
+  .foot-share svg { flex: none; width: 17px; height: 17px; }
+  .foot-share:active { background: #EEF2F7; border-color: #AEBBCB; }
 
   /* ---------- 카테고리 / 검색 / 안내 공통 ---------- */
   .view-head { padding: 20px 16px 2px; }
@@ -3940,6 +3951,45 @@
   /* [요청 내용 복사 + 카톡 보내기] 공통 동작 —
      누르면 클립보드에 복사 + 토스트 안내 후, 잠시 뒤 <a href> 기본 이동을 그대로 발생시킨다.
      (주소는 파일에 적힌 <a href> 를 쓰므로, Pickle앱 스크린·카톡 인앱 브라우저 어디서든 동작) */
+  /* ---------------- 주변 선생님·다른 학교에 공유하기 ----------------
+     · navigator.share 지원 시(모바일 기본 브라우저): OS 공유 시트 호출
+       (사용자가 취소한 AbortError는 조용히 무시, 그 외 오류는 복사 폴백으로 전환)
+     · 미지원 시(안드로이드 카톡 인앱 WebView 등): 추천 문구+링크를 클립보드로 복사
+       (동기 textarea.select + setSelectionRange(0,999999) + execCommand('copy') 최우선,
+        navigator.clipboard.writeText 보조) */
+  var SHARE_APP_TITLE = "알파종합 — 학교·공공기관 통합납품";
+  var SHARE_APP_TEXT = "여성기업·S2B 1인 수의계약 납품업체 알파종합입니다. 카탈로그·링크 주문·행정서류 7종을 간편하게 이용해 보세요.";
+  var SHARE_APP_URL = "https://alpha-jonghap.github.io/";
+  var SHARE_APP_COPY = [
+    "[알파종합] 학교·공공기관 통합납품",
+    "여성기업·S2B 1인 수의계약 · 행정서류 7종 일괄 제공",
+    "",
+    "• 상품 카탈로그: https://alpha-jonghap.github.io/",
+    "• 카톡 채널: https://pf.kakao.com/_EwFxhn"
+  ].join("\n");
+  var SHARE_APP_DONE = "추천 문구와 링크를 복사했어요! 카톡 채팅방에 붙여 넣어 공유해 주세요.";
+  var SHARE_APP_FAIL = "복사하지 못했어요. 아래 주소를 길게 눌러 복사해 주세요: https://alpha-jonghap.github.io/";
+  function shareApp() {
+    function copyFallback() {
+      copyPlainText(SHARE_APP_COPY, SHARE_APP_DONE, SHARE_APP_FAIL);
+    }
+    if (typeof navigator.share === "function") {
+      try {
+        var p = navigator.share({ title: SHARE_APP_TITLE, text: SHARE_APP_TEXT, url: SHARE_APP_URL });
+        if (p && typeof p.catch === "function") {
+          p.catch(function (err) {
+            if (err && err.name === "AbortError") return;
+            copyFallback();
+          });
+        }
+        return;
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+    }
+    copyFallback();
+  }
+
   /* [복사 → 같은 탭 이동] 정적 HTTPS 사이트용 공통 동작 —
      · 실제 사용자 클릭의 <a href> 기본 이동을 그대로 둔다.
        (카카오톡 인앱 브라우저는 스크립트 이동·합성 클릭을 막고 실제 클릭만 허용하기 때문)
@@ -4239,6 +4289,10 @@
       '<p>상담 월~금 08:00~18:00</p>' +
       '<p><a href="tel:010-8414-7502">010-8414-7502</a> · <span class="foot-mail">bowwow1013@gmail.com</span></p>' +
       '<p>카카오톡 채널 <a href="https://pf.kakao.com/_EwFxhn/chat">알파종합</a></p>' +
+      '<button type="button" class="foot-share" data-share-app>' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"></path></svg>' +
+        '<span>주변 선생님·다른 학교에 공유하기</span>' +
+      '</button>' +
       '<p class="fine">모든 가격은 부가세·배송비 포함 단가입니다. 구성품은 제조사 사정에 따라 동급 이상 제품으로 대체 출고될 수 있습니다. 견적서 유효기간 7~14일 (발송일 기준).</p>'
     );
   }
@@ -4676,6 +4730,8 @@
     // 상품링크 공유방법 안내 탭 (쿠팡 / 네이버) · 이메일 양식 복사
     document.addEventListener("click", function (e) {
       if (!e.target || !e.target.closest) return;
+      var shareBtn = e.target.closest("[data-share-app]");
+      if (shareBtn) { e.preventDefault(); shareApp(); return; }
       var tab = e.target.closest("[data-share-tab]");
       if (tab) {
         var key = tab.getAttribute("data-share-tab");
