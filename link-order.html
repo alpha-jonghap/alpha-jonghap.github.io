@@ -1701,6 +1701,14 @@
     } catch (e) {}
     return false;
   }
+  /* 모바일 공유 텍스트(예: "[네이버 스마트스토어] 상품명 https://naver.me/…")에서 첫 URL만 추출 (2026-12-29) */
+  function extractFirstUrlFromText(u) {
+    var s = String(u || "").trim();
+    if (!s) return "";
+    if (!/\s/.test(s) && /^https?:\/\//i.test(s)) return s;
+    var m = /https?:\/\/[^\s<>"'\]\)]+/i.exec(s);
+    return m ? m[0] : s;
+  }
   /* 글 안에 http(s) URL이 들어 있으면 허용 도메인 외 첫 URL을 돌려준다 */
   function findDisallowedUrlInText(text) {
     var s = String(text || "");
@@ -2259,7 +2267,7 @@
   /* ---------------- 입력창 1개 (URL → 수량·단위 → 색상·규격 접기) ---------------- */
   function readInputs() {
     var it = blankLink();
-    it.url = $("linkUrlInput").value.trim();
+    it.url = extractFirstUrlFromText($("linkUrlInput").value);
     it.name = $("linkNameInput").value.trim().slice(0, 60);
     it.photo = isSafePhoto(pendingPhoto) ? pendingPhoto : "";
     it.qty = $("linkQtyInput").value.trim();
