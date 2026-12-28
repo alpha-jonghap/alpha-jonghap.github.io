@@ -1151,7 +1151,7 @@
   }
   .link-input-open[hidden] { display: none; }
 
-  /* 상품명 / 별칭 · 상품 사진 첨부 (선택 · 기기 내 처리) */
+  /* 상품명 / 별칭 · 상품 사진 첨부 (선택 · 접수 시 서버 전송) */
   .link-photo-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
   .link-photo-box {
     display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 4px 6px 4px 8px; min-width: 0;
@@ -1531,14 +1531,14 @@
             <div class="link-photo-field">
               <span class="link-field-label" id="linkPhotoLabel">상품 사진 첨부 <span class="link-field-opt">(선택)</span></span>
               <div class="link-photo-box">
-                <label class="link-photo-btn" for="linkPhotoInput" data-photo-btn-label>📷 사진 선택</label>
+                <label class="link-photo-btn" for="linkPhotoInput" data-photo-btn-label>📷 사진 추가</label>
                 <input id="linkPhotoInput" class="sr-only" type="file" accept="image/*" aria-labelledby="linkPhotoLabel">
                 <div class="link-photo-preview" data-photo-preview hidden>
                   <img class="link-photo-thumb" data-photo-img alt="첨부한 상품 사진 미리보기">
                   <span class="link-photo-caption" data-photo-caption>사진 첨부됨</span>
                   <button type="button" class="link-photo-x" data-photo-remove aria-label="첨부한 상품 사진 제거">×</button>
                 </div>
-                <span class="link-photo-hint" data-photo-hint>기기 안에서만 저장 · 서버로 올리지 않아요</span>
+                <span class="link-photo-hint" data-photo-hint>주문·납품 검수용으로 담당자에게만 전달돼요</span>
               </div>
             </div>
             <div class="link-qty-field">
@@ -1643,8 +1643,12 @@
   var STORE_TTL = 7 * 24 * 60 * 60 * 1000; // 임시저장 7일
   var linkItems = [];      // 담은 링크 목록
   var editingIdx = -1;     // 수정 중인 목록 번호 (-1이면 새 항목 추가)
-  var pendingPhoto = "";   // 입력창에 첨부된 상품 사진 (최대 240×240 JPEG dataURL · 기기 내에서만 처리)
-  var PHOTO_MAX = 240;
+  var pendingPhoto = "";   // 입력창에 첨부된 상품 사진 (긴 변 최대 1200px JPEG q0.78 dataURL · 접수 시 서버 전송)
+  var PHOTO_MAX = 1200;             // 긴 변 최대 1200px
+  var PHOTO_QUALITY = 0.78;         // JPEG 품질
+  var PHOTO_MAX_DECODED = 1024 * 1024;   // 장당 최대 1MB (서버 MAX_PHOTO_BYTES 와 동일)
+  var PHOTO_MAX_DATAURL = 1400000;       // dataURL 문자 길이 상한(≈1MB 디코드 + 접두어)
+  var PHOTO_LIMIT = 5;              // 주문 1건 최대 5장 (서버 MAX_PHOTOS 와 동일)
   var toastTimer = null;
 
   /* ---------------- 유틸 ---------------- */
@@ -1747,14 +1751,30 @@
     } catch (e) {}
     return "";
   }
-  /* 첨부 사진 dataURL 검증 (기기 내 리사이즈 결과만 허용) */
+  /* 첨부 사진 dataURL 검증 (기기 내 리사이즈 결과만 허용 · 최대 1MB 디코드) */
   function isSafePhoto(v) {
-    return typeof v === "string" && /^data:image\/(jpeg|jpg|png|webp);base64,/i.test(v) && v.length < 400000;
+    return typeof v === "string" && /^data:image\/(jpeg|jpg|png|webp);base64,/i.test(v) && v.length <= PHOTO_MAX_DATAURL;
   }
-  /* 상품 사진 → 기기 내 canvas 리사이즈(최대 240×240) → JPEG dataURL (서버 업로드·로그인 없음) */
+  function photoDecodedBytes(dataUrl) {
+    var b64 = String(dataUrl || "").split(",")[1] || "";
+    var pad = b64.slice(-2) === "==" ? 2 : (b64.slice(-1) === "=" ? 1 : 0);
+    return Math.floor(b64.length * 3 / 4) - pad;
+  }
+  /* 현재 담긴 사진 수 (한도 검사용 — 수정 중인 항목은 입력창 pendingPhoto 로 대체해 계산) */
+  function photoCountForLimit() {
+    var n = 0;
+    for (var i = 0; i < linkItems.length; i++) {
+      if (i === editingIdx) continue;
+      if (isSafePhoto(linkItems[i].photo)) n++;
+    }
+    if (isSafePhoto(pendingPhoto)) n++;
+    return n;
+  }
+  /* 상품 사진 → 기기 내 canvas 리사이즈(긴 변 최대 1200px · JPEG q0.78 · 흰 배경) → 접수 시 서버 전송 */
   function processPhotoFile(file) {
     if (!file) return;
     if (!/^image\//i.test(file.type || "")) { toast("이미지 파일만 첨부할 수 있어요."); return; }
+    if (!isSafePhoto(pendingPhoto) && photoCountForLimit() >= PHOTO_LIMIT) { toast("사진은 최대 " + PHOTO_LIMIT + "장까지 첨부할 수 있어요."); return; }
     if (file.size > 20 * 1024 * 1024) { toast("사진이 너무 큽니다. 20MB 이하 사진을 선택해 주세요."); return; }
     var reader = new FileReader();
     reader.onerror = function () { toast("사진을 읽지 못했어요. 다른 사진으로 시도해 주세요."); };
@@ -1772,7 +1792,19 @@
           var cx = cv.getContext("2d");
           cx.fillStyle = "#FFFFFF"; cx.fillRect(0, 0, tw, th);
           cx.drawImage(img, 0, 0, tw, th);
-          pendingPhoto = cv.toDataURL("image/jpeg", 0.82);
+          var qualities = [PHOTO_QUALITY, 0.68, 0.58];
+          var encoded = "";
+          for (var qi = 0; qi < qualities.length; qi++) {
+            encoded = cv.toDataURL("image/jpeg", qualities[qi]);
+            if (photoDecodedBytes(encoded) <= PHOTO_MAX_DECODED) break;
+          }
+          if (photoDecodedBytes(encoded) > PHOTO_MAX_DECODED) {
+            pendingPhoto = "";
+            renderPhotoPreview();
+            toast("사진 용량이 너무 커요. 다른 사진으로 시도해 주세요.");
+            return;
+          }
+          pendingPhoto = encoded;
           renderPhotoPreview();
           saveDraft();
         } catch (err) {
@@ -1794,7 +1826,7 @@
     if (img) { if (has) img.src = pendingPhoto; else img.removeAttribute("src"); }
     if (prev) prev.hidden = !has;
     if (hint) hint.hidden = has;
-    if (lbl) lbl.textContent = has ? "📷 사진 변경" : "📷 사진 선택";
+    if (lbl) lbl.textContent = has ? "📷 사진 변경" : "📷 사진 추가";
   }
 
   /* ================ 주문내용 확인 목록 (PNG) 생성 ================ */
