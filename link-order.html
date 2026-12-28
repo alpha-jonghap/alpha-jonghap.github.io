@@ -1394,6 +1394,8 @@
     text-decoration: none; text-align: center; word-break: keep-all;
   }
   .confirm-save:active { background: var(--yellow); border-color: var(--yellow); }
+  .confirm-prefill-note { margin: 8px 2px 0; font-size: 12px; line-height: 1.5; color: #92400E; font-weight: 700; text-align: center; word-break: keep-all; }
+  .confirm-prefill-note[hidden] { display: none; }
   .confirm-foot {
     flex: none; display: flex; gap: 8px; padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
     border-top: 1px solid var(--line); background: #FFFFFF;
@@ -1574,7 +1576,8 @@
         <div class="confirm-loading" id="confirmLoading">확인서 이미지를 만드는 중…</div>
       </div>
       <p class="confirm-tip">이미지를 길게 눌러 저장하거나 카톡으로 바로 보낼 수 있습니다.</p>
-      <a class="confirm-save" id="confirmSave" href="#" download="알파종합_주문내용확인목록.png">PNG 이미지 저장</a>
+      <a class="confirm-save" id="confirmSave" href="#" download="알파종합_주문내용확인목록.png">내가 주문한 목록 사진 저장</a>
+      <p class="confirm-prefill-note" id="confirmGoNote" hidden></p>
     </div>
     <div class="confirm-foot">
       <button type="button" class="confirm-back-btn" id="confirmBackBtn">← 돌아가서 수정하기</button>
@@ -1712,6 +1715,17 @@
 
   /* ================ 주문내용 확인 목록 (PNG) 생성 ================ */
   var CONFIRM_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdl7WT6Li-iYydOeVZngMY7DB4kySwI0gBwLZbfMOlOHRm4pQ/viewform";
+  // 구글 폼 #2 ‘상품 링크(URL) · 옵션 · 수량’ 문항 entry ID (viewform FB_PUBLIC_LOAD_DATA_에서 추출)
+  var CONFIRM_FORM_ENTRY_LINK = "1624774490";
+  var CONFIRM_FORM_PREFILL_MAX = 4000; // 이 길이를 넘는 prefill URL은 기본 신청서 주소로 안전 폴백
+  function buildConfirmFormUrl(text) {
+    if (!text) return { url: CONFIRM_FORM_URL, prefilled: false, tooLong: false };
+    try {
+      var u = CONFIRM_FORM_URL + "?usp=pp_url&entry." + CONFIRM_FORM_ENTRY_LINK + "=" + encodeURIComponent(text);
+      if (u.length > CONFIRM_FORM_PREFILL_MAX) return { url: CONFIRM_FORM_URL, prefilled: false, tooLong: true };
+      return { url: u, prefilled: true, tooLong: false };
+    } catch (e) { return { url: CONFIRM_FORM_URL, prefilled: false, tooLong: false }; }
+  }
   var CONFIRM_FONT = '"Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
   var lastConfirmDataUrl = "";
   var confirmTicket = 0;
@@ -2046,6 +2060,19 @@
     loading.hidden = false;
     loading.textContent = "확인서 이미지를 만드는 중…";
     if (save) { save.href = "#"; save.download = "알파종합_주문내용확인목록_" + confirmFileStamp(when) + ".png"; }
+    // 이대로 링크 접수하기: 구글 폼 #2 ‘상품 링크(URL) · 옵션 · 수량’ 칸에 담은 목록을 미리 채운 주소로 연결
+    var goBtnOpen = $("confirmGoBtn"), goNoteOpen = $("confirmGoNote");
+    var goInfoOpen = buildConfirmFormUrl(linkOrderText());
+    if (goBtnOpen) goBtnOpen.setAttribute("href", goInfoOpen.url);
+    if (goNoteOpen) {
+      if (goInfoOpen.tooLong) {
+        goNoteOpen.textContent = "내용이 길어 신청서 자동 입력을 건너뛰었어요. 복사한 내용을 신청서에 붙여넣어 주세요.";
+        goNoteOpen.hidden = false;
+      } else {
+        goNoteOpen.textContent = "";
+        goNoteOpen.hidden = true;
+      }
+    }
     if (sheet) { sheet.classList.add("open"); sheet.setAttribute("aria-hidden", "false"); }
     if (back) { back.classList.add("open"); back.setAttribute("aria-hidden", "false"); }
     document.body.classList.add("confirm-open");
@@ -2550,7 +2577,8 @@
         toast("이미지를 길게 눌러 저장하거나 카톡으로 바로 보내 주세요.");
       }
     });
-    // 이대로 링크 접수하기: 전체 목록 자동 복사(동기 execCommand 1순위) + 구글 폼 #2 이동(정적 href)
+    // 이대로 링크 접수하기: 전체 목록 자동 복사(동기 execCommand 1순위) + 구글 폼 #2 이동
+    //   → ‘상품 링크(URL) · 옵션 · 수량’ 칸은 usp=pp_url&entry.1624774490=… 로 미리 채워진 주소로 이동
     var confirmGoBtn = $("confirmGoBtn");
     if (confirmGoBtn) confirmGoBtn.addEventListener("click", function (e) {
       saveDraft();
@@ -2561,7 +2589,15 @@
         focusUrl(true);
         return;
       }
-      copyForNavigation(goText, "입력한 링크·수량을 복사했어요. 열리는 신청서에 붙여넣어 주세요.", "입력 내용을 길게 눌러 복사해 주세요.");
+      var goInfo = buildConfirmFormUrl(goText);
+      if (confirmGoBtn.setAttribute) confirmGoBtn.setAttribute("href", goInfo.url);
+      if (goInfo.prefilled) {
+        copyForNavigation(goText, "입력한 링크·수량을 복사했어요. 열리는 신청서에 자동으로 채워집니다.", "입력 내용을 길게 눌러 복사해 주세요.");
+      } else if (goInfo.tooLong) {
+        copyForNavigation(goText, "내용이 길어 자동 입력을 건너뛰었어요. 복사한 내용을 신청서에 붙여넣어 주세요.", "입력 내용을 길게 눌러 복사해 주세요.");
+      } else {
+        copyForNavigation(goText, "입력한 링크·수량을 복사했어요. 열리는 신청서에 붙여넣어 주세요.", "입력 내용을 길게 눌러 복사해 주세요.");
+      }
       setTimeout(closeConfirmSheet, 0);
     });
     bindCopyThenOpen($("linkOrderKakao"), linkOrderText, "입력한 링크·수량을 복사했어요. 카톡 채팅에 붙여 넣어 주세요.");
