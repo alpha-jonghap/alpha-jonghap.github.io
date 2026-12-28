@@ -22,7 +22,7 @@
   var REGION_MSG = "빠르고 안전한 직배송 품질 유지를 위해 현재 안양·과천·군포·의왕 지역만 우선 운영하고 있습니다.";
   var REGION_WAIT_TEXT = "[권역 확대 알림 신청]\n• 희망 지역: \n• 학교·기관명: \n• 연락처: ";
   var KAKAO_CHAT_URL = "https://pf.kakao.com/_EwFxhn/chat";
-  var POSTCODE_URL = "https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js";
+  var POSTCODE_URL = "https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js";
   var ADDR_FAIL_MSG = "주소 검색을 불러오지 못했어요. 배송지 주소를 직접 입력해 주세요.";
   var ALLOWED_DOMAINS = ["coupang.com", "coupa.ng", "naver.com", "naver.me"];
   var DOMAIN_MSG = "쿠팡·네이버 쇼핑몰 링크만 접수할 수 있습니다. 링크가 쿠팡(coupang.com) 또는 네이버(naver.com · naver.me) 상품인지 확인해 주세요.";
@@ -730,6 +730,8 @@
       if (!ok || !window.daum || !window.daum.Postcode) { showToast(ADDR_FAIL_MSG); return; }
       var layer = $("bpPostcodeLayer"), box = $("bpPostcodeBox");
       var opts = {
+        width: "100%",
+        height: "100%",
         oncomplete: function (data) { closePostcodeLayer(); applySearchedAddress(data); },
         onclose: function () { closePostcodeLayer(); }
       };
@@ -739,7 +741,7 @@
           // 모바일·카톡 인앱: 팝업 차단 없이 현재 화면 안에서 열기
           box.innerHTML = "";
           layer.hidden = false;
-          pc.embed(box, { width: "100%", height: "100%" });
+          pc.embed(box);
         } else {
           pc.open();
         }
