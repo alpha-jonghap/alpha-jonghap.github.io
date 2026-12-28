@@ -22,13 +22,15 @@
   var REGION_MSG = "빠르고 안전한 직배송 품질 유지를 위해 현재 안양·과천·군포·의왕 지역만 우선 운영하고 있습니다.";
   var REGION_WAIT_TEXT = "[권역 확대 알림 신청]\n• 희망 지역: \n• 학교·기관명: \n• 연락처: ";
   var KAKAO_CHAT_URL = "https://pf.kakao.com/_EwFxhn/chat";
+  var POSTCODE_URL = "https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js";
+  var ADDR_FAIL_MSG = "주소 검색을 불러오지 못했어요. 배송지 주소를 직접 입력해 주세요.";
   var ALLOWED_DOMAINS = ["coupang.com", "coupa.ng", "naver.com", "naver.me"];
   var DOMAIN_MSG = "쿠팡·네이버 쇼핑몰 링크만 접수할 수 있습니다. 링크가 쿠팡(coupang.com) 또는 네이버(naver.com · naver.me) 상품인지 확인해 주세요.";
   var STEP_LABELS = ["1/4 상품 확인", "2/4 배송·지역", "3/4 연락처·결제", "4/4 동의·접수"];
   var STEP_SHORT = ["상품확인", "배송·지역", "연락처·결제", "동의·접수"];
   var PAY_OPTIONS = [
     "S2B",
-    "학교 후불 결제 (전자세금계산서)",
+    "기관 후불 정산 (계좌이체·세금계산서)",
     "법인카드 현장결제",
     "상담 후 결정"
   ];
@@ -50,6 +52,10 @@
     contact: "",
     payment: "",
     request: "",
+    sticker: false,
+    stickerLines: ["", "", "", ""],
+    deliveryDate: "",
+    deliveryTime: "",
     consent: false,
     submitting: false,
     error: "",
@@ -59,6 +65,8 @@
 
   var root = null;
   var bound = false;
+  var postcodePromise = null;
+  var bpToastTimer = null;
 
   function $(id) { return document.getElementById(id); }
 
@@ -209,6 +217,21 @@
     ".bp-input,.bp-select,.bp-textarea{display:block;width:100%;min-height:46px;padding:11px 12px;border-radius:12px;border:1.5px solid #CBD5E1;background:#fff;font-size:15px;font-weight:600;color:#1F242B;font-family:inherit;line-height:1.4;outline:none;-webkit-appearance:none;appearance:none;}",
     ".bp-select{background-image:linear-gradient(45deg,transparent 50%,#5B6470 50%),linear-gradient(135deg,#5B6470 50%,transparent 50%);background-position:calc(100% - 18px) 20px,calc(100% - 13px) 20px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:34px;}",
     ".bp-textarea{min-height:70px;resize:vertical;}",
+    ".bp-input.bp-date{min-height:46px;text-align:left;}",
+    ".bp-addr-row{display:flex;align-items:stretch;gap:8px;}",
+    ".bp-addr-row .bp-input{flex:1 1 auto;min-width:0;}",
+    ".bp-addr-btn{flex:0 0 auto;min-height:46px;padding:0 10px;border-radius:12px;border:1.5px solid #13294A;background:#fff;color:#13294A;font-family:inherit;font-size:13.5px;font-weight:800;line-height:1.2;white-space:nowrap;cursor:pointer;}",
+    ".bp-addr-btn:active{background:#EEF3FA;}",
+    ".bp-addr-btn:disabled{opacity:.55;cursor:default;}",
+    ".bp-toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);max-width:calc(100vw - 32px);width:max-content;padding:11px 16px;border-radius:14px;background:#1F242B;color:#fff;font-size:13.5px;font-weight:600;line-height:1.45;text-align:center;word-break:keep-all;opacity:0;pointer-events:none;transition:opacity .16s ease-out,transform .16s ease-out;z-index:2;}",
+    ".bp-toast.show{opacity:1;transform:translate(-50%,0);}",
+    ".bp-pc-layer{position:fixed;top:0;left:0;right:0;bottom:0;z-index:5;display:flex;flex-direction:column;background:#fff;}",
+    ".bp-pc-layer[hidden]{display:none !important;}",
+    ".bp-pc-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px 10px 16px;background:#13294A;color:#fff;}",
+    ".bp-pc-title{font-size:15px;font-weight:800;}",
+    ".bp-pc-close{flex:0 0 auto;width:36px;height:36px;border:0;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;font-size:20px;line-height:1;cursor:pointer;}",
+    ".bp-pc-box{flex:1 1 auto;min-height:0;position:relative;overflow:auto;background:#fff;}",
+    "@media (max-width:349px){#bpOverlay .bp-input::placeholder,#bpOverlay .bp-textarea::placeholder{font-size:13px;}}",
     ".bp-input:focus,.bp-select:focus,.bp-textarea:focus{border-color:#13294A;box-shadow:0 0 0 3px rgba(19,41,74,.12);}",
     ".bp-input.is-invalid,.bp-select.is-invalid{border-color:#DC2626;background:#FEF2F2;}",
     ".bp-help{margin:6px 0 0;font-size:11.5px;line-height:1.5;color:#6B7684;word-break:keep-all;}",
@@ -232,6 +255,18 @@
     ".bp-consent input{flex:0 0 auto;width:20px;height:20px;margin:1px 0 0;accent-color:#13294A;}",
     ".bp-consent span{font-size:12.5px;line-height:1.55;color:#3D4A5C;word-break:keep-all;}",
     ".bp-consent b{display:block;font-size:13px;font-weight:800;color:#13294A;margin-bottom:2px;}",
+    ".bp-sticker-toggle{display:flex;align-items:flex-start;gap:9px;margin:0;padding:11px 13px;border-radius:13px;background:#fff;border:1.5px solid #CBD5E1;cursor:pointer;}",
+    ".bp-sticker-toggle input{flex:0 0 auto;width:20px;height:20px;margin:1px 0 0;accent-color:#13294A;}",
+    ".bp-sticker-toggle b{display:block;font-size:13px;font-weight:800;color:#13294A;line-height:1.4;}",
+    ".bp-sticker-toggle b em{margin-left:4px;font-style:normal;font-size:11px;font-weight:700;color:#8A94A1;}",
+    ".bp-sticker-help{display:block;margin-top:2px;font-size:11.5px;font-weight:600;color:#5B6470;line-height:1.45;word-break:keep-all;}",
+    ".bp-sticker-box{margin-top:8px;padding:10px 11px;border-radius:13px;background:#FFF9E8;border:1px solid #F2DE9E;}",
+    ".bp-sticker-box[hidden]{display:none !important;}",
+    ".bp-sticker-row{display:flex;align-items:center;gap:7px;}",
+    ".bp-sticker-row + .bp-sticker-row{margin-top:6px;}",
+    ".bp-sticker-no{flex:0 0 auto;width:24px;font-size:11.5px;font-weight:800;color:#7A4A0B;text-align:center;}",
+    ".bp-sticker-row .bp-input{flex:1 1 auto;min-width:0;min-height:42px;padding:9px 10px;font-size:14px;}",
+    ".bp-review dd{white-space:pre-line;}",
     ".bp-foot{flex:0 0 auto;display:flex;gap:8px;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid #E2E8F0;}",
     ".bp-btn{flex:1 1 0;min-height:50px;padding:12px 10px;border-radius:13px;border:1.5px solid #CBD5E1;background:#fff;font-size:15px;font-weight:800;font-family:inherit;color:#3D4A5C;cursor:pointer;line-height:1.3;word-break:keep-all;}",
     ".bp-btn-primary{flex:1.6 1 0;border-color:#13294A;background:#13294A;color:#fff;}",
@@ -281,7 +316,14 @@
         '</header>' +
         '<div class="bp-body" id="bpBody"></div>' +
         '<footer class="bp-foot" id="bpFoot"></footer>' +
-      '</section>';
+      '</section>' +
+      '<div class="bp-pc-layer" id="bpPostcodeLayer" hidden>' +
+        '<div class="bp-pc-head">' +
+          '<span class="bp-pc-title">주소 검색</span>' +
+          '<button type="button" class="bp-pc-close" id="bpPostcodeClose" aria-label="주소 검색 닫기">×</button>' +
+        '</div>' +
+        '<div class="bp-pc-box" id="bpPostcodeBox"></div>' +
+      '</div>';
     document.body.appendChild(ov);
     root = ov;
     root.addEventListener("click", onClick);
@@ -289,7 +331,11 @@
     root.addEventListener("change", onFieldChange);
     document.addEventListener("keydown", function (e) {
       if (!state.open) return;
-      if (e.key === "Escape" || e.key === "Esc") { if (!state.submitting) close(); }
+      if (e.key === "Escape" || e.key === "Esc") {
+        var pcl = $("bpPostcodeLayer");
+        if (pcl && !pcl.hidden) { closePostcodeLayer(); return; }
+        if (!state.submitting) close();
+      }
     });
     return root;
   }
@@ -362,20 +408,51 @@
       '</div>' +
       '<div class="bp-field">' +
         '<label class="bp-label" for="bpAddress">배송지 주소 <em class="req">필수</em></label>' +
-        '<input class="bp-input" id="bpAddress" type="text" maxlength="200" autocomplete="off" placeholder="예: ○○초등학교 행정실 / 자택이면 도로명 주소" value="' + esc(state.address) + '">' +
+        '<div class="bp-addr-row">' +
+          '<input class="bp-input" id="bpAddress" type="text" maxlength="200" autocomplete="off" placeholder="예: ○○초등학교 행정실" value="' + esc(state.address) + '">' +
+          '<button type="button" class="bp-addr-btn" id="bpAddrSearch" aria-label="주소 검색">주소 검색</button>' +
+        '</div>' +
       '</div>' +
       '<div class="bp-field">' +
         '<label class="bp-label" for="bpEntrance">공동현관 / 출입방법 <em>선택</em></label>' +
-        '<input class="bp-input" id="bpEntrance" type="text" maxlength="200" autocomplete="off" placeholder="예: 공동현관 비밀번호 1234#, 101동 202호 / 학교는 출입구·층" value="' + esc(state.entrance) + '">' +
+        '<input class="bp-input" id="bpEntrance" type="text" maxlength="200" autocomplete="off" placeholder="예: 공동현관 비번 1234# (학교는 생략)" value="' + esc(state.entrance) + '">' +
         '<p class="bp-help">자택 배송 시에만 적어 주세요. 입력하신 출입 정보는 배송 후 파기합니다.</p>' +
       '</div>'
     );
   }
 
+  function isLinkMode() {
+    return state.type === "②" || !!(state.cfg && state.cfg.page === "link-order");
+  }
+
+  function todayKst() {
+    try {
+      var s = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    } catch (e) {}
+    var d = new Date(Date.now() + 9 * 3600 * 1000);
+    return d.getUTCFullYear() + "-" + ("0" + (d.getUTCMonth() + 1)).slice(-2) + "-" + ("0" + d.getUTCDate()).slice(-2);
+  }
+
+  var TIME_OPTIONS = ["상관없음", "오전 (09~12시)", "오후 (13~17시)", "협의 필요"];
+
   function step3Html() {
     var pOpts = PAY_OPTIONS.map(function (p) {
       return '<button type="button" class="bp-chip" data-bp-payment="' + esc(p) + '" aria-pressed="' + (state.payment === p ? "true" : "false") + '">' + esc(p) + '</button>';
     }).join("");
+    var tOpts = TIME_OPTIONS.map(function (v) {
+      return '<button type="button" class="bp-chip" data-bp-time="' + esc(v) + '" aria-pressed="' + (state.deliveryTime === v ? "true" : "false") + '">' + esc(v) + '</button>';
+    }).join("");
+    var dateBlock = isLinkMode() ? "" : (
+      '<div class="bp-field">' +
+        '<label class="bp-label" for="bpDeliveryDate">희망 납품일 <em>선택</em></label>' +
+        '<input class="bp-input bp-date" id="bpDeliveryDate" type="date" min="' + todayKst() + '" value="' + esc(state.deliveryDate) + '">' +
+      '</div>' +
+      '<div class="bp-field">' +
+        '<span class="bp-label" id="bpDeliveryTimeLabel">희망 시간대 <em>선택</em></span>' +
+        '<div class="bp-chips" role="group" aria-labelledby="bpDeliveryTimeLabel">' + tOpts + '</div>' +
+      '</div>'
+    );
     var budgetText = "";
     try { budgetText = state.cfg && state.cfg.getBudgetText ? String(state.cfg.getBudgetText() || "") : ""; } catch (e) { budgetText = ""; }
     return (
@@ -392,17 +469,63 @@
       '</div>' +
       '<div class="bp-field">' +
         '<label class="bp-label" for="bpContact">연락처 <em class="req">필수</em></label>' +
-        '<input class="bp-input" id="bpContact" type="tel" inputmode="tel" maxlength="40" autocomplete="tel" placeholder="예: 010-0000-0000 (행정실 번호 가능)" value="' + esc(state.contact) + '">' +
+        '<input class="bp-input" id="bpContact" type="tel" inputmode="tel" maxlength="40" autocomplete="tel" placeholder="예: 010-0000-0000 (행정실 가능)" value="' + esc(state.contact) + '">' +
       '</div>' +
       '<div class="bp-field">' +
         '<span class="bp-label" id="bpPayLabel">결제 방식 <em class="req">필수</em></span>' +
         '<div class="bp-chips bp-col" role="group" aria-labelledby="bpPayLabel">' + pOpts + '</div>' +
       '</div>' +
+      dateBlock +
       '<div class="bp-field">' +
         '<label class="bp-label" for="bpRequest">요청사항 <em>선택</em></label>' +
-        '<textarea class="bp-textarea" id="bpRequest" rows="2" maxlength="1000" placeholder="예: 희망 납품일, 포장 방식, 스티커 문구">' + esc(state.request) + '</textarea>' +
+        '<textarea class="bp-textarea" id="bpRequest" rows="2" maxlength="1000" placeholder="예: 포장 방식, 기타 전달사항">' + esc(state.request) + '</textarea>' +
+      '</div>' +
+      '<div class="bp-field">' +
+        '<label class="bp-sticker-toggle" for="bpStickerOn">' +
+          '<input type="checkbox" id="bpStickerOn"' + (state.sticker ? " checked" : "") + '>' +
+          '<span><b>학교명 스티커 제작 요청 <em>선택</em></b>' +
+          '<span class="bp-sticker-help">30세트 이상 또는 10만 원 이상 무료 제작·부착 (최대 4행)</span></span>' +
+        '</label>' +
+        '<div class="bp-sticker-box" id="bpStickerBox"' + (state.sticker ? "" : " hidden") + '>' +
+          stickerRowHtml(0, "예) ○○초등학교") +
+          stickerRowHtml(1, "예) 2027학년도 졸업축하") +
+          stickerRowHtml(2, "예) 건강하고 행복하게 자라렴") +
+          stickerRowHtml(3, "예) 알파종합 응원") +
+        '</div>' +
       '</div>'
     );
+  }
+
+  function stickerRowHtml(i, ph) {
+    var n = i + 1;
+    return (
+      '<div class="bp-sticker-row">' +
+        '<span class="bp-sticker-no" aria-hidden="true">' + n + '행</span>' +
+        '<input class="bp-input" id="bpSticker' + n + '" type="text" maxlength="40" autocomplete="off" aria-label="스티커 문구 ' + n + '행" placeholder="' + esc(ph) + '" value="' + esc(state.stickerLines[i] || "") + '">' +
+      '</div>'
+    );
+  }
+
+  /* 희망 납품일·시간대 + 요청사항 + 스티커 문구 합치기 */
+  function composeRequest() {
+    var parts = [];
+    if (!isLinkMode()) {
+      var dd = String(state.deliveryDate || "").trim();
+      var dt = String(state.deliveryTime || "").trim();
+      if (dd) parts.push("[희망 납품일] " + dd + (dt ? " (" + dt.replace(/\s*\(([^)]*)\)/, " $1") + ")" : ""));
+      else if (dt) parts.push("[희망 시간대] " + dt);
+    }
+    var base = String(state.request || "").trim();
+    if (base) parts.push(base);
+    if (state.sticker) {
+      var lines = [];
+      for (var i = 0; i < 4; i++) {
+        var v = String(state.stickerLines[i] || "").trim();
+        if (v) lines.push((i + 1) + "행: " + v);
+      }
+      if (lines.length) parts.push("[스티커 문구]\n" + lines.join("\n"));
+    }
+    return parts.join("\n");
   }
 
   function reviewDlHtml() {
@@ -422,7 +545,8 @@
       names.push((it.name || it.alias || ("상품 #" + (i + 1))) + (it.qty ? " " + it.qty : ""));
     }
     rows.push(["상품", names.length ? names.join(", ") : (state.extras.length ? "구성 메모 " + state.extras.length + "건" : "-")]);
-    if ((state.request || "").trim()) rows.push(["요청사항", state.request]);
+    var reqText = composeRequest();
+    if (reqText) rows.push(["요청사항", reqText]);
     var h = '<dl>';
     for (var r = 0; r < rows.length; r++) h += '<dt>' + esc(rows[r][0]) + '</dt><dd>' + esc(rows[r][1]) + '</dd>';
     return h + "</dl>";
@@ -510,6 +634,122 @@
     el.hidden = !msg;
   }
 
+  function showToast(msg) {
+    if (!root) return;
+    var el = $("bpToast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "bpToast";
+      el.className = "bp-toast";
+      el.setAttribute("role", "status");
+      el.setAttribute("aria-live", "polite");
+      root.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(bpToastTimer);
+    bpToastTimer = setTimeout(function () { el.classList.remove("show"); }, 2600);
+  }
+
+  /* ============================================================
+   * 주소 검색 (다음/카카오 우편번호 서비스 · 버튼 클릭 시 동적 로드)
+   * ============================================================ */
+  function loadPostcode(cb) {
+    if (window.daum && window.daum.Postcode) { cb(true); return; }
+    if (!postcodePromise) {
+      postcodePromise = new Promise(function (resolve, reject) {
+        var s = document.createElement("script");
+        s.src = POSTCODE_URL;
+        s.async = true;
+        s.onload = function () {
+          if (window.daum && window.daum.Postcode) resolve(true);
+          else reject(new Error("no Postcode"));
+        };
+        s.onerror = function () { reject(new Error("load failed")); };
+        document.head.appendChild(s);
+      });
+    }
+    postcodePromise.then(function () { cb(true); }, function () { postcodePromise = null; cb(false); });
+  }
+
+  function detectRegion(data, addr) {
+    var hay = [data.sido, data.sigungu, data.address, data.jibunAddress, addr].join(" ");
+    for (var i = 0; i < ALLOWED_REGIONS.length; i++) {
+      if (hay.indexOf(ALLOWED_REGIONS[i]) >= 0) return ALLOWED_REGIONS[i];
+    }
+    return "";
+  }
+
+  function applySearchedAddress(data) {
+    data = data || {};
+    var base = String(data.roadAddress || data.jibunAddress || data.address || "").trim();
+    if (!base) return;
+    var bname = String(data.buildingName || "").trim();
+    if (bname && base.indexOf(bname) < 0) base += " (" + bname + ")";
+    var addr = $("bpAddress");
+    if (addr) { addr.value = base; addr.classList.remove("is-invalid"); }
+    state.address = base;
+    if (bname && !(state.school || "").trim() && state.deliveryType !== "자택") state.school = bname;
+
+    var hit = detectRegion(data, base);
+    var sel = $("bpRegion");
+    var target = hit || REGION_OTHER;
+    if (sel) {
+      for (var k = 0; k < sel.options.length; k++) {
+        if (sel.options[k].value === target) { sel.value = target; break; }
+      }
+      state.region = sel.value;
+    } else {
+      state.region = target;
+    }
+    syncRegionNotice();
+    showErr("");
+    updateChrome();
+
+    if (hit) {
+      var ent = $("bpEntrance");
+      if (ent) { try { ent.focus({ preventScroll: false }); } catch (e2) { try { ent.focus(); } catch (e3) {} } }
+    } else {
+      var notice = $("bpRegionNotice");
+      if (notice && notice.scrollIntoView) { try { notice.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e1) {} }
+    }
+  }
+
+  function closePostcodeLayer() {
+    var layer = $("bpPostcodeLayer");
+    if (layer) layer.hidden = true;
+    var box = $("bpPostcodeBox");
+    if (box) box.innerHTML = "";
+  }
+
+  function searchAddress() {
+    var btn = $("bpAddrSearch");
+    if (btn) btn.disabled = true;
+    loadPostcode(function (ok) {
+      if (btn) btn.disabled = false;
+      if (!ok || !window.daum || !window.daum.Postcode) { showToast(ADDR_FAIL_MSG); return; }
+      var layer = $("bpPostcodeLayer"), box = $("bpPostcodeBox");
+      var opts = {
+        oncomplete: function (data) { closePostcodeLayer(); applySearchedAddress(data); },
+        onclose: function () { closePostcodeLayer(); }
+      };
+      try {
+        var pc = new window.daum.Postcode(opts);
+        if (layer && box && typeof pc.embed === "function") {
+          // 모바일·카톡 인앱: 팝업 차단 없이 현재 화면 안에서 열기
+          box.innerHTML = "";
+          layer.hidden = false;
+          pc.embed(box, { width: "100%", height: "100%" });
+        } else {
+          pc.open();
+        }
+      } catch (e) {
+        try { new window.daum.Postcode(opts).open(); }
+        catch (e2) { closePostcodeLayer(); showToast(ADDR_FAIL_MSG); }
+      }
+    });
+  }
+
   /* ============================================================
    * 입력 동기화 · 진행률 실시간 갱신
    * ============================================================ */
@@ -529,6 +769,14 @@
     else if (t.id === "bpManager") { state.manager = t.value; t.classList.remove("is-invalid"); }
     else if (t.id === "bpContact") { state.contact = t.value; t.classList.remove("is-invalid"); }
     else if (t.id === "bpRequest") { state.request = t.value; }
+    else if (t.id === "bpDeliveryDate") { state.deliveryDate = t.value; }
+    else if (t.id === "bpStickerOn") {
+      state.sticker = !!t.checked;
+      var sbox = $("bpStickerBox");
+      if (sbox) sbox.hidden = !state.sticker;
+      if (state.sticker) { var s1 = $("bpSticker1"); if (s1) { try { s1.focus({ preventScroll: false }); } catch (e4) {} } }
+    }
+    else if (/^bpSticker([1-4])$/.test(t.id)) { state.stickerLines[parseInt(t.id.slice(9), 10) - 1] = t.value; }
     else if (t.id === "bpConsent") { state.consent = !!t.checked; showErr(""); }
     else return;
     updateChrome();
@@ -538,6 +786,8 @@
     if (!state.open || !e.target || !e.target.closest) return;
     var t = e.target;
     if (t.closest("#bpClose")) { if (!state.submitting) close(); return; }
+    if (t.closest("#bpPostcodeClose")) { closePostcodeLayer(); return; }
+    if (t.closest("#bpAddrSearch")) { searchAddress(); return; }
     var del = t.closest("[data-bp-delivery]");
     if (del) {
       state.deliveryType = del.getAttribute("data-bp-delivery");
@@ -554,6 +804,14 @@
       for (var j = 0; j < ps.length; j++) ps[j].setAttribute("aria-pressed", ps[j] === pay ? "true" : "false");
       showErr("");
       updateChrome();
+      return;
+    }
+    var tm = t.closest("[data-bp-time]");
+    if (tm) {
+      var tv = tm.getAttribute("data-bp-time");
+      state.deliveryTime = state.deliveryTime === tv ? "" : tv;
+      var ts = root.querySelectorAll("[data-bp-time]");
+      for (var j2 = 0; j2 < ts.length; j2++) ts[j2].setAttribute("aria-pressed", ts[j2].getAttribute("data-bp-time") === state.deliveryTime ? "true" : "false");
       return;
     }
     var waitBtn = t.closest("#bpRegionWaitBtn");
@@ -598,6 +856,11 @@
         return false;
       }
       if (!(state.address || "").trim()) { showErr("배송지 주소를 입력해 주세요."); markInvalid("bpAddress"); return false; }
+      // 수동 입력 폴백 — 학교·기관 배송이고 학교명이 비어 있으면 주소가 학교·기관명처럼 보일 때 자동 복사
+      if (!(state.school || "").trim() && state.deliveryType === "학교·기관") {
+        var a = (state.address || "").trim();
+        if (a && a.length <= 25 && !/[0-9]/.test(a) && /(초|중|고|유치원|대학|청|센터|기관)/.test(a)) state.school = a;
+      }
       return true;
     }
     if (step === 3) {
@@ -671,7 +934,7 @@
       quantity: qtys.join(" · "),
       payment: state.payment,
       budget: budgetText,
-      request: String(state.request || "").trim(),
+      request: composeRequest(),
       packageInfo: packageInfo.join(" · "),
       originalUrl: urls,
       consent: state.consent === true
@@ -781,6 +1044,10 @@
     state.contact = "";
     state.payment = "";
     state.request = "";
+    state.sticker = false;
+    state.stickerLines = ["", "", "", ""];
+    state.deliveryDate = "";
+    state.deliveryTime = "";
     state.consent = false;
     state.submitting = false;
     state.error = "";
@@ -802,6 +1069,7 @@
 
   function close() {
     if (!root || !state.open) return;
+    closePostcodeLayer();
     state.open = false;
     state.cfg = null;
     state.success = null;
