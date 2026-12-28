@@ -1115,6 +1115,45 @@
   .link-qty-combo input { flex: 1 1 0; }
   .link-entry select { flex: 0 0 auto; width: auto; max-width: 46%; font-weight: 700; padding: 0 10px; }
   .link-qty-field > input[hidden] { display: none; }
+  .link-field-opt { font-style: normal; font-weight: 600; color: #9FB0C7; font-size: 11px; margin-left: 2px; }
+  .link-field-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+  .link-field-head .link-field-label { margin-bottom: 0; }
+  .link-input-open {
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
+    min-height: 32px; padding: 0 6px; font-size: 11.5px; font-weight: 800; letter-spacing: -0.02em;
+    color: #FFE27A; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap;
+  }
+  .link-input-open[hidden] { display: none; }
+
+  /* 상품명 / 별칭 · 상품 사진 첨부 (선택 · 기기 내 처리) */
+  .link-photo-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .link-photo-box {
+    display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 4px 6px 4px 8px; min-width: 0;
+    border: 1.5px dashed rgba(255, 255, 255, 0.34); border-radius: 12px; background: rgba(255, 255, 255, 0.06);
+  }
+  .link-photo-btn {
+    flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    min-height: 36px; padding: 0 10px; border-radius: 9px; background: #FFFFFF; color: var(--navy);
+    font-size: 12.5px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; cursor: pointer;
+  }
+  .link-photo-btn:active { background: var(--yellow); }
+  .link-photo-preview { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 6px; }
+  .link-photo-preview[hidden] { display: none; }
+  .link-photo-thumb {
+    width: 36px; height: 36px; border-radius: 8px; object-fit: cover; flex: none;
+    border: 1px solid rgba(255, 255, 255, 0.55); background: #EEF3F9;
+  }
+  .link-photo-caption {
+    flex: 1 1 0; min-width: 0; font-size: 11.5px; font-weight: 700; color: #C9D5E6;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .link-photo-x {
+    flex: none; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 8px;
+    background: #FFF4F2; color: #B42318; font-size: 18px; font-weight: 700; line-height: 1;
+  }
+  .link-photo-x:active { background: #FFE4DF; }
+  .link-photo-hint { flex: 1 1 0; min-width: 0; font-size: 11px; line-height: 1.35; color: #9FB0C7; }
+  .link-photo-hint[hidden] { display: none; }
 
   /* 접이식 색상·규격 (기본 닫힘) */
   .link-opts-details { border-top: 1px dashed rgba(255, 255, 255, 0.2); margin-top: 2px; }
@@ -1164,7 +1203,7 @@
   .link-list:empty { display: none; }
   .link-row {
     display: flex; align-items: center; gap: 4px; min-width: 0;
-    min-height: 48px; padding: 2px 3px 2px 6px; border-radius: 12px;
+    min-height: 48px; padding: 3px 3px 3px 5px; border-radius: 12px;
     background: #FFFFFF; border: 1.5px solid transparent;
   }
   .link-row.is-editing { border-color: var(--yellow); box-shadow: 0 0 0 3px rgba(255, 216, 59, 0.28); }
@@ -1172,22 +1211,37 @@
     flex: none; padding: 3px 6px; border-radius: 6px; background: var(--navy); color: var(--yellow);
     font-size: 11.5px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em;
   }
-  .link-row-main { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 4px; }
-  .link-row-url { flex: 1 1 0; min-width: 0; font-size: 12px; font-weight: 600; color: #1F242B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .link-row-thumbwrap { position: relative; flex: none; width: 36px; height: 36px; }
+  .link-row-thumb { width: 36px; height: 36px; border-radius: 9px; object-fit: cover; border: 1px solid #DCE3EC; background: #EEF3F9; }
+  .link-row-thumbno {
+    position: absolute; left: -3px; top: -4px; padding: 1px 4px; border-radius: 5px;
+    background: var(--navy); color: var(--yellow); font-size: 9.5px; font-weight: 800; line-height: 1.25;
+  }
+  .link-row-main { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 1px; }
+  .link-row-title { font-size: 12.5px; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .link-row-title.is-url { font-size: 12px; font-weight: 600; color: #1F242B; }
+  .link-row-sub { display: flex; align-items: center; gap: 3px; min-width: 0; }
   .link-row-meta {
-    flex: 0 1 auto; min-width: 0; max-width: 58%; padding: 2px 4px; border-radius: 6px;
-    background: #EEF3F9; color: var(--navy); font-size: 11px; font-weight: 800;
+    flex: 0 1 auto; min-width: 0; max-width: 100%; padding: 1px 4px; border-radius: 5px;
+    background: #EEF3F9; color: var(--navy); font-size: 10.5px; font-weight: 800;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .link-row-meta.is-empty { background: #FFF3E6; color: #8A4A12; }
-  .link-edit {
-    flex: none; min-height: 44px; padding: 0 7px; border-radius: 9px;
+  .link-open {
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
+    min-height: 40px; padding: 0 5px; border-radius: 8px;
     border: 1px solid #D5DBE4; background: #F7F9FC; color: var(--navy);
-    font-size: 11.5px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap;
+    font-size: 10.5px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; text-decoration: none;
+  }
+  .link-open:active { background: var(--yellow); }
+  .link-edit {
+    flex: none; min-height: 40px; padding: 0 6px; border-radius: 9px;
+    border: 1px solid #D5DBE4; background: #F7F9FC; color: var(--navy);
+    font-size: 11px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap;
   }
   .link-edit:active { background: var(--yellow); }
   .link-x {
-    flex: none; width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 9px;
+    flex: none; width: 40px; min-height: 40px; padding: 0; border: 0; border-radius: 9px;
     background: #FFF4F2; color: #B42318; font-size: 19px; font-weight: 700; line-height: 1;
   }
   .link-x:active { background: #FFE4DF; }
@@ -1419,9 +1473,29 @@
           </legend>
 
           <div class="link-entry" data-link-entry>
-            <label class="link-field"><span class="link-field-label">상품 링크 (URL)</span>
+            <div class="link-field">
+              <div class="link-field-head">
+                <label class="link-field-label" for="linkUrlInput">상품 링크 (URL)</label>
+                <a class="link-input-open" id="linkUrlOpen" target="_blank" rel="noopener noreferrer" hidden>링크 열기 ›</a>
+              </div>
               <input id="linkUrlInput" type="url" inputmode="url" autocomplete="off" maxlength="500" placeholder="https://... 상품 링크를 붙여 넣어 주세요" data-link-input="url" aria-label="상품 링크 URL">
+            </div>
+            <label class="link-field" for="linkNameInput"><span class="link-field-label">상품명 / 별칭 <span class="link-field-opt">(선택)</span></span>
+              <input id="linkNameInput" type="text" autocomplete="off" maxlength="60" placeholder="예: 삼다수 2L 12병, A4 복사용지" data-link-input="name" aria-label="상품명 별칭">
             </label>
+            <div class="link-photo-field">
+              <span class="link-field-label" id="linkPhotoLabel">상품 사진 첨부 <span class="link-field-opt">(선택)</span></span>
+              <div class="link-photo-box">
+                <label class="link-photo-btn" for="linkPhotoInput" data-photo-btn-label>📷 사진 선택</label>
+                <input id="linkPhotoInput" class="sr-only" type="file" accept="image/*" aria-labelledby="linkPhotoLabel">
+                <div class="link-photo-preview" data-photo-preview hidden>
+                  <img class="link-photo-thumb" data-photo-img alt="첨부한 상품 사진 미리보기">
+                  <span class="link-photo-caption" data-photo-caption>사진 첨부됨</span>
+                  <button type="button" class="link-photo-x" data-photo-remove aria-label="첨부한 상품 사진 제거">×</button>
+                </div>
+                <span class="link-photo-hint" data-photo-hint>기기 안에서만 저장 · 서버로 올리지 않아요</span>
+              </div>
+            </div>
             <div class="link-qty-field">
               <label class="link-field-label" for="linkQtyInput">수량 · 단위</label>
               <div class="link-qty-combo">
@@ -1522,6 +1596,8 @@
   var STORE_TTL = 7 * 24 * 60 * 60 * 1000; // 임시저장 7일
   var linkItems = [];      // 담은 링크 목록
   var editingIdx = -1;     // 수정 중인 목록 번호 (-1이면 새 항목 추가)
+  var pendingPhoto = "";   // 입력창에 첨부된 상품 사진 (최대 240×240 JPEG dataURL · 기기 내에서만 처리)
+  var PHOTO_MAX = 240;
   var toastTimer = null;
 
   /* ---------------- 유틸 ---------------- */
@@ -1541,7 +1617,7 @@
   }
 
   /* ---------------- 링크 상품 데이터 규칙 (① 카탈로그와 동일 규칙 · 최대 10개) ---------------- */
-  function blankLink() { return { url: "", color: "", size: "", qty: "", qtyUnit: "개", qtyUnitEtc: "" }; }
+  function blankLink() { return { url: "", name: "", photo: "", color: "", size: "", qty: "", qtyUnit: "개", qtyUnitEtc: "" }; }
   function linkHasContent(it) {
     if (!it) return false;
     return !!((it.url || "").trim() || (it.color || "").trim() || (it.size || "").trim() || (it.qty || "").trim() || (it.qtyUnitEtc || "").trim());
@@ -1573,6 +1649,65 @@
     var s = String(u || "").trim();
     s = s.replace(/^https?:\/\//i, "").replace(/^www\./i, "");
     return s || "링크 없음";
+  }
+  /* http/https 링크만 새 창 열기 허용 */
+  function validHttpUrl(u) {
+    var s = String(u || "").trim();
+    if (!s) return "";
+    try {
+      var parsed = new URL(s);
+      if (parsed.protocol === "http:" || parsed.protocol === "https:") return s;
+    } catch (e) {}
+    return "";
+  }
+  /* 첨부 사진 dataURL 검증 (기기 내 리사이즈 결과만 허용) */
+  function isSafePhoto(v) {
+    return typeof v === "string" && /^data:image\/(jpeg|jpg|png|webp);base64,/i.test(v) && v.length < 400000;
+  }
+  /* 상품 사진 → 기기 내 canvas 리사이즈(최대 240×240) → JPEG dataURL (서버 업로드·로그인 없음) */
+  function processPhotoFile(file) {
+    if (!file) return;
+    if (!/^image\//i.test(file.type || "")) { toast("이미지 파일만 첨부할 수 있어요."); return; }
+    if (file.size > 20 * 1024 * 1024) { toast("사진이 너무 큽니다. 20MB 이하 사진을 선택해 주세요."); return; }
+    var reader = new FileReader();
+    reader.onerror = function () { toast("사진을 읽지 못했어요. 다른 사진으로 시도해 주세요."); };
+    reader.onload = function () {
+      var img = new Image();
+      img.onerror = function () { toast("이 사진은 미리보기를 만들지 못했어요. 다른 사진으로 시도해 주세요."); };
+      img.onload = function () {
+        try {
+          var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+          if (!w || !h) { toast("사진을 읽지 못했어요. 다른 사진으로 시도해 주세요."); return; }
+          var scale = Math.min(1, PHOTO_MAX / Math.max(w, h));
+          var tw = Math.max(1, Math.round(w * scale)), th = Math.max(1, Math.round(h * scale));
+          var cv = document.createElement("canvas");
+          cv.width = tw; cv.height = th;
+          var cx = cv.getContext("2d");
+          cx.fillStyle = "#FFFFFF"; cx.fillRect(0, 0, tw, th);
+          cx.drawImage(img, 0, 0, tw, th);
+          pendingPhoto = cv.toDataURL("image/jpeg", 0.82);
+          renderPhotoPreview();
+          saveDraft();
+        } catch (err) {
+          pendingPhoto = "";
+          renderPhotoPreview();
+          toast("사진을 처리하지 못했어요. 다른 사진으로 시도해 주세요.");
+        }
+      };
+      img.src = String(reader.result || "");
+    };
+    try { reader.readAsDataURL(file); } catch (e) { toast("사진을 읽지 못했어요. 다른 사진으로 시도해 주세요."); }
+  }
+  function renderPhotoPreview() {
+    var has = isSafePhoto(pendingPhoto);
+    var prev = document.querySelector("[data-photo-preview]");
+    var img = document.querySelector("[data-photo-img]");
+    var lbl = document.querySelector("[data-photo-btn-label]");
+    var hint = document.querySelector("[data-photo-hint]");
+    if (img) { if (has) img.src = pendingPhoto; else img.removeAttribute("src"); }
+    if (prev) prev.hidden = !has;
+    if (hint) hint.hidden = has;
+    if (lbl) lbl.textContent = has ? "📷 사진 변경" : "📷 사진 선택";
   }
 
   /* ================ 주문내용 확인 목록 (PNG) 생성 ================ */
@@ -1649,15 +1784,16 @@
     return out;
   }
 
-  function buildConfirmCanvas(items, when) {
-    var S = 2, W = 390, PAD = 16, CARD_PAD = 12, CARD_GAP = 10, BADGE_W = 36, BADGE_H = 22;
+  function buildConfirmCanvas(items, when, photoMap) {
+    var S = 2, W = 390, PAD = 16, CARD_PAD = 12, CARD_GAP = 10;
+    var THUMB = 88, THUMB_GAP = 12, THUMB_R = 12;
     var HEAD_H = 112, BAR_H = 4;
     var contentW = W - PAD * 2;
     var innerW = contentW - CARD_PAD * 2;
-    var urlX = CARD_PAD + BADGE_W + 8;
-    var urlW = contentW - urlX - CARD_PAD;
-    var labelW = 76;
-    var valW = innerW - labelW;
+    var rightX = CARD_PAD + THUMB + THUMB_GAP;
+    var rightW = innerW - THUMB - THUMB_GAP;
+    var SLW = 58;
+    var sValW = rightW - SLW;
     var F = CONFIRM_FONT;
     function font(w, s) { return w + " " + s + "px " + F; }
 
@@ -1665,20 +1801,22 @@
     var mc = document.createElement("canvas");
     var m = mc.getContext("2d");
 
-    // 1) 항목 카드 레이아웃 측정
+    // 1) 항목 카드 레이아웃 측정 (왼쪽 88×88 썸네일 + 오른쪽 상품명·URL·수량·규격)
     var cards = [];
     for (var i = 0; i < items.length; i++) {
       var it = items[i];
+      var name = String(it.name || "").trim();
       var raw = String(it.url || "").trim();
       var short = raw ? shortUrl(raw) : "";
       var host = short ? short.split(/[\/?#]/)[0] : "";
       var rest = short ? short.slice(host.length) : "";
-      m.font = font(800, 13);
-      var hostLines = raw ? wrapCanvasText(m, host, urlW, 2) : ["링크 미입력"];
-      m.font = font(500, 11.5);
-      var restLines = rest ? wrapCanvasText(m, rest, urlW, 3) : [];
-      var urlH = hostLines.length * 17 + restLines.length * 15.5;
-      var headRowH = Math.max(BADGE_H, urlH);
+      var hostPx = name ? 12.5 : 14;
+      m.font = font(800, hostPx);
+      var hostLines = raw ? wrapCanvasText(m, host, rightW, 2) : ["링크 미입력"];
+      m.font = font(500, 11);
+      var restLines = rest ? wrapCanvasText(m, rest, rightW, 3) : [];
+      m.font = font(800, 15);
+      var nameLines = name ? wrapCanvasText(m, name, rightW, 2) : [];
 
       // 수량·단위 / 색상·규격 / (메모)
       var rows = [];
@@ -1687,21 +1825,31 @@
       if ((it.color || "").trim()) optParts.push((it.color || "").trim());
       if ((it.size || "").trim()) optParts.push((it.size || "").trim());
       var optVal = optParts.length ? optParts.join(" / ") : "미지정";
-      m.font = font(700, 12.5);
-      var qtyLines = wrapCanvasText(m, qtyVal, valW, 2);
-      var optLines = wrapCanvasText(m, optVal, valW, 2);
+      m.font = font(700, 12);
+      var qtyLines = wrapCanvasText(m, qtyVal, sValW, 2);
+      var optLines = wrapCanvasText(m, optVal, sValW, 2);
       rows.push({ label: "수량 · 단위", lines: qtyLines, muted: !linkQtyText(it) });
       rows.push({ label: "색상 · 규격", lines: optLines, muted: !optParts.length });
       if ((it.memo || "").trim()) {
-        var memoLines = wrapCanvasText(m, String(it.memo).trim(), valW, 3);
+        var memoLines = wrapCanvasText(m, String(it.memo).trim(), sValW, 3);
         rows.push({ label: "메모", lines: memoLines, muted: false });
       }
       var specH = 0;
       for (var r = 0; r < rows.length; r++) {
-        specH += rows[r].lines.length * 16.5 + (r > 0 ? 4 : 0);
+        specH += rows[r].lines.length * 15.5 + (r > 0 ? 3 : 0);
       }
-      var cardH = CARD_PAD + headRowH + 10 + 1 + 11 + specH + CARD_PAD;
-      cards.push({ hostLines: hostLines, restLines: restLines, urlH: urlH, headRowH: headRowH, rows: rows, specH: specH, h: cardH });
+      var rightH = 0;
+      if (nameLines.length) rightH += nameLines.length * 19 + 4;
+      rightH += hostLines.length * 16.5;
+      rightH += restLines.length * 14.5;
+      rightH += 7 + specH;
+      var headRowH = Math.max(THUMB, rightH);
+      var cardH = CARD_PAD + headRowH + CARD_PAD;
+      cards.push({
+        nameLines: nameLines, hostLines: hostLines, restLines: restLines, hostPx: hostPx,
+        rows: rows, specH: specH, h: cardH,
+        photo: isSafePhoto(it.photo) ? it.photo : ""
+      });
     }
 
     // 2) 하단 안내 박스 측정
@@ -1709,7 +1857,7 @@
     var boxTextW = contentW - boxPadX * 2;
     var notes = [
       { text: "※ 본 이미지는 링크 접수 전 주문내용 확인용 목록입니다. (견적서 아님)", font: font(600, 11), lh: 16, color: "#5A4A1D", gap: 4 },
-      { text: "※ 접수 후 단가·재고·마진 확인을 거쳐 정식 견적서·제안서를 발송해 드립니다.", font: font(600, 11), lh: 16, color: "#5A4A1D", gap: 8 },
+      { text: "※ 접수 후 단가·재고·마진 확인을 거쳐 정식 견적서·제안서를 보내드립니다.", font: font(600, 11), lh: 16, color: "#5A4A1D", gap: 8 },
       { text: "문의: 카카오톡 채널 \u2018알파종합\u2019 · 010-8414-7502", font: font(700, 11.5), lh: 17, color: "#13294A", gap: 0 }
     ];
     var boxInnerH = 0;
@@ -1733,6 +1881,7 @@
     var c = canvas.getContext("2d");
     c.scale(S, S);
     c.textBaseline = "top";
+    photoMap = photoMap || {};
 
     // 배경
     c.fillStyle = "#F1F4F8";
@@ -1787,45 +1936,72 @@
       c.lineWidth = 1;
       c.stroke();
 
-      // 번호 배지 #1
-      var bx = cx + CARD_PAD, by = cy + CARD_PAD;
-      rrPath(c, bx, by, BADGE_W, BADGE_H, 6);
+      // 왼쪽 88×88 둥근 썸네일 — 사진은 cover 크롭, 없으면 연회색 박스 + ‘링크’
+      var thX = cx + CARD_PAD, thY = cy + CARD_PAD;
+      var im = cd.photo ? photoMap[cd.photo] : null;
+      c.save();
+      rrPath(c, thX, thY, THUMB, THUMB, THUMB_R);
+      c.clip();
+      c.fillStyle = "#ECF1F7";
+      c.fillRect(thX, thY, THUMB, THUMB);
+      if (im && im.naturalWidth && im.naturalHeight) {
+        var sw = im.naturalWidth, sh = im.naturalHeight;
+        var ss = Math.min(sw, sh);
+        var sx = (sw - ss) / 2, sy = (sh - ss) / 2;
+        c.drawImage(im, sx, sy, ss, ss, thX, thY, THUMB, THUMB);
+      } else {
+        c.fillStyle = "#8A94A1";
+        c.font = font(700, 11.5);
+        c.textAlign = "center";
+        c.textBaseline = "middle";
+        c.fillText("링크", thX + THUMB / 2, thY + THUMB / 2 + 1);
+        c.textAlign = "left";
+        c.textBaseline = "top";
+      }
+      c.restore();
+      rrPath(c, thX + 0.5, thY + 0.5, THUMB - 1, THUMB - 1, THUMB_R - 0.5);
+      c.strokeStyle = "#D6DEE8";
+      c.lineWidth = 1;
+      c.stroke();
+
+      // 번호 배지 (#1) — 썸네일 좌상단
+      var nbW = 26, nbH = 18;
+      rrPath(c, thX + 4, thY + 4, nbW, nbH, 5);
       c.fillStyle = "#13294A";
       c.fill();
-      c.font = font(800, 12);
+      c.font = font(800, 10.5);
       c.fillStyle = "#FFD83B";
       c.textAlign = "center";
       c.textBaseline = "middle";
-      c.fillText("#" + (k + 1), bx + BADGE_W / 2, by + BADGE_H / 2 + 0.5);
+      c.fillText("#" + (k + 1), thX + 4 + nbW / 2, thY + 4 + nbH / 2 + 0.5);
       c.textAlign = "left";
       c.textBaseline = "top";
 
-      // 도메인 · 축약 URL
-      var tx = cx + urlX;
-      var ty = cy + CARD_PAD;
-      c.font = font(800, 13);
+      // 오른쪽: 상품명(있으면 크게 굵게) → 도메인·축약 URL → 수량·단위 → 색상·규격
+      var rx = cx + rightX;
+      var ry = cy + CARD_PAD;
+      if (cd.nameLines.length) {
+        c.font = font(800, 15);
+        c.fillStyle = "#13294A";
+        for (var nl = 0; nl < cd.nameLines.length; nl++) { c.fillText(cd.nameLines[nl], rx, ry); ry += 19; }
+        ry += 4;
+      }
+      c.font = font(800, cd.hostPx);
       c.fillStyle = "#13294A";
-      for (var h = 0; h < cd.hostLines.length; h++) { c.fillText(cd.hostLines[h], tx, ty); ty += 17; }
-      c.font = font(500, 11.5);
+      for (var hl = 0; hl < cd.hostLines.length; hl++) { c.fillText(cd.hostLines[hl], rx, ry); ry += 16.5; }
+      c.font = font(500, 11);
       c.fillStyle = "#5B6470";
-      for (var q = 0; q < cd.restLines.length; q++) { c.fillText(cd.restLines[q], tx, ty); ty += 15.5; }
-
-      // 구분선
-      var divY = cy + CARD_PAD + cd.headRowH + 10;
-      c.fillStyle = "#EDF0F4";
-      c.fillRect(cx + CARD_PAD, divY, innerW, 1);
-
-      // 수량 · 단위 / 색상 · 규격 / 메모
-      var ry = divY + 11;
+      for (var rl = 0; rl < cd.restLines.length; rl++) { c.fillText(cd.restLines[rl], rx, ry); ry += 14.5; }
+      ry += 7;
       for (var r2 = 0; r2 < cd.rows.length; r2++) {
         var row = cd.rows[r2];
-        if (r2 > 0) ry += 4;
-        c.font = font(600, 11.5);
+        if (r2 > 0) ry += 3;
+        c.font = font(600, 10.5);
         c.fillStyle = "#5B6470";
-        c.fillText(row.label, cx + CARD_PAD, ry + 1.5);
-        c.font = font(700, 12.5);
+        c.fillText(row.label, rx, ry + 1.5);
+        c.font = font(700, 12);
         c.fillStyle = row.muted ? "#8A94A1" : "#1F242B";
-        for (var l = 0; l < row.lines.length; l++) { c.fillText(row.lines[l], cx + CARD_PAD + labelW, ry); ry += 16.5; }
+        for (var l = 0; l < row.lines.length; l++) { c.fillText(row.lines[l], rx + SLW, ry); ry += 15.5; }
       }
     }
 
@@ -1845,6 +2021,11 @@
     }
 
     return canvas;
+  }
+
+  function resetConfirmScroll() {
+    var sc = $("confirmScroll");
+    if (sc) sc.scrollTop = 0;
   }
 
   function openConfirmSheet() {
@@ -1868,31 +2049,58 @@
     if (sheet) { sheet.classList.add("open"); sheet.setAttribute("aria-hidden", "false"); }
     if (back) { back.classList.add("open"); back.setAttribute("aria-hidden", "false"); }
     document.body.classList.add("confirm-open");
-    var sc = $("confirmScroll");
-    if (sc) sc.scrollTop = 0;
+    // 열자마자 내부 스크롤을 맨 위로 강제 초기화 → 다크 네이비 헤더가 항상 최상단에 표시
+    resetConfirmScroll();
     try { sheet.focus({ preventScroll: true }); } catch (e) {}
+    try { window.requestAnimationFrame(function () { resetConfirmScroll(); window.requestAnimationFrame(resetConfirmScroll); }); } catch (e1) {}
+    setTimeout(resetConfirmScroll, 80);
+    setTimeout(resetConfirmScroll, 320);
 
-    function render() {
+    // 상품 사진(dataURL) 미리 로드 (기기 안에서만)
+    var photoUrls = [];
+    for (var pi = 0; pi < items.length; pi++) {
+      var ph = items[pi].photo;
+      if (isSafePhoto(ph) && photoUrls.indexOf(ph) < 0) photoUrls.push(ph);
+    }
+    function loadPhotos() {
+      if (!photoUrls.length) return Promise.resolve([]);
+      return Promise.all(photoUrls.map(function (u) {
+        return new Promise(function (resolve) {
+          var im = new Image();
+          im.onload = function () { resolve({ url: u, img: im }); };
+          im.onerror = function () { resolve({ url: u, img: null }); };
+          try { im.src = u; } catch (e) { resolve({ url: u, img: null }); }
+        });
+      }));
+    }
+    function render(list) {
       if (ticket !== confirmTicket) return;
       try {
-        var canvas = buildConfirmCanvas(items, when);
+        var map = {};
+        for (var i = 0; i < (list ? list.length : 0); i++) map[list[i].url] = list[i].img;
+        var canvas = buildConfirmCanvas(items, when, map);
         var dataUrl = canvas.toDataURL("image/png");
         lastConfirmDataUrl = dataUrl;
         img.alt = "알파종합 주문내용 확인 목록";
+        img.onload = function () { resetConfirmScroll(); };
         img.src = dataUrl;
         if (save) save.href = dataUrl;
         img.hidden = false;
         loading.hidden = true;
+        resetConfirmScroll();
+        try { window.requestAnimationFrame(resetConfirmScroll); } catch (e2) {}
       } catch (err) {
         loading.textContent = "확인서 이미지를 만들지 못했어요. 잠시 후 다시 시도해 주세요.";
       }
     }
     var fonts = document.fonts;
+    var fontsReady;
     if (fonts && fonts.ready && fonts.ready.then && fonts.status !== "loaded") {
-      fonts.ready.then(render, render);
+      fontsReady = fonts.ready.then(function () { return loadPhotos(); }, function () { return loadPhotos(); });
     } else {
-      render();
+      fontsReady = loadPhotos();
     }
+    fontsReady.then(render, function () { render([]); });
   }
 
   function closeConfirmSheet() {
@@ -1908,6 +2116,8 @@
   function readInputs() {
     var it = blankLink();
     it.url = $("linkUrlInput").value.trim();
+    it.name = $("linkNameInput").value.trim().slice(0, 60);
+    it.photo = isSafePhoto(pendingPhoto) ? pendingPhoto : "";
     it.qty = $("linkQtyInput").value.trim();
     it.qtyUnit = $("linkUnitSelect").value || "개";
     it.qtyUnitEtc = $("linkUnitEtcInput").value.trim();
@@ -1919,6 +2129,10 @@
     var d = it || blankLink();
     var unit = LINK_QTY_UNITS.indexOf(d.qtyUnit) >= 0 ? d.qtyUnit : "개";
     $("linkUrlInput").value = d.url || "";
+    var nameInput = $("linkNameInput");
+    if (nameInput) nameInput.value = d.name || "";
+    pendingPhoto = isSafePhoto(d.photo) ? d.photo : "";
+    renderPhotoPreview();
     $("linkQtyInput").value = d.qty || "";
     $("linkUnitSelect").value = unit;
     $("linkUnitEtcInput").value = d.qtyUnitEtc || "";
@@ -1935,6 +2149,12 @@
       var opt = linkOptText(it);
       badge.textContent = opt;
       badge.hidden = !opt;
+    }
+    var openA = $("linkUrlOpen");
+    if (openA) {
+      var openHref = validHttpUrl(it.url);
+      if (openHref) { openA.setAttribute("href", openHref); openA.hidden = false; }
+      else { openA.removeAttribute("href"); openA.hidden = true; }
     }
     var add = document.querySelector("[data-link-add]");
     if (add) add.textContent = editingIdx >= 0 ? "수정 반영" : "+ 목록에 추가";
@@ -1958,13 +2178,23 @@
     var meta = linkMetaText(it);
     var editing = editingIdx === i;
     var emptyQty = !linkQtyText(it) && !linkOptText(it);
+    var name = String(it.name || "").trim();
+    var short = it.url ? shortUrl(it.url) : "링크 미입력";
+    var href = validHttpUrl(it.url);
+    var title = name || short;
+    var photo = isSafePhoto(it.photo) ? it.photo : "";
     return (
       '<li class="link-row' + (editing ? ' is-editing' : '') + '" data-link-row="' + i + '">' +
-        '<span class="link-no">#' + no + '</span>' +
+        (photo
+          ? '<span class="link-row-thumbwrap"><img class="link-row-thumb" src="' + esc(photo) + '" alt=""><span class="link-row-thumbno">#' + no + '</span></span>'
+          : '<span class="link-no">#' + no + '</span>') +
         '<span class="link-row-main">' +
-          '<span class="link-row-url">' + esc(shortUrl(it.url)) + '</span>' +
-          '<span class="link-row-meta' + (emptyQty ? ' is-empty' : '') + '">' + esc(meta) + '</span>' +
+          '<span class="link-row-title' + (name ? '' : ' is-url') + '">' + esc(title) + '</span>' +
+          '<span class="link-row-sub">' +
+            '<span class="link-row-meta' + (emptyQty ? ' is-empty' : '') + '">' + esc(meta) + '</span>' +
+          '</span>' +
         '</span>' +
+        (href ? '<a class="link-open" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" aria-label="' + no + '번 상품 링크 새 창으로 열기">링크 열기 ›</a>' : '') +
         '<button type="button" class="link-edit" data-link-edit="' + i + '" aria-label="' + no + '번 링크 수정">수정</button>' +
         '<button type="button" class="link-x" data-link-del="' + i + '" aria-label="' + no + '번 링크 빼기">×</button>' +
       '</li>'
@@ -1984,13 +2214,26 @@
     try {
       var data = JSON.stringify({ v: 1, t: Date.now(), items: linkItems, draft: readInputs(), editing: editingIdx });
       try { sessionStorage.setItem(STORE_KEY, data); } catch (e1) {}
-      try { localStorage.setItem(STORE_KEY, data); } catch (e2) {}
+      try { localStorage.setItem(STORE_KEY, data); }
+      catch (e2) {
+        // 용량 초과(QuotaExceededError) 등 → 사진을 뺀 텍스트라도 저장해 입력 유실 방지
+        try {
+          var slim = JSON.parse(data);
+          if (slim.draft && typeof slim.draft === "object") slim.draft.photo = "";
+          if (Array.isArray(slim.items)) {
+            for (var si = 0; si < slim.items.length; si++) { if (slim.items[si]) slim.items[si].photo = ""; }
+          }
+          localStorage.setItem(STORE_KEY, JSON.stringify(slim));
+        } catch (e3) {}
+      }
     } catch (e) {}
   }
   function pickLink(o) {
     var b = blankLink();
     if (!o || typeof o !== "object") return b;
     b.url = String(o.url || "").slice(0, 500);
+    b.name = String(o.name || "").slice(0, 60);
+    b.photo = isSafePhoto(o.photo) ? o.photo : "";
     b.qty = String(o.qty || "").slice(0, 10);
     b.qtyUnit = LINK_QTY_UNITS.indexOf(o.qtyUnit) >= 0 ? o.qtyUnit : "개";
     b.qtyUnitEtc = String(o.qtyUnitEtc || "").slice(0, 10);
@@ -2027,6 +2270,8 @@
   /* ---------------- 복사할 입력 내용 문구 (담은 목록 + 입력창에 남은 항목까지 전부) ---------------- */
   function pushLine(lines, no, it) {
     lines.push(no + ") 링크: " + ((it.url || "").trim() || "링크 미입력"));
+    var nm = String(it.name || "").trim();
+    if (nm) lines.push("   • 상품명: " + nm);
     lines.push("   색상: " + ((it.color || "").trim() || "미지정") + " / 규격: " + ((it.size || "").trim() || "미지정") + " / 수량: " + (linkQtyText(it) || "미지정"));
   }
   function linkOrderText() {
@@ -2182,6 +2427,7 @@
     $("foot").innerHTML = footerHtml();
     loadDraft();
     renderList();
+    renderPhotoPreview();
     syncInputUI();
 
     document.addEventListener("input", function (e) {
@@ -2191,7 +2437,14 @@
       saveDraft();
     });
     document.addEventListener("change", function (e) {
-      var el = e.target && e.target.closest ? e.target.closest("[data-link-input]") : null;
+      var tgt = e.target;
+      if (tgt && tgt.id === "linkPhotoInput") {
+        var f = tgt.files && tgt.files[0];
+        try { tgt.value = ""; } catch (e0) {}
+        if (f) processPhotoFile(f);
+        return;
+      }
+      var el = tgt && tgt.closest ? tgt.closest("[data-link-input]") : null;
       if (!el) return;
       syncInputUI();
       saveDraft();
@@ -2208,6 +2461,14 @@
         for (var i = 0; i < tabEls.length; i++) tabEls[i].setAttribute("aria-selected", tabEls[i].getAttribute("data-share-tab") === key ? "true" : "false");
         var panelEls = document.querySelectorAll("[data-share-panel]");
         for (var j = 0; j < panelEls.length; j++) panelEls[j].hidden = panelEls[j].getAttribute("data-share-panel") !== key;
+        return;
+      }
+      var photoRm = e.target.closest("[data-photo-remove]");
+      if (photoRm) {
+        pendingPhoto = "";
+        renderPhotoPreview();
+        saveDraft();
+        toast("첨부한 사진을 뺐어요.");
         return;
       }
       var add = e.target.closest("[data-link-add]");
