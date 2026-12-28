@@ -931,14 +931,15 @@
 
   /* ---------- 토스트 ---------- */
   .toast {
-    position: fixed; left: 50%; bottom: calc(142px + env(safe-area-inset-bottom)); z-index: 120;
-    transform: translate(-50%, 12px); opacity: 0; pointer-events: none;
+    position: fixed; left: 0; right: 0; margin: 0 auto; bottom: calc(142px + env(safe-area-inset-bottom)); z-index: 120;
+    transform: translateY(12px); opacity: 0; pointer-events: none;
     background: #1F242B; color: #FFFFFF; font-size: 13.5px; font-weight: 600;
-    padding: 11px 16px; border-radius: 999px; max-width: 86vw; text-align: center;
+    padding: 11px 16px; border-radius: 14px; max-width: calc(100vw - 32px); width: fit-content;
+    line-height: 1.45; word-break: keep-all; text-align: center;
     transition: opacity 160ms ease-out, transform 160ms ease-out;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
   }
-  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .toast.show { opacity: 1; transform: translateY(0); }
 
   /* ---------- 하단 고정 견적함 바 ---------- */
   .qbar {
@@ -1178,6 +1179,20 @@
   .link-entry input[type="number"]::-webkit-outer-spin-button,
   .link-entry input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
   .link-entry input:focus, .link-entry select:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(19, 41, 74, 0.12); }
+
+  /* ---------- 입력값 지우기(×) 버튼 — 입력칸 우측 안, 값이 있을 때만 표시 ---------- */
+  .link-input-wrap { position: relative; display: block; min-width: 0; }
+  .link-input-wrap input { width: 100%; }
+  .link-entry .link-input-wrap.has-clear input[data-link-input] { padding-right: 46px; }
+  .link-clear {
+    position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+    width: 32px; height: 32px; min-width: 32px; min-height: 32px; padding: 0;
+    border: 0; border-radius: 50%; background: #EEF3F9; color: #51606F;
+    font-size: 19px; font-weight: 700; line-height: 1;
+    display: grid; place-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .link-clear[hidden] { display: none; }
+  .link-clear:active { background: #DCE5F0; }
   .link-qty-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
   .link-qty-combo { display: flex; gap: 6px; min-width: 0; }
   .link-qty-combo input { flex: 1 1 0; }
@@ -1620,8 +1635,12 @@
             <span class="cta-field-label">상품 링크 <em>선택 · 최대 10개</em></span>
             <div class="link-group" data-link-group>
               <div class="link-entry" data-link-entry>
-                <label class="link-field"><span class="link-field-label">상품 링크 (URL)</span>
-                  <input type="url" inputmode="url" autocomplete="off" maxlength="500" placeholder="https://... 상품 링크를 붙여 넣어 주세요" data-link-input="url" aria-label="상품 링크 URL"></label>
+                <div class="link-field"><span class="link-field-label">상품 링크 (URL)</span>
+                  <div class="link-input-wrap">
+                    <input type="url" inputmode="url" autocomplete="off" maxlength="500" placeholder="https://... 상품 링크를 붙여 넣어 주세요" data-link-input="url" aria-label="상품 링크 URL">
+                    <button type="button" class="link-clear" data-link-clear="url" aria-label="링크 지우기" hidden>×</button>
+                  </div>
+                </div>
                 <div class="link-qty-field">
                   <span class="link-field-label">수량 · 단위</span>
                   <div class="link-qty-combo">
@@ -3236,8 +3255,10 @@
     var unitOpts = LINK_QTY_UNITS.map(function (u) { return '<option value="' + u + '">' + u + "</option>"; }).join("");
     return (
       '<div class="link-entry" data-link-entry>' +
-        '<label class="link-field"><span class="link-field-label">상품 링크 (URL)</span>' +
-          '<input type="url" inputmode="url" autocomplete="off" maxlength="500" placeholder="https://... 상품 링크를 붙여 넣어 주세요" data-link-input="url" aria-label="상품 링크 URL"></label>' +
+        '<div class="link-field"><span class="link-field-label">상품 링크 (URL)</span>' +
+          '<div class="link-input-wrap"><input type="url" inputmode="url" autocomplete="off" maxlength="500" placeholder="https://... 상품 링크를 붙여 넣어 주세요" data-link-input="url" aria-label="상품 링크 URL">' +
+            '<button type="button" class="link-clear" data-link-clear="url" aria-label="링크 지우기" hidden>×</button></div>' +
+        '</div>' +
         '<div class="link-qty-field">' +
           '<span class="link-field-label">수량 · 단위</span>' +
           '<div class="link-qty-combo">' +
@@ -3299,6 +3320,13 @@
       if (etc) etc.hidden = (linkDraft.qtyUnit !== DIRECT_UNIT);
       var badge = entry.querySelector("[data-opt-preview]");
       if (badge) { var opt = linkOptText(linkDraft); badge.textContent = opt; badge.hidden = !opt; }
+      var urlInp = entry.querySelector('[data-link-input="url"]');
+      var clr = entry.querySelector("[data-link-clear]");
+      if (clr && urlInp) {
+        var hasUrl = !!urlInp.value;
+        clr.hidden = !hasUrl;
+        if (clr.parentNode) clr.parentNode.classList.toggle("has-clear", hasUrl);
+      }
       var add = entry.querySelector("[data-link-add]");
       if (add) {
         add.textContent = linkEditingIdx >= 0 ? "수정 반영" : "+ 목록에 추가";
@@ -4313,6 +4341,17 @@
       if (!e.target || !e.target.closest) return;
       var packToggle = e.target.closest("[data-pack-toggle]");
       if (packToggle) { togglePackComp(parseInt(packToggle.getAttribute("data-pack-toggle"), 10)); return; }
+      var clearBtn = e.target.closest("[data-link-clear]");
+      if (clearBtn) {
+        var clearEntry = clearBtn.closest("[data-link-entry]");
+        var clearInp = clearEntry ? clearEntry.querySelector('[data-link-input="url"]') : null;
+        if (clearInp) {
+          clearInp.value = "";
+          onLinkDraftEdit(clearInp);
+          try { clearInp.focus({ preventScroll: true }); } catch (err) { try { clearInp.focus(); } catch (err2) {} }
+        }
+        return;
+      }
       var add = e.target.closest("[data-link-add]");
       if (add) { addOrUpdateLink(); return; }
       var cancel = e.target.closest("[data-link-cancel]");
