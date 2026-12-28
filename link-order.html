@@ -1277,6 +1277,11 @@
     font-size: 12px; line-height: 1.5; text-align: center;
   }
   .link-empty[hidden] { display: none; }
+  .link-domain-hint { margin: 0; font-size: 11.5px; font-weight: 600; line-height: 1.45; color: #5B6470; word-break: keep-all; }
+  .link-domain-error { margin: 0; padding: 7px 10px; border-radius: 10px; background: #FFF1EE; border: 1px solid #F1C9C3; color: #B42318; font-size: 12px; font-weight: 700; line-height: 1.45; word-break: keep-all; }
+  .link-domain-error[hidden] { display: none; }
+  .find-cta .link-domain-hint { color: #C9D5E6; }
+  .find-cta .link-domain-error { background: rgba(255, 216, 59, 0.14); border-color: rgba(255, 216, 59, 0.55); color: #FFE9A8; }
   .link-fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
   .link-fieldset legend { padding: 0; }
   .time-memo-field { margin-top: 4px; }
@@ -1423,23 +1428,25 @@
   .confirm-prefill-note { margin: 8px 2px 0; font-size: 12px; line-height: 1.5; color: #92400E; font-weight: 700; text-align: center; word-break: keep-all; }
   .confirm-prefill-note[hidden] { display: none; }
   .confirm-foot {
-    flex: none; display: flex; gap: 8px; padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+    flex: none; display: flex; flex-direction: column; gap: 8px; padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
     border-top: 1px solid var(--line); background: #FFFFFF;
   }
   .confirm-back-btn {
-    flex: 1 1 0; min-width: 0; min-height: 52px; padding: 0 6px; border-radius: 14px;
+    flex: none; width: 100%; min-height: 46px; padding: 0 6px; border-radius: 14px;
     border: 1.5px solid #C9D3E0; background: #FFFFFF; color: var(--navy);
     font-size: 13px; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap;
   }
   .confirm-back-btn:active { background: #EEF1F5; }
   .confirm-go-btn {
-    flex: 1.12 1 0; min-width: 0; display: flex; align-items: center; justify-content: center;
-    min-height: 52px; padding: 0 6px; border-radius: 14px;
+    flex: none; width: 100%; display: flex; align-items: center; justify-content: center;
+    min-height: 54px; padding: 8px 12px; border-radius: 14px;
     background: var(--yellow); color: var(--navy); font-size: 15px; font-weight: 800;
-    letter-spacing: -0.03em; white-space: nowrap; text-decoration: none;
-    box-shadow: 0 6px 16px rgba(255, 216, 59, 0.32);
+    letter-spacing: -0.03em; line-height: 1.25; white-space: normal; word-break: keep-all; text-align: center;
+    text-decoration: none; box-shadow: 0 6px 16px rgba(255, 216, 59, 0.32);
   }
   .confirm-go-btn:active { filter: brightness(.96); transform: scale(.985); }
+  .confirm-go-label { display: block; text-align: center; }
+  .confirm-go-keep { white-space: nowrap; }
   @media (max-width: 350px) {
     .link-guide-title { font-size: 14.5px; }
     .link-guide-hint { font-size: 11.5px; }
@@ -1510,6 +1517,8 @@
                 <input id="linkUrlInput" type="url" inputmode="url" autocomplete="off" maxlength="500" placeholder="https://... 상품 링크를 붙여 넣어 주세요" data-link-input="url" aria-label="상품 링크 URL">
                 <button type="button" class="link-clear" id="linkUrlClear" data-link-clear="url" aria-label="링크 지우기" hidden>×</button>
               </div>
+              <p class="link-domain-error" data-link-error role="alert" hidden></p>
+              <p class="link-domain-hint">쿠팡·네이버 상품 링크만 접수</p>
             </div>
             <div class="link-field">
               <label class="link-field-label" for="linkNameInput">상품명 / 별칭 <span class="link-field-opt">(선택)</span></label>
@@ -1614,13 +1623,14 @@
     </div>
     <div class="confirm-foot">
       <button type="button" class="confirm-back-btn" id="confirmBackBtn">← 돌아가서 수정하기</button>
-      <a class="confirm-go-btn" id="confirmGoBtn" href="https://docs.google.com/forms/d/e/1FAIpQLSdl7WT6Li-iYydOeVZngMY7DB4kySwI0gBwLZbfMOlOHRm4pQ/viewform">이대로 링크 접수하기</a>
+      <a class="confirm-go-btn" id="confirmGoBtn" href="https://docs.google.com/forms/d/e/1FAIpQLSdl7WT6Li-iYydOeVZngMY7DB4kySwI0gBwLZbfMOlOHRm4pQ/viewform"><span class="confirm-go-label">마지막 단계 · <span class="confirm-go-keep">배송지 입력하고 접수하기</span></span></a>
     </div>
   </section>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 
+<script src="assets/bplan-order.js"></script>
 <script>
 (function () {
   "use strict";
@@ -1653,6 +1663,46 @@
   }
 
   /* ---------------- 링크 상품 데이터 규칙 (① 카탈로그와 동일 규칙 · 최대 10개) ---------------- */
+  /* ---------------- 쿠팡·네이버 상품 링크만 접수 (2026-12-29) ----------------
+     허용: coupang.com · coupa.ng · naver.com · naver.me (http/https, 같은 도메인 또는 하위 도메인만) */
+  var LINK_ALLOWED_DOMAINS = ["coupang.com", "coupa.ng", "naver.com", "naver.me"];
+  var LINK_DOMAIN_ERR = "쿠팡·네이버 쇼핑몰 링크만 접수할 수 있습니다. 링크가 쿠팡(coupang.com) 또는 네이버(naver.com · naver.me) 상품인지 확인해 주세요.";
+  function isAllowedProductUrl(u) {
+    var s = String(u || "").trim();
+    if (!s) return false;
+    try {
+      var parsed = new URL(s);
+      if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return false;
+      var host = String(parsed.hostname || "").toLowerCase().replace(/\.+$/, "");
+      for (var i = 0; i < LINK_ALLOWED_DOMAINS.length; i++) {
+        var d = LINK_ALLOWED_DOMAINS[i];
+        if (host === d || (host.length > d.length + 1 && host.slice(-(d.length + 1)) === "." + d)) return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+  /* 글 안에 http(s) URL이 들어 있으면 허용 도메인 외 첫 URL을 돌려준다 */
+  function findDisallowedUrlInText(text) {
+    var s = String(text || "");
+    var re = /https?:\/\/[^\s<>"']+/gi;
+    var m;
+    while ((m = re.exec(s))) {
+      if (!isAllowedProductUrl(m[0])) return m[0];
+    }
+    return "";
+  }
+  function setLinkUrlAlert(attr, msg) {
+    var els = document.querySelectorAll("[" + attr + "]");
+    for (var i = 0; i < els.length; i++) {
+      els[i].textContent = msg || "";
+      els[i].hidden = !msg;
+    }
+  }
+  function clearLinkDomainErrors() { setLinkUrlAlert("data-link-error", ""); }
+  function showLinkDomainError() {
+    setLinkUrlAlert("data-link-error", LINK_DOMAIN_ERR);
+    toast(LINK_DOMAIN_ERR);
+  }
   function blankLink() { return { url: "", name: "", photo: "", color: "", size: "", qty: "", qtyUnit: "개", qtyUnitEtc: "" }; }
   function linkHasContent(it) {
     if (!it) return false;
@@ -1852,18 +1902,10 @@
     var cards = [];
     for (var i = 0; i < items.length; i++) {
       var it = items[i];
-      var name = String(it.name || "").trim();
-      var raw = String(it.url || "").trim();
-      var short = raw ? shortUrl(raw) : "";
-      var host = short ? short.split(/[\/?#]/)[0] : "";
-      var rest = short ? short.slice(host.length) : "";
-      var hostPx = name ? 12.5 : 14;
-      m.font = font(800, hostPx);
-      var hostLines = raw ? wrapCanvasText(m, host, rightW, 2) : ["링크 미입력"];
-      m.font = font(500, 11);
-      var restLines = rest ? wrapCanvasText(m, rest, rightW, 3) : [];
+      // 원본 상품 링크(URL)는 확인서에 표시하지 않는다 — 상품명(별칭)·수량·옵션만 노출
+      var name = String(it.name || "").trim() || ("상품 #" + (i + 1));
       m.font = font(800, 15);
-      var nameLines = name ? wrapCanvasText(m, name, rightW, 2) : [];
+      var nameLines = wrapCanvasText(m, name, rightW, 2);
 
       // 수량·단위 / 색상·규격 / (메모)
       var rows = [];
@@ -1886,14 +1928,12 @@
         specH += rows[r].lines.length * 15.5 + (r > 0 ? 3 : 0);
       }
       var rightH = 0;
-      if (nameLines.length) rightH += nameLines.length * 19 + 4;
-      rightH += hostLines.length * 16.5;
-      rightH += restLines.length * 14.5;
+      rightH += nameLines.length * 19 + 4;
       rightH += 7 + specH;
       var headRowH = Math.max(THUMB, rightH);
       var cardH = CARD_PAD + headRowH + CARD_PAD;
       cards.push({
-        nameLines: nameLines, hostLines: hostLines, restLines: restLines, hostPx: hostPx,
+        nameLines: nameLines,
         rows: rows, specH: specH, h: cardH,
         photo: isSafePhoto(it.photo) ? it.photo : ""
       });
@@ -1904,7 +1944,6 @@
     var boxTextW = contentW - boxPadX * 2;
     var notes = [
       { text: "※ 본 이미지는 링크 접수 전 주문내용 확인용 목록입니다.", font: font(600, 11), lh: 16, color: "#5A4A1D", gap: 4 },
-      { text: "※ 링크 주문은 직배송이 아닙니다. 선택하신 쇼핑몰에서 배송하는 상품으로 알파종합 직배송보다 지연될 수 있고, 이에 따른 손실은 알파종합과 무관합니다.", font: font(600, 11), lh: 16, color: "#5A4A1D", gap: 4 },
       { text: "※ 1회 최대 10개의 상품 링크 등록 가능.", font: font(600, 11), lh: 16, color: "#5A4A1D", gap: 8 },
       { text: "문의: 카카오톡 채널 \u2018알파종합\u2019 · 010-8414-7502", font: font(700, 11.5), lh: 17, color: "#13294A", gap: 0 }
     ];
@@ -2025,22 +2064,13 @@
       c.textAlign = "left";
       c.textBaseline = "top";
 
-      // 오른쪽: 상품명(있으면 크게 굵게) → 도메인·축약 URL → 수량·단위 → 색상·규격
+      // 오른쪽: 상품명(별칭) → 수량·단위 → 색상·규격 (원본 URL 비노출)
       var rx = cx + rightX;
       var ry = cy + CARD_PAD;
-      if (cd.nameLines.length) {
-        c.font = font(800, 15);
-        c.fillStyle = "#13294A";
-        for (var nl = 0; nl < cd.nameLines.length; nl++) { c.fillText(cd.nameLines[nl], rx, ry); ry += 19; }
-        ry += 4;
-      }
-      c.font = font(800, cd.hostPx);
+      c.font = font(800, 15);
       c.fillStyle = "#13294A";
-      for (var hl = 0; hl < cd.hostLines.length; hl++) { c.fillText(cd.hostLines[hl], rx, ry); ry += 16.5; }
-      c.font = font(500, 11);
-      c.fillStyle = "#5B6470";
-      for (var rl = 0; rl < cd.restLines.length; rl++) { c.fillText(cd.restLines[rl], rx, ry); ry += 14.5; }
-      ry += 7;
+      for (var nl = 0; nl < cd.nameLines.length; nl++) { c.fillText(cd.nameLines[nl], rx, ry); ry += 19; }
+      ry += 4 + 7;
       for (var r2 = 0; r2 < cd.rows.length; r2++) {
         var row = cd.rows[r2];
         if (r2 > 0) ry += 3;
@@ -2076,8 +2106,18 @@
     if (sc) sc.scrollTop = 0;
   }
 
+  /* 담은 링크·입력창 링크 중 허용 도메인 외 URL이 남아 있으면 차단 (2026-12-29) */
+  function blockDisallowedLinks() {
+    var items = collectConfirmItems();
+    for (var i = 0; i < items.length; i++) {
+      var u = String(items[i].url || "").trim();
+      if (u && !isAllowedProductUrl(u)) { showLinkDomainError(); focusUrl(true); return true; }
+    }
+    return false;
+  }
   function openConfirmSheet() {
     var items = collectConfirmItems();
+    if (blockDisallowedLinks()) return;
     if (!items.length) {
       toast("먼저 상품 링크를 입력하거나 목록에 추가해 주세요.");
       focusUrl(true);
@@ -2096,16 +2136,11 @@
     if (save) { save.href = "#"; save.download = "알파종합_주문내용확인목록_" + confirmFileStamp(when) + ".png"; }
     // 이대로 링크 접수하기: 구글 폼 #2 ‘상품 링크(URL) · 옵션 · 수량’ 칸에 담은 목록을 미리 채운 주소로 연결
     var goBtnOpen = $("confirmGoBtn"), goNoteOpen = $("confirmGoNote");
-    var goInfoOpen = buildConfirmFormUrl(linkOrderText());
-    if (goBtnOpen) goBtnOpen.setAttribute("href", goInfoOpen.url);
+    var directReadyOpen = !!(window.AlphaDirectOrder && window.AlphaDirectOrder.isReady());
+    if (goBtnOpen) goBtnOpen.setAttribute("href", directReadyOpen ? "#" : buildConfirmFormUrl(linkOrderText()).url);
     if (goNoteOpen) {
-      if (goInfoOpen.tooLong) {
-        goNoteOpen.textContent = "내용이 길어 신청서 자동 입력을 건너뛰었어요. 복사한 내용을 신청서에 붙여넣어 주세요.";
-        goNoteOpen.hidden = false;
-      } else {
-        goNoteOpen.textContent = "";
-        goNoteOpen.hidden = true;
-      }
+      goNoteOpen.textContent = "";
+      goNoteOpen.hidden = true;
     }
     if (sheet) { sheet.classList.add("open"); sheet.setAttribute("aria-hidden", "false"); }
     if (back) { back.classList.add("open"); back.setAttribute("aria-hidden", "false"); }
@@ -2252,9 +2287,7 @@
     var editing = editingIdx === i;
     var emptyQty = !linkQtyText(it) && !linkOptText(it);
     var name = String(it.name || "").trim();
-    var short = it.url ? shortUrl(it.url) : "링크 미입력";
-    var href = validHttpUrl(it.url);
-    var title = name || short;
+    var title = name || ("상품 #" + no);
     var photo = isSafePhoto(it.photo) ? it.photo : "";
     return (
       '<li class="link-row' + (editing ? ' is-editing' : '') + '" data-link-row="' + i + '">' +
@@ -2262,12 +2295,11 @@
           ? '<span class="link-row-thumbwrap"><img class="link-row-thumb" src="' + esc(photo) + '" alt=""><span class="link-row-thumbno">#' + no + '</span></span>'
           : '<span class="link-no">#' + no + '</span>') +
         '<span class="link-row-main">' +
-          '<span class="link-row-title' + (name ? '' : ' is-url') + '">' + esc(title) + '</span>' +
+          '<span class="link-row-title">' + esc(title) + '</span>' +
           '<span class="link-row-sub">' +
             '<span class="link-row-meta' + (emptyQty ? ' is-empty' : '') + '">' + esc(meta) + '</span>' +
           '</span>' +
         '</span>' +
-        (href ? '<a class="link-open" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" aria-label="' + no + '번 상품 링크 새 창으로 열기">링크 열기 ›</a>' : '') +
         '<button type="button" class="link-edit" data-link-edit="' + i + '" aria-label="' + no + '번 링크 수정">수정</button>' +
         '<button type="button" class="link-x" data-link-del="' + i + '" aria-label="' + no + '번 링크 빼기">×</button>' +
       '</li>'
@@ -2325,7 +2357,9 @@
       if (o.t && (Date.now() - Number(o.t)) > STORE_TTL) return false;
       var restored = false;
       if (Array.isArray(o.items)) {
-        linkItems = o.items.slice(0, LINK_MAX).map(pickLink);
+        linkItems = o.items.slice(0, LINK_MAX).map(pickLink).filter(function (it) {
+          return !it.url || isAllowedProductUrl(it.url);
+        });
         restored = linkItems.length > 0;
       } else {
         linkItems = [];
@@ -2333,6 +2367,7 @@
       editingIdx = (typeof o.editing === "number" && o.editing >= 0 && o.editing < linkItems.length) ? o.editing : -1;
       if (o.draft && typeof o.draft === "object") {
         var d = pickLink(o.draft);
+        if (d.url && !isAllowedProductUrl(d.url)) d.url = "";
         writeInputs(d);
         if (linkHasContent(d)) restored = true;
       }
@@ -2491,8 +2526,9 @@
      입력한 링크가 없으면 안내만 띄우고 기본 href 이동은 그대로 진행한다. */
   function bindCopyThenOpen(el, textFn, doneMsg) {
     if (!el) return;
-    el.addEventListener("click", function () {
+    el.addEventListener("click", function (ev) {
       saveDraft();
+      if (blockDisallowedLinks()) { if (ev && ev.preventDefault) ev.preventDefault(); return; }
       var text = typeof textFn === "function" ? textFn() : String(textFn || "");
       if (!text) {
         toast("아직 담은 링크가 없습니다. 링크를 입력한 뒤 다시 눌러 주세요.");
@@ -2510,6 +2546,7 @@
       focusUrl(true);
       return;
     }
+    if (!isAllowedProductUrl(cur.url)) { showLinkDomainError(); focusUrl(true); return; }
     if (editingIdx >= 0) {
       var fixNo = editingIdx + 1;
       linkItems[editingIdx] = cur;
@@ -2519,6 +2556,7 @@
       renderList();
       syncInputUI();
       saveDraft();
+      clearLinkDomainErrors();
       toast("링크 " + fixNo + "번을 수정했어요.");
       focusUrl();
       return;
@@ -2537,7 +2575,37 @@
     var row = document.querySelector('[data-link-row="' + idx + '"]');
     if (row) { try { row.scrollIntoView({ block: "nearest" }); } catch (err) {} }
     focusUrl(false);
+    clearLinkDomainErrors();
     toast("링크 " + (idx + 1) + "번을 목록에 담았어요. (" + linkItems.length + " / " + LINK_MAX + ")");
+  }
+
+  /* ---------------- B안: 웹 내부 직접 접수 (Apps Script · 진행률 막대) ----------------
+     assets/bplan-order.js 의 APPS_SCRIPT_URL 이 설정되면 ‘배송지 입력하고 접수하기’가
+     구글 폼 이동 대신 웹 내부 4단계 접수(진행률 막대)로 전환된다.
+     원본 상품 링크(originalUrl)는 화면에 표시하지 않고 JS 내부 데이터 → POST JSON 으로만 전달한다. */
+  function directCfgLink(items) {
+    return {
+      type: "②",
+      page: "link-order",
+      kicker: "알파종합 · 링크 주문 접수",
+      onError: toast,
+      getItems: function () {
+        var out = [];
+        for (var i = 0; i < items.length; i++) {
+          var it = items[i];
+          out.push({
+            name: String(it.name || "").trim() || ("상품 #" + (i + 1)),
+            alias: "",
+            qty: linkQtyText(it) || "",
+            option: linkOptText(it) || "",
+            originalUrl: String(it.url || "").trim(),
+            photo: isSafePhoto(it.photo) ? it.photo : ""
+          });
+        }
+        return out;
+      },
+      getExtras: function () { return []; }
+    };
   }
 
   function init() {
@@ -2550,6 +2618,7 @@
     document.addEventListener("input", function (e) {
       var el = e.target && e.target.closest ? e.target.closest("[data-link-input]") : null;
       if (!el) return;
+      if (el.getAttribute("data-link-input") === "url") clearLinkDomainErrors();
       syncInputUI();
       saveDraft();
     });
@@ -2563,6 +2632,7 @@
       }
       var el = tgt && tgt.closest ? tgt.closest("[data-link-input]") : null;
       if (!el) return;
+      if (el.getAttribute("data-link-input") === "url") clearLinkDomainErrors();
       syncInputUI();
       saveDraft();
       if (el.getAttribute("data-link-input") === "qtyUnit" && el.value === DIRECT_UNIT) {
@@ -2611,6 +2681,7 @@
         closeOpts();
         renderList();
         syncInputUI();
+        clearLinkDomainErrors();
         saveDraft();
         toast("수정을 취소했어요.");
         focusUrl();
@@ -2622,6 +2693,7 @@
         if (!(ei >= 0 && ei < linkItems.length)) return;
         editingIdx = ei;
         writeInputs(linkItems[ei]);
+        clearLinkDomainErrors();
         var optsBox = $("linkOptsDetails");
         if (optsBox) optsBox.open = !!linkOptText(linkItems[ei]);
         renderList();
@@ -2646,6 +2718,7 @@
       var copy = e.target.closest("[data-link-copy]");
       if (copy) {
         saveDraft();
+        if (blockDisallowedLinks()) return;
         var txt = linkOrderText();
         if (!txt) { toast("먼저 상품 링크를 입력해 주세요"); focusUrl(true); return; }
         copyPlainText(txt, "입력 내용을 복사했어요. 카톡 채팅에 붙여 넣어 주세요.", "텍스트를 길게 눌러 복사해 주세요.");
@@ -2686,11 +2759,20 @@
     var confirmGoBtn = $("confirmGoBtn");
     if (confirmGoBtn) confirmGoBtn.addEventListener("click", function (e) {
       saveDraft();
+      if (blockDisallowedLinks()) { if (e && e.preventDefault) e.preventDefault(); return; }
       var goText = linkOrderText();
       if (!goText) {
         if (e && e.preventDefault) e.preventDefault();
         toast("먼저 상품 링크를 입력해 주세요.");
         focusUrl(true);
+        return;
+      }
+      if (window.AlphaDirectOrder && window.AlphaDirectOrder.isReady()) {
+        if (e && e.preventDefault) e.preventDefault();
+        var dItems = collectConfirmItems();
+        var dCfg = directCfgLink(dItems);
+        closeConfirmSheet();
+        window.AlphaDirectOrder.open(dCfg);
         return;
       }
       var goInfo = buildConfirmFormUrl(goText);
@@ -2710,6 +2792,7 @@
     var linkMailCopyBtn = $("linkMailCopyBtn");
     if (linkMailCopyBtn) linkMailCopyBtn.addEventListener("click", function () {
       saveDraft();
+      if (blockDisallowedLinks()) return;
       var mailTxt = linkOrderText();
       if (!mailTxt) { toast("먼저 상품 링크를 입력해 주세요"); focusUrl(true); return; }
       var mailFull = "받는 사람: bowwow1013@gmail.com\n제목: [알파종합] 링크 전용 주문 요청\n\n" + mailTxt;
@@ -2743,7 +2826,7 @@
       '<p>상담 월~금 08:00~18:00</p>' +
       '<p><a href="tel:010-8414-7502">010-8414-7502</a> · <span class="foot-mail">bowwow1013@gmail.com</span></p>' +
       '<p>카카오톡 채널 <a href="https://pf.kakao.com/_EwFxhn/chat">알파종합</a></p>' +
-      '<p class="fine">상품 가격·재고·배송은 선택하신 쇼핑몰 기준을 따릅니다. 링크 주문은 직배송이 아닙니다.</p>'
+      '<p class="fine">상품 가격·재고·배송은 선택하신 쇼핑몰 기준을 따릅니다.</p>'
     );
   }
 

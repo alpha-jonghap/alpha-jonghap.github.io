@@ -177,12 +177,15 @@
   .finder-row { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
   .finder-row .home-miss-send { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.32); }
   .finder-row .home-miss-send:active { background: rgba(255, 255, 255, 0.2); }
-  .finder-row .finder-cta-doc { flex-direction: column; gap: 1px; padding: 8px 14px; line-height: 1.22; white-space: nowrap; }
+  .finder-row .finder-cta-doc { flex-direction: column; gap: 1px; padding: 8px 14px; line-height: 1.22; white-space: normal; word-break: keep-all; }
+  .finder-cta-main { display: block; }
+  .cta-label { display: block; text-align: center; }
+  .cta-nw { white-space: nowrap; }
   .finder-cta-doc .finder-cta-sub { font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em; opacity: 0.86; }
   .finder-row .finder-cta-kakao { white-space: nowrap; }
   .finder-kakao-item { display: flex; flex-direction: column; gap: 5px; }
   .finder-kakao-desc { margin: 0; padding: 0 2px; font-size: 11px; line-height: 1.5; color: #C4D0E0; text-align: center; word-break: keep-all; text-wrap: balance; }
-  .finder-note { position: relative; z-index: 1; margin: 10px 0 0; font-size: 11px; line-height: 1.5; color: #9FB0C7; text-align: center; word-break: keep-all; }
+  .finder-note { position: relative; z-index: 1; margin: 10px 0 0; font-size: 11px; line-height: 1.5; color: #9FB0C7; text-align: center; word-break: keep-all; text-wrap: balance; }
   .finder-field > input[hidden] { display: none; }
   .quad[hidden], .home-results[hidden], .home-miss[hidden], .home-more-miss[hidden] { display: none; }
   .home-results .sec-head { padding-top: 14px; }
@@ -885,7 +888,7 @@
   .find-cta .email-send-btn[hidden] { display: none; }
   .find-cta .email-copy-btn { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; border-color: rgba(255, 255, 255, 0.35); }
   .find-cta .email-block-main { margin-top: 16px; padding-top: 16px; gap: 9px; }
-  .find-cta .email-send-btn.email-main-cta { min-height: 58px; margin-top: 0; font-size: 16.5px; font-weight: 800; border-radius: 16px; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24); }
+  .find-cta .email-send-btn.email-main-cta { min-height: 58px; margin-top: 0; font-size: 16.5px; font-weight: 800; border-radius: 16px; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24); line-height: 1.25; word-break: keep-all; text-align: center; }
   .find-cta .email-send-btn.email-kakao-cta { min-height: 52px; margin-top: 0; font-size: 15px; font-weight: 800; border-radius: 16px; background: var(--navy); color: #FFFFFF; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24); }
   .find-cta .email-main-cta svg { width: 21px; height: 21px; }
   .find-cta .email-copy-btn { min-height: 48px; }
@@ -970,6 +973,7 @@
 
   /* ---------- 견적함 시트 ---------- */
   .quote-sheet .sheet-scroll { padding-top: 12px; }
+  .quote-sheet .sheet-desc { text-wrap: balance; word-break: keep-all; }
   .quote-sheet .cart-list { padding: 10px 0 0; }
   .quote-sheet .cart-thumb { flex-basis: 74px; width: 74px; height: 74px; }
   .quote-form { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
@@ -1052,9 +1056,9 @@
   .quote-cta { display: flex; flex-direction: column; align-items: stretch; margin-top: 14px; }
   .quote-main {
     display: flex; align-items: center; justify-content: center; width: 100%;
-    min-height: 58px; padding: 0 16px; border-radius: 16px;
+    min-height: 58px; padding: 8px 16px; border-radius: 16px;
     background: var(--yellow); color: var(--navy); font-size: 17.5px; font-weight: 800;
-    letter-spacing: -0.03em; text-decoration: none; text-align: center;
+    letter-spacing: -0.03em; text-decoration: none; text-align: center; line-height: 1.25; word-break: keep-all;
     box-shadow: 0 8px 20px rgba(255, 216, 59, 0.38);
     transition: transform 110ms ease-out, filter 110ms ease-out;
   }
@@ -1158,6 +1162,8 @@
     text-decoration: none; word-break: keep-all;
   }
   .photo-guide-btn:active { filter: brightness(.96); }
+  .photo-guide-note { margin: 0; font-size: 11.5px; line-height: 1.5; font-weight: 600; color: #5B6470; text-align: center; word-break: keep-all; text-wrap: balance; }
+  .find-cta .photo-guide-note { color: #FFE27A; font-weight: 700; }
   .find-cta .field-label { color: #C9D5E6; }
   .find-cta .field-label em { color: #9FB0C7; }
   .find-cta .cta-note { position: relative; z-index: 1; margin: 10px 0 0; font-size: 11.5px; line-height: 1.5; color: #C9D5E6; }
@@ -1294,6 +1300,11 @@
   .find-cta .link-row-meta { background: #EEF3F9; color: var(--navy); }
   .find-cta .link-edit { background: #F7F9FC; }
   .find-cta .link-empty { border: 1px dashed rgba(255, 255, 255, 0.24); color: #C9D5E6; }
+  .link-domain-hint { margin: 0; font-size: 11.5px; font-weight: 600; line-height: 1.45; color: #5B6470; word-break: keep-all; }
+  .link-domain-error { margin: 0; padding: 7px 10px; border-radius: 10px; background: #FFF1EE; border: 1px solid #F1C9C3; color: #B42318; font-size: 12px; font-weight: 700; line-height: 1.45; word-break: keep-all; }
+  .link-domain-error[hidden] { display: none; }
+  .find-cta .link-domain-hint { color: #C9D5E6; }
+  .find-cta .link-domain-error { background: rgba(255, 216, 59, 0.14); border-color: rgba(255, 216, 59, 0.55); color: #FFE9A8; }
 
   /* ---------- 기준 패키지 구성품 (− 빼기 / + 복구) ---------- */
   .pack-comps-wrap { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
@@ -1322,12 +1333,21 @@
   .sub-lead { margin: 0 16px; }
   .sub-lead-tag { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--muted); }
 
+  @media (max-width: 370px) {
+    .find-cta .email-send-btn.email-main-cta { font-size: 15.5px; }
+  }
   @media (max-width: 350px) {
     .brand-sub { display: none; }
     .promo-art { flex-basis: 96px; }
     .home-miss-combo { gap: 4px; }
     .home-miss-field select { font-size: 13px; padding: 0 4px; }
     .finder-tab { font-size: 11px; }
+    .finder-row .finder-cta-doc { padding: 8px 8px; font-size: 15px; }
+    .finder-cta-doc .finder-cta-sub { font-size: 12px; }
+    .quote-main { font-size: 15.5px; padding: 8px 12px; }
+  }
+  @media (max-width: 330px) {
+    .find-cta .email-send-btn.email-main-cta { font-size: 14px; padding: 0 8px; }
   }
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; scroll-behavior: auto !important; }
@@ -1408,18 +1428,19 @@
               <label class="finder-label" for="budgetFinderInclude">꼭 포함할 상품 <em>선택</em></label>
               <input id="budgetFinderInclude" type="text" maxlength="100" autocomplete="off" placeholder="예: 복사용지 5박스, 물티슈 (없으면 비워 두세요)">
             </div>
+            <p class="link-domain-error" data-budget-error role="alert" hidden></p>
             <div class="finder-row">
-              <a class="home-miss-form finder-cta-doc" id="budgetFinderForm" href="https://docs.google.com/forms/d/e/1FAIpQLSeFmGY9Hq1h0JjIMcy70H1xN8fhnwcRCnOXtNkGs8KBlh0yYg/viewform">서류 발급 신청 <span class="finder-cta-sub">(견적서·제안서 3종)</span></a>
+              <a class="home-miss-form finder-cta-doc" id="budgetFinderForm" href="https://docs.google.com/forms/d/e/1FAIpQLSeFmGY9Hq1h0JjIMcy70H1xN8fhnwcRCnOXtNkGs8KBlh0yYg/viewform"><span class="finder-cta-main">마지막 단계 · <span class="cta-nw">배송지·연락처 입력하기</span></span><span class="finder-cta-sub">(견적서·제안서 3종)</span></a>
               <div class="finder-kakao-item">
                 <a class="home-miss-send finder-cta-kakao" id="budgetFinderKakao" href="https://pf.kakao.com/_EwFxhn/chat">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
                   사진으로 상품 찾기 · 카톡 상담
                 </a>
-                <p class="finder-kakao-desc">제품 사진을 올려 주시면 해당 상품(품절 시 대체 상품)으로 견적서를 발송해 드립니다.</p>
+                <p class="finder-kakao-desc">제품 사진을 올려 주시면 해당 상품(품절 시 <span class="cta-nw">대체 상품</span>)으로 견적서를 <span class="cta-nw">발송해 드립니다.</span> <span class="cta-nw">카톡으로 사진 보내실 때</span> <span class="cta-nw">첫 줄에</span> 학교명을 적어 주세요.</p>
               </div>
             </div>
             <p class="finder-note">※ 예산 비목 안내는 일반 집행 기준 참고용이며, 최종 적정성은 소속 기관 지침에 따릅니다.</p>
-            <p class="finder-note">※ ‘서류 발급 신청’을 누르면 입력한 내용이 복사되고 구글 폼이 열립니다. 복사한 내용을 참고해 아래 항목을 채워 주세요.</p>
+            <p class="finder-note">※ <span class="cta-nw">‘마지막 단계 · 배송지·연락처 입력하기’를</span> 누르면 입력한 <span class="cta-nw">예산·목적·수량·상품이</span> <span class="cta-nw">신청서에</span> 자동으로 채워집니다. 나머지 항목은 열린 신청서에서 입력해 주세요.</p>
             <p class="finder-note">※ 포장·스티커·하역 장소는 다음 신청서에서 한 번에 선택하실 수 있습니다.</p>
             <p class="finder-note">※ 견적서 유효기간 7~14일 (발송일 기준).</p>
           </div>
@@ -1488,6 +1509,7 @@
               </select>
             </div>
           </div>
+          <p class="link-domain-error" data-homemiss-error role="alert" hidden></p>
           <div class="home-miss-row">
             <a class="home-miss-form" id="homeMissForm" href="https://docs.google.com/forms/d/e/1FAIpQLSeFmGY9Hq1h0JjIMcy70H1xN8fhnwcRCnOXtNkGs8KBlh0yYg/viewform">📝 견적 요청 바로 제출하기</a>
             <a class="home-miss-send" id="homeMissSend" href="https://pf.kakao.com/_EwFxhn/chat">
@@ -1498,7 +1520,7 @@
               <button class="home-miss-mail" id="homeMissMail" type="button" data-mail-copy="homeMiss">이메일 양식 복사</button>
             </div>
           </div>
-          <p class="home-miss-note">※ ‘바로 제출하기’를 누르면 입력 내용이 복사되고 구글 폼이 열립니다. 복사한 내용을 참고해 아래 항목을 채워 주세요. 카톡 채팅으로 보내실 때는 복사한 내용을 그대로 붙여넣어 보내 주세요. 이메일 문의는 ‘이메일 양식 복사’를 누른 뒤 메일에 붙여넣어 보내 주세요. 확인 후 견적서를 안내드립니다.</p>
+          <p class="home-miss-note">※ ‘바로 제출하기’를 누르면 입력한 품목·수량·예산이 신청서에 자동으로 채워집니다. 나머지 항목만 열린 신청서에서 입력해 주세요. 카톡 채팅으로 보내실 때는 복사한 내용을 그대로 붙여넣어 보내 주세요. 이메일 문의는 ‘이메일 양식 복사’를 누른 뒤 메일에 붙여넣어 보내 주세요. 확인 후 견적서를 안내드립니다.</p>
         </div>
         <button class="home-more-miss" id="homeMissToggle" type="button" hidden>찾는 물건이 없어요 · 추가 견적 요청 →</button>
       </section>
@@ -1751,6 +1773,8 @@
                     <input type="url" inputmode="url" autocomplete="off" maxlength="500" placeholder="https://... 상품 링크를 붙여 넣어 주세요" data-link-input="url" aria-label="상품 링크 URL">
                     <button type="button" class="link-clear" data-link-clear="url" aria-label="링크 지우기" hidden>×</button>
                   </div>
+                  <p class="link-domain-error" data-link-error role="alert" hidden></p>
+                  <p class="link-domain-hint">쿠팡·네이버 상품 링크만 접수</p>
                 </div>
                 <div class="link-qty-field">
                   <span class="link-field-label">수량 · 단위</span>
@@ -1788,12 +1812,12 @@
           <p class="find-cta-perk">여성기업 인증 · <b>행정서류 7종 일괄 제공</b> · 관내 무료 직배송</p>
           <p class="docs-line">주문 접수 시 품의용 서류(견적서·사업자등록증·통장사본)를 카톡/이메일로 먼저 발송해 드립니다. 견적서 유효기간 7~14일 (발송일 기준).</p>
           <div class="email-block email-block-main" data-email-block>
-            <a class="find-cta-btn email-send-btn email-main-cta" id="customFormSend" href="https://docs.google.com/forms/d/e/1FAIpQLSeFmGY9Hq1h0JjIMcy70H1xN8fhnwcRCnOXtNkGs8KBlh0yYg/viewform">📝 맞춤 주문 바로 제출하기</a>
+            <a class="find-cta-btn email-send-btn email-main-cta" id="customFormSend" href="https://docs.google.com/forms/d/e/1FAIpQLSeFmGY9Hq1h0JjIMcy70H1xN8fhnwcRCnOXtNkGs8KBlh0yYg/viewform"><span class="cta-label">마지막 단계 · <span class="cta-nw">배송지·연락처 입력하기</span></span></a>
             <a class="find-cta-btn email-send-btn email-kakao-cta" id="customKakaoSend" href="https://pf.kakao.com/_EwFxhn/chat">카톡 주문 문구 복사 + 카톡 이동</a>
             <div class="email-sub-row">
               <button class="btn ghost email-copy-btn" id="customMailOpen" type="button" data-email-copy>이메일 양식 복사</button>
             </div>
-            <p class="email-block-desc email-cta-note">※ ‘맞춤 주문 바로 제출하기’를 누르면 입력한 링크·수량이 복사되고 구글 폼이 열립니다. 복사한 내용을 참고해 아래 항목을 채워 주세요. 링크가 접수되면 확인 후 견적서를 안내드립니다.</p>
+            <p class="email-block-desc email-cta-note">※ ‘마지막 단계 · 배송지·연락처 입력하기’를 누르면 입력한 기준 패키지·링크·수량이 <span class="cta-nw">신청서에</span> 자동으로 채워집니다. 나머지 항목만 열린 신청서에서 입력해 주세요. 링크가 접수되면 확인 후 견적서를 안내드립니다.</p>
           </div>
         </div>
       </section>
@@ -2117,7 +2141,7 @@
       <button class="sheet-close" id="quoteClose" type="button" aria-label="닫기">×</button>
     </div>
     <div class="sheet-scroll" id="quoteScroll">
-      <p class="sheet-desc">담은 상품과 수량을 확인한 뒤 ‘정식 견적서 신청하기’를 눌러 주세요.</p>
+      <p class="sheet-desc">담은 상품과 수량을 확인한 뒤 아래 버튼을 눌러 배송지·연락처를 입력해 주세요.</p>
       <div class="cart-list" id="quoteList"></div>
       <div class="empty quote-empty" id="quoteEmpty" hidden>
         <strong>아직 담은 상품이 없어요.</strong>
@@ -2129,8 +2153,8 @@
         <div class="total-row quote-total"><span>예상 합계 <small>VAT 포함</small></span><strong id="quoteTotal">0원</strong></div>
         <p class="fine">모든 금액은 부가세·배송비 포함 단가이며, 관내(안양·과천·군포·의왕) 무료 직배송입니다. 견적서 유효기간 7~14일 (발송일 기준).</p>
         <div class="quote-cta">
-          <a class="quote-main" id="quoteFormBtn" href="https://docs.google.com/forms/d/e/1FAIpQLSdKto6-hDjX_6rK9Ln0iMf8nOWEfqm7rWgGG4APQA6uoLYGsQ/viewform">정식 견적서 신청하기</a>
-          <p class="quote-main-note">포장·스티커·하역까지 한 번에 선택 · 누르면 자동 복사</p>
+          <a class="quote-main" id="quoteFormBtn" href="https://docs.google.com/forms/d/e/1FAIpQLSdKto6-hDjX_6rK9Ln0iMf8nOWEfqm7rWgGG4APQA6uoLYGsQ/viewform"><span class="cta-label">마지막 단계 · <span class="cta-nw">배송지·연락처 입력하기</span></span></a>
+          <p class="quote-main-note">결제 방식·납기일·포장·스티커·배송·연락처는<br>신청서에서 한 번에 입력합니다 · 자동 입력</p>
           <a class="quote-sub-link" id="quoteKakaoLink" href="https://pf.kakao.com/_EwFxhn/chat">사진 첨부·궁금한 점만 카톡으로 묻기 ›</a>
           <details class="quote-more" id="quoteMore">
             <summary class="quote-more-summary"><span class="quote-more-arrow" aria-hidden="true">▸</span> 다른 방법 (메일·품의서)</summary>
@@ -2187,7 +2211,7 @@
         <p class="kakao-note">※ 누르면 알파종합 공식 카톡 채널로 이동합니다.</p>
       </div>
       <div class="kakao-help">
-        <p>복사한 문구를 카톡 채팅창에 붙여 넣고, 상품 사진은 채팅으로 함께 보내 주세요.</p>
+        <p>복사한 문구를 카톡 채팅창에 붙여 넣고, 상품 사진은 채팅으로 함께 보내 주세요.<br>카톡으로 사진 보내실 때 <span class="cta-nw">첫 줄에 학교명을 적어 주세요.</span></p>
       </div>
       <p class="docs-line">주문 접수 시 품의용 서류(견적서·사업자등록증·통장사본)를 카톡/이메일로 먼저 발송해 드립니다. 견적서 유효기간 7~14일 (발송일 기준).</p>
       <div class="email-block" data-email-block>
@@ -2201,6 +2225,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 
+<script src="assets/bplan-order.js"></script>
 <script>
 (function () {
   "use strict";
@@ -2541,14 +2566,8 @@
   var SHARED_PREFIX = "alpha_shared_cart_v1:";
   var STORE_PREFIX = SHARED_PREFIX + "qty:";
   var META_PREFIX = SHARED_PREFIX + "meta:";
-  var META_KEYS = ["school", "pay", "dateMode", "date", "timeMemo", "memo", "basePack", "removeMemo", "links", "optColor", "optSize", "optQty", "optChecked"];
-  var PAY_OPTIONS = [
-    { v: "s2b", label: "S2B(학교장터) 1인 수의계약" },
-    { v: "postpaid", label: "학교 후불 결제 (전자세금계산서)" },
-    { v: "card", label: "학교 법인카드 현장결제 (200만 원 이하)" }
-  ];
-  var PAY_HELP = "현장 방문 시 카드 단말기를 지참하여 결제해 드립니다.";
-  /* 결제 3택 특징·차이점 안내문 (2026-12-25 확정 · docs/alpha-rules.md) */
+  var META_KEYS = ["basePack", "removeMemo", "links", "optChecked"]; // 2026-12-28 중복 입력 삭제: 학교·결제·납기·메모·옵션 3칸은 구글 폼에서 1회 입력
+  /* 결제 방식 3가지 특징·차이점 안내문 (2026-12-25 확정 · docs/alpha-rules.md) */
   var PAY_COMPARE = [
     {
       title: "S2B(학교장터) 1인 수의계약",
@@ -2566,12 +2585,17 @@
       diff: "별도의 계좌이체나 조달 시스템 절차 없이 영수증(카드 매출전표)만으로 지출 증빙이 가능해 절차가 가장 빠릅니다. 단, 지방자치단체 및 교육청 회계 규정상 1회 카드 결제 한도(보통 200만 원 이하) 내에서만 사용할 수 있습니다."
     }
   ];
-  var DELIVERY_NOTE = "주문 접수 후 재고 및 준비 일정을 확인하여 담당자께 최종 납품일을 안내해 드립니다.";
   var SOLD_OUT_NOTE = "사진·링크 요청 상품은 재고·가격 사정에 따라 동일 규격·평점 우수 유사상품으로 대체 제안될 수 있으며, 반드시 담당자 사전 승인 후 진행됩니다.";
+  var KAKAO_SCHOOL_GUIDE = "※ 카톡으로 사진 보내실 때 첫 줄에 학교명을 적어 주세요.";
+  var FORM_FALLBACK_MSG = "링크가 많아 자동 입력 한도를 넘어 빈 신청서가 열립니다. 복사된 내용을 첫 칸에 붙여 넣어 주세요.";
+  function kakaoGuideText(text) {
+    var t = String(text || "");
+    if (!t || t.indexOf("첫 줄에 학교명") >= 0) return t;
+    return t + "\n\n" + KAKAO_SCHOOL_GUIDE;
+  }
   var PAY_STANDARD_LINE = "S2B(학교장터) 1인 수의계약 / 학교 후불 결제 (전자세금계산서) / 학교 법인카드 현장결제 (200만 원 이하)";
   var DOCS7_LINE = "견적서 · 거래명세서 · 납품확인서(납품사진대지 포함) · 여성기업확인서 · 사업자등록증 · 통장사본 · 전자세금계산서";
   var LINK_MAX = 10;
-  var FAST_DELIVERY = "빠른 납품 희망(재고·일정 확인 후 확정)";
   var STICKER_FORM_TEXT = "1행: 색상(빨강·주황·노랑·초록·파랑·남색·보라 중 선택) · 00캠페인\n2행: 00학교\n3행: 문구(20자 내외)\n4행: 발신명/부서명\n\n작성 예시)\n파랑 · 건강 캠페인\n00초등학교\n봄철 황사 예방, 건강한 시작!\n보건실";
   var S2B_CONSULT_TEXT = "[S2B·서류 1:1 상담 요청]\n• 기관명 / 담당자:\n• 문의 내용: (예: S2B 1인 수의 / 견적서·증빙서류 / 불용예산 상담)\n• 희망 납품일 · 수량:";
   var state = {
@@ -2596,8 +2620,7 @@
   };
   var cart = {}; // id -> qty (메모리 우선 · 저장은 가능한 환경에서만 시도)
   var quoteMeta = {
-    school: "", pay: "s2b", dateMode: "fast", date: "", timeMemo: "", memo: "",
-    basePack: "", removeMemo: "", links: "", optColor: "", optSize: "", optQty: "", optChecked: ""
+    basePack: "", removeMemo: "", links: "", optChecked: ""
   };
   /* 담은 링크 목록 (최대 10개) — quoteMeta.links 에 JSON 문자열로 저장 · 모든 화면 공유 */
   var linkItems = [];
@@ -2688,8 +2711,6 @@
       var mv = storeGet(META_PREFIX + k);
       quoteMeta[k] = mv === null ? "" : mv;
     });
-    if (!quoteMeta.pay) quoteMeta.pay = "s2b";
-    if (quoteMeta.dateMode !== "date" && quoteMeta.dateMode !== "fast") quoteMeta.dateMode = "fast";
     linkItems = linksFromMeta(quoteMeta.links);
     updateCartBadge();
     updateCartBar();
@@ -2947,14 +2968,27 @@
     lines.push("※ 예산은 선택 입력 항목입니다. 카탈로그에 없는 상품의 추가 견적을 요청드립니다. 확인 후 견적서를 안내드리겠습니다.");
     return lines.join("\n");
   }
+  function homeMissFormFields() {
+    return {
+      qty: homeMissQtyText(),
+      budget: homeMissBudgetText(),
+      item: homeMissItemValue()
+    };
+  }
+  /* #homeMissForm 입력란(품목명)에 http(s) URL이 들어 있으면 허용 도메인 외 URL 차단 */
+  function homeMissDisallowedUrl() {
+    var el = $("homeMissItem");
+    var bad = el ? findDisallowedUrlInText(el.value) : "";
+    setLinkUrlAlert("data-homemiss-error", bad ? LINK_DOMAIN_ERR : "");
+    return bad;
+  }
   function refreshHomeMissMail() {
     var send = $("homeMissSend");
     var form = $("homeMissForm");
     if (send) send.setAttribute("href", KAKAO_CHAT_URL);
     if (form) {
-      // 구글 폼 버튼은 HTML에 적힌 정적 href로 열린다(보기 전용 래퍼는 파일에 적힌 href만 허용).
-      // href는 바꾸지 않고, 누르면 입력값을 복사해 열린 폼의 항목을 채울 때 참고할 수 있게 bindFormCopy가 맡는다.
       form.hidden = !GOOGLE_FORM_URL;
+      if (GOOGLE_FORM_URL) form.setAttribute("href", buildGoogleFormUrl(homeMissFormFields()).url);
     }
   }
 
@@ -3032,11 +3066,40 @@
     if (qty) prefill.qty = qty;
     return prefill;
   }
+  function budgetFinderFormFields() {
+    return {
+      purpose: budgetFinderPurposeValue(),
+      qty: budgetFinderQtyText(),
+      budget: budgetFinderAmountText(),
+      item: budgetFinderIncludeValue()
+    };
+  }
+  /* #budgetFinderForm 입력란(목적·꼭 포함할 상품)에 http(s) URL이 들어 있으면 허용 도메인 외 URL 차단 */
+  function budgetFinderDisallowedUrl() {
+    var ids = ["budgetFinderPurpose", "budgetFinderInclude"];
+    for (var i = 0; i < ids.length; i++) {
+      var el = $(ids[i]);
+      if (!el) continue;
+      var bad = findDisallowedUrlInText(el.value);
+      if (bad) { setLinkUrlAlert("data-budget-error", LINK_DOMAIN_ERR); return bad; }
+    }
+    setLinkUrlAlert("data-budget-error", "");
+    return "";
+  }
+  /* 견적함·맞춤 주문 제출 직전 — 담은 링크·입력창 링크 중 허용 도메인 외 URL 확인 */
+  function linkListDisallowedUrl() {
+    var items = linkTextItems();
+    for (var i = 0; i < items.length; i++) {
+      var u = String(items[i].url || "").trim();
+      if (u && !isAllowedProductUrl(u)) { showLinkDomainError(); return u; }
+    }
+    return "";
+  }
   function refreshBudgetFinder() {
     var form = $("budgetFinderForm");
     if (!form) return;
-    // 정적 href를 유지한다 — 입력값은 클릭 시 클립보드 복사(bindFormCopy)로 전달된다.
     form.hidden = !GOOGLE_FORM_URL;
+    if (GOOGLE_FORM_URL) form.setAttribute("href", buildGoogleFormUrl(budgetFinderFormFields()).url);
   }
   function setFinderTab(name) {
     var tab = name === "search" ? "search" : "budget";
@@ -3151,54 +3214,19 @@
     bar.hidden = false;
     document.body.classList.add("has-qbar");
   }
-  function formatDateKo(v) {
-    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || "");
-    if (!m) return v || "";
-    var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
-    if (isNaN(d.getTime())) return v;
-    var wd = ["일", "월", "화", "수", "목", "금", "토"][d.getDay()];
-    return m[1] + "년 " + Number(m[2]) + "월 " + Number(m[3]) + "일 (" + wd + ")";
-  }
-  function payLabel() {
-    for (var i = 0; i < PAY_OPTIONS.length; i++) if (PAY_OPTIONS[i].v === quoteMeta.pay) return PAY_OPTIONS[i].label;
-    return PAY_OPTIONS[0].label;
-  }
-  function deliveryText() {
-    var base;
-    if (quoteMeta.dateMode === "date") {
-      base = quoteMeta.date ? formatDateKo(quoteMeta.date) : "날짜 직접 선택";
-    } else {
-      base = FAST_DELIVERY;
-    }
-    var tm = (quoteMeta.timeMemo || "").trim();
-    if (tm) base += " · 희망 시간: " + tm;
-    return base;
-  }
   function optionText() {
-    var parts = [];
-    if (quoteMeta.optColor) parts.push("색상 " + quoteMeta.optColor.trim());
-    if (quoteMeta.optSize) parts.push("사이즈 " + quoteMeta.optSize.trim());
-    if (quoteMeta.optQty) parts.push("수량 " + quoteMeta.optQty.trim());
-    if (parts.length) return parts.join(" · ") + (quoteMeta.optChecked ? " (확인 완료)" : "");
     return quoteMeta.optChecked ? "색상 · 사이즈 · 수량 확인 완료" : "";
   }
   function hasCustomInfo() {
-    return !!(quoteMeta.basePack || quoteMeta.removeMemo || linksHasContent() || quoteMeta.optColor || quoteMeta.optSize || quoteMeta.optQty || quoteMeta.optChecked);
+    return !!(quoteMeta.basePack || quoteMeta.removeMemo || linksHasContent() || quoteMeta.optChecked);
   }
   function customHasContent() {
     if (cartCount() > 0) return true;
-    return !!(hasCustomInfo() || (quoteMeta.school || "").trim() || (quoteMeta.memo || "").trim() || (quoteMeta.timeMemo || "").trim() || (quoteMeta.dateMode === "date" && quoteMeta.date));
+    return hasCustomInfo();
   }
   function orderTextValue() {
     var entries = cartEntries();
-    var school = (quoteMeta.school || "").trim();
-    var memo = (quoteMeta.memo || "").trim();
     var lines = ["[알파종합 주문·견적 문의]"];
-    if (school) lines.push("• 학교·기관명: " + school);
-    lines.push("• 결제 방식: " + payLabel());
-    lines.push("• 희망 납품일: " + deliveryText());
-    lines.push("└ " + DELIVERY_NOTE);
-    if (memo) lines.push("• 담당자·연락처: " + memo);
     if (entries.length) {
       lines.push("• 품목:");
       entries.forEach(function (e) {
@@ -3208,16 +3236,16 @@
       });
       lines.push("• 예상 합계(VAT 포함): " + won(cartTotal()));
     }
-    var customCore = !!(quoteMeta.basePack || quoteMeta.removeMemo || quoteMeta.optColor || quoteMeta.optSize || quoteMeta.optQty || quoteMeta.optChecked);
-    if (customCore) {
+    var customLines = [];
+    if (quoteMeta.basePack) {
+      var bp = byId(quoteMeta.basePack);
+      customLines.push("└ 기준 패키지: " + (bp ? bp.name : quoteMeta.basePack));
+    }
+    if (quoteMeta.removeMemo) customLines.push("└ 제외 품목: " + quoteMeta.removeMemo.trim());
+    if (quoteMeta.optChecked) customLines.push("└ 옵션: " + optionText());
+    if (customLines.length) {
       lines.push("• 맞춤 주문 구성:");
-      if (quoteMeta.basePack) {
-        var bp = byId(quoteMeta.basePack);
-        lines.push("└ 기준 패키지: " + (bp ? bp.name : quoteMeta.basePack));
-      }
-      if (quoteMeta.removeMemo) lines.push("└ 제외 품목: " + quoteMeta.removeMemo.trim());
-      var ot = optionText();
-      if (ot) lines.push("└ 옵션: " + ot);
+      for (var ci = 0; ci < customLines.length; ci++) lines.push(customLines[ci]);
     }
     var linkList = linkTextItems();
     if (linkList.length) {
@@ -3231,9 +3259,7 @@
     return lines.join("\n");
   }
   function quoteEmailSubjectText() {
-    var school = (quoteMeta.school || "").trim() || "학교명";
-    var who = (quoteMeta.memo || "").trim();
-    return "[알파종합 카탈로그 주문·견적 문의] " + school + (who ? " / " + who : "");
+    return "[알파종합 카탈로그 주문·견적 문의]";
   }
   function quoteEmailBodyText() {
     var lines = orderTextValue().split("\n");
@@ -3255,19 +3281,52 @@
       '</article>';
     }).join("");
   }
-  function payOptsHtml(name) {
-    return PAY_OPTIONS.map(function (o) {
-      return '<label class="pay-opt"><input type="radio" name="' + name + '" value="' + o.v + '" data-meta="pay">' +
-        '<span class="opt-mark" aria-hidden="true"></span><span class="opt-text">' + esc(o.label) + "</span></label>";
-    }).join("");
-  }
-
   /* ---------------- 링크 상품 입력 (입력창 1개 고정 + 담은 링크 목록 1줄 카드 · 최대 10개) ----------------
      ② link-order.html 최신 UX와 동일: 상품 링크(URL) → 수량·단위 → ▸ 색상·규격 추가(선택, 기본 접힘) → + 목록에 추가
      · 담은 링크 목록은 quoteMeta.links 에 JSON 문자열로 저장(모든 화면 공유)
      · 아직 ‘+ 목록에 추가’를 누르지 않은 입력창 값도 복사·제출 문구에 빠짐없이 포함한다. */
   var LINK_QTY_UNITS = ["개", "세트", "박스", "장", "권", "직접입력"];
   var DIRECT_UNIT = "직접입력";
+  /* ---------------- 쿠팡·네이버 상품 링크만 접수 (2026-12-29) ----------------
+     허용: coupang.com · coupa.ng · naver.com · naver.me (http/https, 같은 도메인 또는 하위 도메인만) */
+  var LINK_ALLOWED_DOMAINS = ["coupang.com", "coupa.ng", "naver.com", "naver.me"];
+  var LINK_DOMAIN_ERR = "쿠팡·네이버 쇼핑몰 링크만 접수할 수 있습니다. 링크가 쿠팡(coupang.com) 또는 네이버(naver.com · naver.me) 상품인지 확인해 주세요.";
+  function isAllowedProductUrl(u) {
+    var s = String(u || "").trim();
+    if (!s) return false;
+    try {
+      var parsed = new URL(s);
+      if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return false;
+      var host = String(parsed.hostname || "").toLowerCase().replace(/\.+$/, "");
+      for (var i = 0; i < LINK_ALLOWED_DOMAINS.length; i++) {
+        var d = LINK_ALLOWED_DOMAINS[i];
+        if (host === d || (host.length > d.length + 1 && host.slice(-(d.length + 1)) === "." + d)) return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+  /* 글 안에 http(s) URL이 들어 있으면 허용 도메인 외 첫 URL을 돌려준다 */
+  function findDisallowedUrlInText(text) {
+    var s = String(text || "");
+    var re = /https?:\/\/[^\s<>"']+/gi;
+    var m;
+    while ((m = re.exec(s))) {
+      if (!isAllowedProductUrl(m[0])) return m[0];
+    }
+    return "";
+  }
+  function setLinkUrlAlert(attr, msg) {
+    var els = document.querySelectorAll("[" + attr + "]");
+    for (var i = 0; i < els.length; i++) {
+      els[i].textContent = msg || "";
+      els[i].hidden = !msg;
+    }
+  }
+  function clearLinkDomainErrors() { setLinkUrlAlert("data-link-error", ""); }
+  function showLinkDomainError() {
+    setLinkUrlAlert("data-link-error", LINK_DOMAIN_ERR);
+    toast(LINK_DOMAIN_ERR);
+  }
   function blankLink() { return { url: "", color: "", size: "", qty: "", qtyUnit: "개", qtyUnitEtc: "" }; }
   var linkDraft = blankLink();   // 입력창 1개에 남아 있는 현재 입력
   var linkEditingIdx = -1;       // 수정 중인 담은 목록 번호 (-1이면 새 항목 추가)
@@ -3358,7 +3417,9 @@
       }
     }
     if (!arr || !arr.length) return [];
-    return arr.slice(0, LINK_MAX).map(normalizeLinkItem);
+    return arr.slice(0, LINK_MAX).map(normalizeLinkItem).filter(function (it) {
+      return !it.url || isAllowedProductUrl(it.url);
+    });
   }
   function serializeLinks() {
     var list = [];
@@ -3378,6 +3439,8 @@
         '<div class="link-field"><span class="link-field-label">상품 링크 (URL)</span>' +
           '<div class="link-input-wrap"><input type="url" inputmode="url" autocomplete="off" maxlength="500" placeholder="https://... 상품 링크를 붙여 넣어 주세요" data-link-input="url" aria-label="상품 링크 URL">' +
             '<button type="button" class="link-clear" data-link-clear="url" aria-label="링크 지우기" hidden>×</button></div>' +
+          '<p class="link-domain-error" data-link-error role="alert" hidden></p>' +
+          '<p class="link-domain-hint">쿠팡·네이버 상품 링크만 접수</p>' +
         '</div>' +
         '<div class="link-qty-field">' +
           '<span class="link-field-label">수량 · 단위</span>' +
@@ -3413,7 +3476,7 @@
       '<li class="link-row' + (editing ? ' is-editing' : '') + '" data-link-row="' + i + '">' +
         '<span class="link-no">#' + no + '</span>' +
         '<span class="link-row-main">' +
-          '<span class="link-row-url">' + esc(shortUrl(it.url)) + '</span>' +
+          '<span class="link-row-url">추가 상품 #' + no + '</span>' +
           '<span class="link-row-meta' + (emptyQty ? ' is-empty' : '') + '">' + esc(meta) + '</span>' +
         '</span>' +
         '<button type="button" class="link-edit" data-link-edit="' + i + '" aria-label="' + no + '번 링크 수정">수정</button>' +
@@ -3482,6 +3545,7 @@
   function addOrUpdateLink() {
     var cur = normalizeLinkItem({ url: String(linkDraft.url || "").trim(), qty: String(linkDraft.qty || "").trim(), qtyUnit: linkDraft.qtyUnit, qtyUnitEtc: String(linkDraft.qtyUnitEtc || "").trim(), color: String(linkDraft.color || "").trim(), size: String(linkDraft.size || "").trim() });
     if (!cur.url) { toast("상품 링크를 먼저 입력해 주세요"); focusLinkUrl(); return; }
+    if (!isAllowedProductUrl(cur.url)) { showLinkDomainError(); focusLinkUrl(); return; }
     if (linkEditingIdx >= 0 && linkEditingIdx < linkItems.length) {
       var fixNo = linkEditingIdx + 1;
       linkItems[linkEditingIdx] = cur;
@@ -3489,6 +3553,7 @@
       linkDraft = blankLink();
       closeLinkOpts();
       persistLinks();
+      clearLinkDomainErrors();
       toast("링크 " + fixNo + "번을 수정했어요.");
       focusLinkUrl();
       return;
@@ -3502,6 +3567,7 @@
     persistLinks();
     var row = document.querySelector('[data-link-row="' + idx + '"]');
     if (row) { try { row.scrollIntoView({ block: "nearest" }); } catch (err) {} }
+    clearLinkDomainErrors();
     toast("링크 " + (idx + 1) + "번을 목록에 담았어요. (" + linkItems.length + " / " + LINK_MAX + ")");
     focusLinkUrl();
   }
@@ -3509,37 +3575,18 @@
     return (
       '<div class="photo-field photo-guide" data-photo-guide>' +
         '<a class="photo-guide-btn" href="https://pf.kakao.com/_EwFxhn/chat">사진은 카톡 채팅방에서 바로 보내 주세요</a>' +
+        '<p class="photo-guide-note">카톡으로 사진 보내실 때 <span class="cta-nw">첫 줄에</span> 학교명을 적어 주세요.</p>' +
       '</div>'
     );
   }
   function orderOptionsHtml(prefix) {
+    /* 2026-12-28 19:21 중복 입력 삭제 — 웹에는 ‘상품 구성’(기준 패키지·뺄 품목·추가 상품 링크·옵션 확인)만 남기고,
+       학교명·결제 방식·희망 납품일/시간·담당자/메모·옵션 확인 3칸은 구글 폼 #3에서 1회만 입력한다. */
     var packs = PRODUCTS.filter(function (p) { return (p.cats || []).indexOf("단품·리필") < 0; });
     var packOpts = '<option value="">없음 (직접 구성)</option>' + packs.map(function (p) {
       return '<option value="' + p.id + '">' + esc(p.name) + "</option>";
     }).join("");
     return (
-      '<label class="field"><span class="field-label">학교명 <em>선택</em></span>' +
-        '<input type="text" maxlength="60" autocomplete="organization" placeholder="예: 과천중학교" data-meta="school"></label>' +
-      '<fieldset class="field opt-field"><legend class="field-label">결제 방식 <em>선택</em></legend>' +
-        '<div class="pay-opts" role="radiogroup" aria-label="결제 방식">' + payOptsHtml(prefix + "Pay") + "</div>" +
-        '<button type="button" class="pay-diff-toggle" data-paydiff-toggle aria-expanded="false" aria-controls="' + prefix + 'PayDiff">' +
-          '<span>결제 방식 차이 보기</span>' +
-          '<svg class="caret" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>' +
-        '</button>' +
-        '<div class="pay-diff" id="' + prefix + 'PayDiff" hidden>' + payCompareHtml() + '</div>' +
-        '<p class="field-help">' + PAY_HELP + "</p></fieldset>" +
-      '<fieldset class="field opt-field"><legend class="field-label">희망 납기일(배송 가능일) <em>선택</em></legend>' +
-        '<div class="date-opts">' +
-          '<label class="date-opt"><input type="radio" name="' + prefix + 'DateMode" value="fast" data-meta="dateMode">' +
-            '<span class="opt-mark" aria-hidden="true"></span><span class="opt-text">빠른 납품 희망<small>(재고·일정 확인 후 확정)</small></span></label>' +
-          '<label class="date-opt"><input type="radio" name="' + prefix + 'DateMode" value="date" data-meta="dateMode">' +
-            '<span class="opt-mark" aria-hidden="true"></span><span class="opt-text">날짜 직접 선택</span></label>' +
-        "</div>" +
-        '<input class="date-input" type="date" data-meta="date" aria-label="희망 납기일 날짜" hidden>' +
-        '<label class="field time-memo-field"><span class="field-label">희망 시간 메모 <em>(선택, 예: 오전 10시까지)</em></span>' +
-          '<input type="text" maxlength="40" placeholder="예: 오전 10시까지" data-meta="timeMemo"></label>' +
-        '<p class="field-help">' + DELIVERY_NOTE + "</p>" +
-      "</fieldset>" +
       '<label class="field"><span class="field-label">기준 패키지 <em>선택</em></span>' +
         '<select data-meta="basePack">' + packOpts + "</select></label>" +
       '<div class="pack-comps-wrap" data-pack-comps-wrap hidden>' +
@@ -3553,17 +3600,10 @@
         '<div class="link-group" data-link-group>' + linkEntryHtml() + "</div>" +
       "</fieldset>" +
       photoGuideHtml() +
-      '<fieldset class="field opt-field"><legend class="field-label">옵션 확인 <em>색상 · 사이즈 · 수량</em></legend>' +
-        '<div class="opt-grid">' +
-          '<input type="text" maxlength="30" placeholder="색상" aria-label="색상" data-meta="optColor">' +
-          '<input type="text" maxlength="30" placeholder="사이즈" aria-label="사이즈" data-meta="optSize">' +
-          '<input type="text" maxlength="30" placeholder="수량 (예: 20개)" aria-label="수량 (단위 포함 · 예: 20개)" data-meta="optQty">' +
-        "</div>" +
+      '<fieldset class="field opt-field"><legend class="field-label">옵션 확인 <em>선택</em></legend>' +
         '<label class="check-line"><input type="checkbox" data-meta="optChecked"><span>색상 · 사이즈 · 수량 확인</span></label>' +
         '<p class="field-help">' + SOLD_OUT_NOTE + "</p>" +
-      "</fieldset>" +
-      '<label class="field"><span class="field-label">담당자 / 메모 <em>선택</em></span>' +
-        '<input type="text" maxlength="80" placeholder="예: 행정실 김주무관 · 3층 보건실" data-meta="memo"></label>'
+      "</fieldset>"
     );
   }
   function mountOrderOptions(el, prefix) { el.innerHTML = orderOptionsHtml(prefix); }
@@ -3577,7 +3617,6 @@
       if (el.type === "radio") el.checked = (v === el.value);
       else if (el.type === "checkbox") el.checked = !!v;
       else if (el.value !== v) el.value = v;
-      if (el.classList.contains("date-input")) el.hidden = (quoteMeta.dateMode !== "date");
     }
     renderPackComps();
   }
@@ -3698,12 +3737,9 @@
     var bp = byId(quoteMeta.basePack);
     var packName = bp ? bp.name : "(선택 전 / 없음)";
     var removed = (quoteMeta.removeMemo || "").trim();
-    var school = (quoteMeta.school || "").trim();
-    var memo = (quoteMeta.memo || "").trim();
     var opt = optionText();
     var links = linkTextItems();
     var lines = ["[알파종합 맞춤 주문 요청]"];
-    if (school) lines.push("• 학교·기관명: " + school);
     lines.push("• 기준 패키지: " + packName);
     lines.push("• 제외 품목: " + (removed || "-"));
     if (links.length) {
@@ -3712,19 +3748,14 @@
         var lu = (it.url || "").trim(), lc = (it.color || "").trim(), ls = (it.size || "").trim(), lq = linkQtyText(it);
         lines.push("  " + (idx + 1) + ") " + (lu || "링크 미입력") + " | 색상: " + (lc || "미지정") + " | 크기: " + (ls || "미지정") + " | 수량: " + (lq || "미지정"));
       });
-      if (opt) lines.push("  · 옵션: " + opt);
-    } else if (opt) {
-      lines.push("• 추가 요청·상품 링크: " + opt);
+      if (opt) lines.push("  · " + opt);
     } else {
-      lines.push("• 추가 요청·상품 링크: -");
+      lines.push("• 추가 요청·상품 링크: " + (opt || "-"));
     }
     var qtySummary = linkQtySummary();
-    var delivery = deliveryText();
-    var qtyDelivery = (qtySummary && delivery) ? (qtySummary + " · " + delivery) : (qtySummary || delivery || "-");
-    lines.push("• 수량·납기: " + qtyDelivery);
-    lines.push("• 담당자·부서: " + (memo || "-"));
-    lines.push("• 결제 방식: " + payLabel());
+    if (qtySummary) lines.push("• 수량: " + qtySummary);
     lines.push("• 안내: " + SOLD_OUT_NOTE);
+    lines.push(KAKAO_SCHOOL_GUIDE);
     return lines.join("\n");
   }
   /* 구글 폼 #3(정식 견적서 신청) — ‘견적함 복사 내용 붙여넣기’ 문항에 견적함 문구를 미리 채워 이동 */
@@ -3774,27 +3805,20 @@
   function requestFormLines(o) {
     o = o || {};
     var lines = [];
-    lines.push("■ 학교·기관명: " + (o.school || ""));
-    lines.push("■ 담당자·연락처: " + (o.contact || ""));
+    if ((o.school || "").trim()) lines.push("■ 학교·기관명: " + o.school);
+    if ((o.contact || "").trim()) lines.push("■ 담당자·연락처: " + o.contact);
     if (o.itemLines && o.itemLines.length) {
       lines.push("■ 상품명·링크:");
       for (var i = 0; i < o.itemLines.length; i++) lines.push("  " + o.itemLines[i]);
-    } else {
-      lines.push("■ 상품명·링크: " + (o.item || ""));
+    } else if ((o.item || "").trim()) {
+      lines.push("■ 상품명·링크: " + o.item);
     }
-    lines.push("■ 수량·단위: " + (o.qty || ""));
-    lines.push("■ 희망 납품일: " + (o.delivery || ""));
+    if ((o.qty || "").trim()) lines.push("■ 수량·단위: " + o.qty);
+    if ((o.delivery || "").trim()) lines.push("■ 희망 납품일: " + o.delivery);
     lines.push("■ 결제 방식: " + (o.pay || PAY_STANDARD_LINE));
-    lines.push("■ 요청사항: " + (o.memo || ""));
-    lines.push("■ 예산: " + (o.budget || ""));
+    if ((o.memo || "").trim()) lines.push("■ 요청사항: " + o.memo);
+    if ((o.budget || "").trim()) lines.push("■ 예산: " + o.budget);
     return lines;
-  }
-  function emailPayLine() {
-    var parts = [];
-    for (var i = 0; i < PAY_OPTIONS.length; i++) {
-      parts.push((quoteMeta.pay === PAY_OPTIONS[i].v ? "[✓] " : "[ ] ") + PAY_OPTIONS[i].label);
-    }
-    return parts.join(" / ");
   }
   function emailLinksLines() {
     var lines = [];
@@ -3804,11 +3828,7 @@
       var lu = (it.url || "").trim(), lc = (it.color || "").trim(), ls = (it.size || "").trim(), lq = linkQtyText(it);
       var opt = (lc || ls) ? ((lc || "미지정") + " / " + (ls || "미지정")) : "미지정";
       lines.push((i + 1) + ") 링크: " + lu);
-      lines.push("   옵션(색상·크기): " + opt + " / 수량: " + lq);
-    }
-    for (var k = items.length; k < 3 && items.length > 0; k++) {
-      lines.push((k + 1) + ") 링크:");
-      lines.push("   옵션(색상·크기): / 수량:");
+      lines.push("   옵션(색상·크기): " + opt + " / 수량: " + (lq || "미지정"));
     }
     return lines;
   }
@@ -3832,7 +3852,7 @@
     }
     if (vals.length === 1) return vals[0].q;
     if (vals.length > 1) return vals.map(function (v) { return v.no + ") " + v.q; }).join(" · ");
-    return (quoteMeta.optQty || "").trim();
+    return "";
   }
   function emailMemoText() {
     var parts = [];
@@ -3857,18 +3877,13 @@
     return "[알파종합] 상품 견적 문의" + (name ? " - " + name : "");
   }
   function emailSubjectText() {
-    var school = (quoteMeta.school || "").trim() || "학교명";
-    var who = (quoteMeta.memo || "").trim() || "담당자명";
-    return "[알파종합 맞춤견적 요청] " + school + " / " + who;
+    var bp = byId(quoteMeta.basePack);
+    return "[알파종합 맞춤견적 요청]" + (bp ? " - " + bp.name : "");
   }
   function emailBodyText() {
     var lines = requestFormLines({
-      school: (quoteMeta.school || "").trim(),
-      contact: (quoteMeta.memo || "").trim(),
       itemLines: emailLinksLines(),
       qty: linkQtySummary(),
-      delivery: deliveryText(),
-      pay: emailPayLine(),
       memo: emailMemoText(),
       budget: ""
     });
@@ -3878,11 +3893,13 @@
     lines.push("※ 견적서 유효기간 7~14일 (발송일 기준).");
     return lines.join("\n");
   }
-  /* 구글 폼 버튼 링크 — 입력값을 usp=pp_url 로 미리 채우는 형식(참고용).
-     보기 전용 웹 래퍼는 파일에 적힌 정적 href만 허용하므로, 버튼 href는 바꾸지 않고 클릭 시 클립보드 복사(bindFormCopy)로 전달한다. */
+  /* 구글 폼 #1(예산·목적 맞춤 견적) 자동 채우기 링크 —
+     웹에 입력한 값만 entry.<ID>=… 로 담아 ?usp=pp_url 주소로 만든다.
+     (학교·담당자·날짜·배송·결제·동의는 폼 #1에서 1회만 입력 — 웹과 중복 없음) */
+  var GOOGLE_FORM_PREFILL_MAX = 4000; // 이 길이를 넘는 prefill URL은 기본 viewform 주소로 안전 폴백
   function googleFormUrl(fields) {
     if (!GOOGLE_FORM_URL) return "";
-    var qs = ["usp=pp_url"];
+    var qs = [];
     var keys = Object.keys(fields || {});
     for (var i = 0; i < keys.length; i++) {
       var v = fields[keys[i]];
@@ -3891,22 +3908,31 @@
       if (!eid) continue;
       qs.push("entry." + eid + "=" + encodeURIComponent(String(v)));
     }
-    return GOOGLE_FORM_URL + (GOOGLE_FORM_URL.indexOf("?") >= 0 ? "&" : "?") + qs.join("&");
+    if (!qs.length) return GOOGLE_FORM_URL;
+    return GOOGLE_FORM_URL + (GOOGLE_FORM_URL.indexOf("?") >= 0 ? "&" : "?") + "usp=pp_url&" + qs.join("&");
+  }
+  function buildGoogleFormUrl(fields) {
+    var u = googleFormUrl(fields);
+    if (!u || u === GOOGLE_FORM_URL) return { url: GOOGLE_FORM_URL || "", prefilled: false, tooLong: false };
+    if (u.length > GOOGLE_FORM_PREFILL_MAX) return { url: GOOGLE_FORM_URL, prefilled: false, tooLong: true };
+    return { url: u, prefilled: true, tooLong: false };
   }
   function customFormPrefill() {
+    var parts = [];
+    var cfg = emailMemoText();
+    if (cfg) parts.push(cfg);
+    var links = linkLinesForForm();
+    if (links) parts.push(links);
     return {
-      school: (quoteMeta.school || "").trim(),
-      contact: (quoteMeta.memo || "").trim(),
-      item: linkLinesForForm(),
-      qty: linkQtySummary(),
-      date: deliveryText(),
-      pay: payLabel(),
-      memo: emailMemoText()
+      item: parts.join("\n"),
+      qty: linkQtySummary()
     };
   }
   function refreshEmailLinks() {
     var form = $("customFormSend");
-    if (form) form.hidden = !GOOGLE_FORM_URL;
+    if (!form) return;
+    form.hidden = !GOOGLE_FORM_URL;
+    if (GOOGLE_FORM_URL) form.setAttribute("href", buildGoogleFormUrl(customFormPrefill()).url);
   }
   function initShareGuide() {
     var panels = document.querySelectorAll("[data-share-panel]");
@@ -4078,7 +4104,175 @@
     el.addEventListener("click", function () {
       var text = typeof textFn === "function" ? textFn() : String(textFn || "");
       if (!text) return;
-      copyForNavigation(text, doneMsg || "입력 내용을 복사했어요. 복사한 내용을 참고해 열리는 폼의 항목을 채워 주세요.", "입력 내용을 길게 눌러 복사해 주세요.");
+      copyForNavigation(text, doneMsg || "입력 내용을 복사했어요. 복사한 내용을 참고해 열리는 신청서의 항목을 채워 주세요.", "입력 내용을 길게 눌러 복사해 주세요.");
+    });
+  }
+
+  /* ---------------- B안: 웹 내부 직접 접수 (Apps Script · 진행률 막대) ----------------
+     assets/bplan-order.js 의 APPS_SCRIPT_URL 이 설정되면 접수 버튼이 구글 폼 이동 대신
+     웹 내부 4단계 접수(진행률 막대)로 전환된다. URL이 비어 있으면 기존 신청서 흐름 그대로. */
+  function directAllowedUrlsInText(text) {
+    var out = [];
+    var re = /https?:\/\/[^\s<>"']+/gi;
+    var m;
+    while ((m = re.exec(String(text || "")))) {
+      if (isAllowedProductUrl(m[0]) && out.indexOf(m[0]) < 0) out.push(m[0]);
+    }
+    return out;
+  }
+  function directItemsFromCart() {
+    return cartEntries().map(function (e) {
+      var p = e.p;
+      return { name: p.name, alias: "", qty: fmt(e.qty) + p.unit, option: p.cat + " · 단가 " + won(e.price), originalUrl: "" };
+    });
+  }
+  function directItemsFromLinks() {
+    var out = [];
+    var items = linkTextItems();
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      out.push({
+        name: "추가 상품 #" + (i + 1),
+        alias: "",
+        qty: linkQtyText(it) || "수량 미입력",
+        option: linkOptText(it) || "",
+        originalUrl: String(it.url || "").trim()
+      });
+    }
+    return out;
+  }
+  function directExtrasFromMeta() {
+    var out = [];
+    if (quoteMeta.basePack) {
+      var bp = byId(quoteMeta.basePack);
+      out.push({ label: "기준 패키지", value: bp ? bp.name : quoteMeta.basePack });
+    }
+    if ((quoteMeta.removeMemo || "").trim()) out.push({ label: "제외 품목", value: quoteMeta.removeMemo.trim() });
+    if (optionText()) out.push({ label: "옵션 확인", value: optionText() });
+    return out;
+  }
+  function directCfgBudgetFinder() {
+    var org = state.finderOrg || "학교";
+    var amount = budgetFinderAmountText();
+    var purpose = budgetFinderPurposeValue();
+    var qty = budgetFinderQtyText();
+    var include = budgetFinderIncludeValue();
+    var urls = directAllowedUrlsInText(include);
+    return {
+      type: "①",
+      page: "index",
+      kicker: "알파종합 · 예산 맞춤 견적 접수",
+      onError: toast,
+      validate: function () {
+        if (!purpose && !amount) {
+          toast("예산이나 목적을 먼저 입력해 주세요.");
+          var el = $("budgetFinderPurpose") || $("budgetFinderAmount");
+          if (el) { try { el.focus(); } catch (e) {} }
+          return false;
+        }
+        return true;
+      },
+      getItems: function () {
+        return [{ name: "예산 맞춤 3가지 견적 요청", alias: purpose || "", qty: qty || "", option: "예산 " + (amount || "미입력"), originalUrl: urls[0] || "" }];
+      },
+      getExtras: function () {
+        var out = [{ label: "기관 유형", value: org }, { label: "예산", value: amount }, { label: "목적", value: purpose }, { label: "수량·인원", value: qty }, { label: "꼭 포함할 상품", value: include }];
+        return out.filter(function (x) { return !!x.value; });
+      },
+      getBudgetText: function () { return amount ? ("예산 " + amount) : ""; }
+    };
+  }
+  function directCfgHomeMiss() {
+    var item = homeMissItemValue();
+    var urls = directAllowedUrlsInText(item);
+    return {
+      type: "①",
+      page: "index",
+      kicker: "알파종합 · 추가 견적 요청 접수",
+      onError: toast,
+      validate: function () {
+        if (!item) { toast("품목명을 입력해 주세요."); var el = $("homeMissItem"); if (el) { try { el.focus(); } catch (e) {} } return false; }
+        return true;
+      },
+      getItems: function () {
+        return [{ name: item, alias: "", qty: homeMissQtyText() || "", option: homeMissBudgetText() || "", originalUrl: urls[0] || "" }];
+      },
+      getExtras: function () {
+        var out = [];
+        if (homeMissBudgetText()) out.push({ label: "예산", value: homeMissBudgetText() });
+        return out;
+      },
+      getBudgetText: function () { return homeMissBudgetText() || ""; }
+    };
+  }
+  function directCfgCustom() {
+    return {
+      type: "①",
+      page: "index",
+      kicker: "알파종합 · 맞춤 주문 접수",
+      onError: toast,
+      validate: function () {
+        var hasMeta = !!(quoteMeta.basePack || (quoteMeta.removeMemo || "").trim() || optionText());
+        if (!cartCount() && !linksHasContent() && !hasMeta) { toast("먼저 맞춤 주문 내용을 입력하거나 상품을 담아 주세요."); return false; }
+        return true;
+      },
+      getItems: function () { return directItemsFromCart().concat(directItemsFromLinks()); },
+      getExtras: function () { return directExtrasFromMeta(); },
+      getBudgetText: function () { var s = cartSummary(); return s.count ? ("예상 합계 " + won(s.total) + " (VAT 포함)") : ""; }
+    };
+  }
+  function directCfgQuote() {
+    return {
+      type: "③",
+      page: "index",
+      kicker: "알파종합 · 패키지 주문 접수",
+      onError: toast,
+      validate: function () { if (!cartCount() && !linksHasContent()) { toast("먼저 상품을 담아 주세요."); return false; } return true; },
+      getItems: function () { return directItemsFromCart().concat(directItemsFromLinks()); },
+      getExtras: function () { return directExtrasFromMeta(); },
+      getBudgetText: function () { var s = cartSummary(); return s.count ? ("예상 합계 " + won(s.total) + " (VAT 포함)") : ""; }
+    };
+  }
+
+  /* [입력값 자동 채우기 → 구글 폼 #1 열기] —
+     클릭 시점에 웹 입력값을 ?usp=pp_url&entry.<ID>=… 주소로 만들어 <a href>를 갱신한 뒤
+     실제 클릭의 기본 이동(같은 탭)을 그대로 둔다. 4,000자 초과 시 기본 viewform으로 폴백하고,
+     이동 직전 동기 execCommand 복사는 백업으로 유지한다. */
+  function notifyFormFallback() {
+    toast(FORM_FALLBACK_MSG);
+    try { window.alert(FORM_FALLBACK_MSG); } catch (e) {}
+  }
+  function bindGoogleFormPrefill(el, fieldsFn, textFn, urlCheckFn, directCfgFn) {
+    if (!el) return;
+    el.addEventListener("click", function (ev) {
+      if (typeof urlCheckFn === "function") {
+        var badUrl = urlCheckFn();
+        if (badUrl) {
+          if (ev && ev.preventDefault) ev.preventDefault();
+          toast(LINK_DOMAIN_ERR);
+          return;
+        }
+      }
+      // B안: Apps Script URL이 설정되어 있으면 웹 내부 직접 접수(진행률 막대)로 전환
+      if (typeof directCfgFn === "function" && window.AlphaDirectOrder && window.AlphaDirectOrder.isReady()) {
+        var dcfg = directCfgFn();
+        if (ev && ev.preventDefault) ev.preventDefault();
+        if (dcfg && (!dcfg.validate || dcfg.validate())) window.AlphaDirectOrder.open(dcfg);
+        return;
+      }
+      var fields = typeof fieldsFn === "function" ? fieldsFn() : fieldsFn;
+      var info = buildGoogleFormUrl(fields);
+      el.setAttribute("href", info.url);
+      var text = typeof textFn === "function" ? textFn() : String(textFn || "");
+      if (!text) return;
+      if (info.prefilled) {
+        copyForNavigation(text, "입력한 내용이 열리는 신청서에 자동으로 채워집니다.", "입력 내용을 길게 눌러 복사해 주세요.");
+      } else if (info.tooLong) {
+        copyForNavigation(text, null, "입력 내용을 길게 눌러 복사해 주세요.");
+        notifyFormFallback();
+      } else {
+        copyForNavigation(text, "입력 내용을 복사했어요. 열리는 신청서의 항목을 채워 주세요.", "입력 내용을 길게 눌러 복사해 주세요.");
+      }
     });
   }
 
@@ -4477,6 +4671,7 @@
       if (!f) return;
       if (f === "qtyUnit" && LINK_QTY_UNITS.indexOf(el.value) < 0) return;
       linkDraft[f] = el.value;
+      if (f === "url") clearLinkDomainErrors();
       var peers = document.querySelectorAll('[data-link-input="' + f + '"]');
       for (var i = 0; i < peers.length; i++) {
         if (peers[i] !== el && peers[i].value !== el.value) peers[i].value = el.value;
@@ -4522,6 +4717,7 @@
         linkDraft = blankLink();
         closeLinkOpts();
         persistLinks();
+        clearLinkDomainErrors();
         toast("수정을 취소했어요.");
         return;
       }
@@ -4531,6 +4727,7 @@
         if (!(ei >= 0 && ei < linkItems.length)) return;
         linkEditingIdx = ei;
         linkDraft = normalizeLinkItem(linkItems[ei]);
+        clearLinkDomainErrors();
         syncLinkEntries();
         var group = edit.closest(".link-group");
         var entry = group ? group.querySelector("[data-link-entry]") : null;
@@ -4654,6 +4851,7 @@
         if (!el) return;
         function onHomeMissEdit() {
           if (id === "homeMissItem") state.homeMissTouched = true;
+          setLinkUrlAlert("data-homemiss-error", "");
           refreshHomeMissMail();
         }
         el.addEventListener("input", onHomeMissEdit);
@@ -4667,10 +4865,6 @@
           if (this.value === "기타") { try { etc.focus(); } catch (err) {} }
         });
       }
-      bindCopyThenKakao($("homeMissSend"), homeMissBodyText, "요청 내용을 복사했어요. 카톡 채팅에 붙여 넣어 보내 주세요.");
-      bindCopyThenKakao($("customKakaoSend"), emailBodyText, "카톡 주문 문구를 복사했어요. 카톡 채팅에 붙여 넣어 보내 주세요.");
-      bindFormCopy($("homeMissForm"), homeMissBodyText, "요청 내용을 복사했어요. 복사한 내용을 참고해 열리는 구글 폼의 항목을 채워 주세요.");
-      bindFormCopy($("customFormSend"), emailBodyText, "주문 내용을 복사했어요. 복사한 내용을 참고해 열리는 폼의 항목을 채워 주세요.");
     }
 
     // 최상단 다크 카드 2탭 (예산·목적 맞춤 견적 · 상품 검색)
@@ -4688,8 +4882,12 @@
     ["budgetFinderAmount", "budgetFinderUnit", "budgetFinderPurpose", "budgetFinderQty", "budgetFinderQtyUnitEtc", "budgetFinderQtyUnit", "budgetFinderInclude"].forEach(function (id) {
       var el = $(id);
       if (!el) return;
-      el.addEventListener("input", refreshBudgetFinder);
-      el.addEventListener("change", refreshBudgetFinder);
+      function onBudgetFinderEdit() {
+        setLinkUrlAlert("data-budget-error", "");
+        refreshBudgetFinder();
+      }
+      el.addEventListener("input", onBudgetFinderEdit);
+      el.addEventListener("change", onBudgetFinderEdit);
     });
     if ($("budgetFinderQtyUnit")) {
       $("budgetFinderQtyUnit").addEventListener("change", function () {
@@ -4705,8 +4903,13 @@
         if (this.value === "직접입력" && etc) { try { etc.focus(); } catch (err) {} }
       });
     }
-    bindCopyThenKakao($("budgetFinderKakao"), budgetFinderBodyText, "입력 내용을 복사했어요. 카톡 채팅에 붙여 넣어 보내 주세요.");
-    bindFormCopy($("budgetFinderForm"), budgetFinderBodyText, "입력 내용을 복사했어요. 복사한 내용을 참고해 열리는 폼의 항목을 채워 주세요.");
+    bindCopyThenKakao($("budgetFinderKakao"), function () { return kakaoGuideText(budgetFinderBodyText()); }, "입력 내용을 복사했어요. 카톡 채팅에 붙여 넣어 보내 주세요.");
+    bindGoogleFormPrefill($("budgetFinderForm"), budgetFinderFormFields, budgetFinderBodyText, budgetFinderDisallowedUrl, directCfgBudgetFinder);
+    // 폼 #1로 이동하는 나머지 버튼(검색 밖 추가 견적 요청 · 맞춤 주문)도 같은 자동 채우기 연결 (①·③ 공통)
+    bindCopyThenKakao($("homeMissSend"), function () { return kakaoGuideText(homeMissBodyText()); }, "요청 내용을 복사했어요. 카톡 채팅에 붙여 넣어 보내 주세요.");
+    bindCopyThenKakao($("customKakaoSend"), function () { return kakaoGuideText(emailBodyText()); }, "카톡 주문 문구를 복사했어요. 카톡 채팅에 붙여 넣어 보내 주세요.");
+    bindGoogleFormPrefill($("homeMissForm"), homeMissFormFields, homeMissBodyText, homeMissDisallowedUrl, directCfgHomeMiss);
+    bindGoogleFormPrefill($("customFormSend"), customFormPrefill, emailBodyText, linkListDisallowedUrl, directCfgCustom);
 
     // 상세 시트
     $("sheetBack").addEventListener("click", closeSheet);
@@ -4780,24 +4983,33 @@
     $("quoteMailCopyBtn").addEventListener("click", function () {
       copyMailForm(quoteEmailSubjectText(), quoteEmailBodyText());
     });
-    // 정식 견적서 신청하기: 견적함 문구를 구글 폼 #3 ‘견적함 복사 내용 붙여넣기’ 칸에 미리 채운 주소로 이동
+    // 견적함 신청 버튼(마지막 단계 · 배송지·연락처 입력하기): 견적함 문구를 구글 폼 #3 ‘견적함 복사 내용 붙여넣기’ 칸에 미리 채운 주소로 이동
     //   · 실제 클릭의 <a href> 기본 이동은 그대로 두고, 클릭 시점에 href를 prefill URL로 갱신
     //   · 동기 execCommand 복사는 백업으로 유지, 4,000자 초과 시 기본 viewform으로 안전 폴백
     var quoteFormBtn = $("quoteFormBtn");
-    if (quoteFormBtn) quoteFormBtn.addEventListener("click", function () {
+    if (quoteFormBtn) quoteFormBtn.addEventListener("click", function (ev) {
+      if (linkListDisallowedUrl()) { if (ev && ev.preventDefault) ev.preventDefault(); return; }
+      // B안: Apps Script URL이 설정되어 있으면 웹 내부 직접 접수(진행률 막대)로 전환
+      if (window.AlphaDirectOrder && window.AlphaDirectOrder.isReady()) {
+        if (ev && ev.preventDefault) ev.preventDefault();
+        var qCfg = directCfgQuote();
+        if (!qCfg.validate || qCfg.validate()) window.AlphaDirectOrder.open(qCfg);
+        return;
+      }
       var qText = quoteFormCopyText();
       var qInfo = buildQuoteFormUrl(qText);
       quoteFormBtn.setAttribute("href", qInfo.url);
       if (qInfo.prefilled) {
         copyForNavigation(qText, "주문 문구를 복사했어요. 열리는 신청서의 ‘견적함 복사 내용 붙여넣기’ 칸에 자동으로 채워집니다.", "주문 문구를 길게 눌러 복사해 주세요.");
       } else if (qInfo.tooLong) {
-        copyForNavigation(qText, "내용이 길어 자동 입력을 건너뛰었어요. 복사한 문구를 신청서의 ‘견적함 복사 내용 붙여넣기’ 칸에 붙여넣어 주세요.", "주문 문구를 길게 눌러 복사해 주세요.");
+        copyForNavigation(qText, null, "주문 문구를 길게 눌러 복사해 주세요.");
+        notifyFormFallback();
       } else {
         copyForNavigation(qText, "주문 문구를 복사했어요. 열린 신청서의 ‘견적함 복사 내용 붙여넣기’ 칸에 그대로 붙여 넣어 주세요.", "주문 문구를 길게 눌러 복사해 주세요.");
       }
       // preventDefault 하지 않음 → 실제 클릭 그대로 갱신된 <a href>가 같은 탭에서 열린다.
     });
-    bindCopyThenKakao($("quoteKakaoLink"), orderTextValue, "주문 문구를 복사했어요. 카톡 채팅에 붙여 넣어 보내 주세요.");
+    bindCopyThenKakao($("quoteKakaoLink"), function () { return kakaoGuideText(orderTextValue()); }, "주문 문구를 복사했어요. 카톡 채팅에 붙여 넣어 보내 주세요.");
     $("quoteEmptyClose").addEventListener("click", closeQuoteSheet);
 
     // 맞춤 주문 시트 · 수량별 단가 안내 버튼
