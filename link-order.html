@@ -1299,16 +1299,6 @@
   .link-head { padding-top: 16px; }
   .link-head .view-title { font-size: 24px; }
   .link-head .view-desc { font-size: 13.5px; color: #4B5563; }
-  .link-notice {
-    margin: 10px 16px 0; padding: 12px 14px;
-    border: 1px solid #F2DE9E; border-radius: 14px; background: #FFF9E8;
-    word-break: keep-all; overflow-wrap: normal;
-  }
-  .link-notice-strong { margin: 0; font-size: 14px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.4; color: #7A3E00; }
-  .link-notice-text { margin: 4px 0 0; font-size: 12.5px; line-height: 1.55; color: #5A4A1D; }
-  .link-notice-link { color: #13294A; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
-  .link-notice-limit { margin: 8px 0 0; padding-top: 8px; border-top: 1px dashed #E3CC8B; font-size: 12.5px; line-height: 1.5; color: #13294A; }
-  .link-notice-limit strong { font-weight: 800; }
   .link-order-cta { margin-top: 12px; }
   .link-order-cta .find-cta-inner { padding: 14px 16px 16px; }
   .link-guide { margin: 0; min-width: 0; }
@@ -1479,13 +1469,6 @@
     <div class="view-head link-head">
       <h1 class="view-title">링크로 주문하기</h1>
       <p class="view-desc">쇼핑몰 상품 링크와 수량을 남겨 주시면 링크 전용 주문으로 접수됩니다.</p>
-    </div>
-
-    <div class="link-notice" id="linkNotice" role="note" aria-label="링크 주문 안내">
-      <p class="link-notice-strong">링크 주문은 직배송이 아닙니다.</p>
-      <p class="link-notice-text">선택하신 쇼핑몰에서 배송하는 상품으로 알파종합 직배송보다 지연될 수 있고, 이에 따른 손실은 알파종합과 무관합니다.</p>
-      <p class="link-notice-text">일정 지연이 염려되시면 <a class="link-notice-link" href="https://alpha-jonghap.github.io/">맞춤 견적</a>을 이용해 주세요.</p>
-      <p class="link-notice-limit">• <strong>1회 최대 10개의 상품 링크</strong> 등록 가능</p>
     </div>
 
     <section class="find-cta link-order-cta" aria-label="링크로 주문하기">
@@ -1765,8 +1748,8 @@
 
   /* ================ 주문내용 확인 목록 (PNG) 생성 ================ */
   var CONFIRM_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdl7WT6Li-iYydOeVZngMY7DB4kySwI0gBwLZbfMOlOHRm4pQ/viewform";
-  // 구글 폼 #2 ‘상품 링크(URL) · 옵션 · 수량’ 문항 entry ID (viewform FB_PUBLIC_LOAD_DATA_에서 추출)
-  var CONFIRM_FORM_ENTRY_LINK = "428255952";
+  // 구글 폼 #2 ‘상품 링크(URL) · 옵션 · 수량’ 문항 entry ID (2026-12-28 P12 개편 후 viewform FB_PUBLIC_LOAD_DATA_에서 재추출)
+  var CONFIRM_FORM_ENTRY_LINK = "698637587";
   var CONFIRM_FORM_PREFILL_MAX = 4000; // 이 길이를 넘는 prefill URL은 기본 신청서 주소로 안전 폴백
   function buildConfirmFormUrl(text) {
     if (!text) return { url: CONFIRM_FORM_URL, prefilled: false, tooLong: false };
@@ -2699,7 +2682,7 @@
       }
     });
     // 이대로 링크 접수하기: 전체 목록 자동 복사(동기 execCommand 1순위) + 구글 폼 #2 이동
-    //   → ‘상품 링크(URL) · 옵션 · 수량’ 칸은 usp=pp_url&entry.428255952=… 로 미리 채워진 주소로 이동
+    //   → ‘상품 링크(URL) · 옵션 · 수량’ 칸은 usp=pp_url&entry.698637587=… 로 미리 채워진 주소로 이동
     var confirmGoBtn = $("confirmGoBtn");
     if (confirmGoBtn) confirmGoBtn.addEventListener("click", function (e) {
       saveDraft();
