@@ -1733,7 +1733,7 @@
   /* ================ 주문내용 확인 목록 (PNG) 생성 ================ */
   var CONFIRM_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdl7WT6Li-iYydOeVZngMY7DB4kySwI0gBwLZbfMOlOHRm4pQ/viewform";
   // 구글 폼 #2 ‘상품 링크(URL) · 옵션 · 수량’ 문항 entry ID (viewform FB_PUBLIC_LOAD_DATA_에서 추출)
-  var CONFIRM_FORM_ENTRY_LINK = "1624774490";
+  var CONFIRM_FORM_ENTRY_LINK = "428255952";
   var CONFIRM_FORM_PREFILL_MAX = 4000; // 이 길이를 넘는 prefill URL은 기본 신청서 주소로 안전 폴백
   function buildConfirmFormUrl(text) {
     if (!text) return { url: CONFIRM_FORM_URL, prefilled: false, tooLong: false };
@@ -2601,7 +2601,7 @@
       }
     });
     // 이대로 링크 접수하기: 전체 목록 자동 복사(동기 execCommand 1순위) + 구글 폼 #2 이동
-    //   → ‘상품 링크(URL) · 옵션 · 수량’ 칸은 usp=pp_url&entry.1624774490=… 로 미리 채워진 주소로 이동
+    //   → ‘상품 링크(URL) · 옵션 · 수량’ 칸은 usp=pp_url&entry.428255952=… 로 미리 채워진 주소로 이동
     var confirmGoBtn = $("confirmGoBtn");
     if (confirmGoBtn) confirmGoBtn.addEventListener("click", function (e) {
       saveDraft();
