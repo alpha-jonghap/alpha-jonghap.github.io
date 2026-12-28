@@ -609,7 +609,7 @@
   /* ---------- 하단 푸터 공유 버튼 ---------- */
   .foot-share {
     display: flex; align-items: center; justify-content: center; gap: 7px;
-    width: 100%; min-height: 46px; margin: 16px 0 0; padding: 10px 14px;
+    width: 100%; min-height: 46px; margin: 0 0 14px; padding: 10px 14px;
     border: 1px solid #C8D2DF; border-radius: 12px; background: #FFFFFF;
     color: var(--navy); font-size: 13.5px; font-weight: 700; letter-spacing: -0.02em;
     line-height: 1.35; word-break: keep-all; text-align: center;
@@ -2705,15 +2705,15 @@
   /* ---------------- 공통 푸터 (①과 동일) ---------------- */
   function footerHtml() {
     return (
+      '<button type="button" class="foot-share" data-share-app>' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"></path></svg>' +
+        '<span>주변 선생님·다른 학교에 공유하기</span>' +
+      '</button>' +
       '<div class="foot-brand">알파종합</div>' +
       '<p><span class="badge-women">여성기업 인증</span>관내 안양·과천·군포·의왕</p>' +
       '<p>상담 월~금 08:00~18:00</p>' +
       '<p><a href="tel:010-8414-7502">010-8414-7502</a> · <span class="foot-mail">bowwow1013@gmail.com</span></p>' +
       '<p>카카오톡 채널 <a href="https://pf.kakao.com/_EwFxhn/chat">알파종합</a></p>' +
-      '<button type="button" class="foot-share" data-share-app>' +
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"></path></svg>' +
-        '<span>주변 선생님·다른 학교에 공유하기</span>' +
-      '</button>' +
       '<p class="fine">상품 가격·재고·배송은 선택하신 쇼핑몰 기준을 따릅니다. 링크 주문은 직배송이 아닙니다.</p>'
     );
   }
