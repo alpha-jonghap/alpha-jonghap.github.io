@@ -1253,7 +1253,7 @@
     box-shadow: 0 8px 20px rgba(255, 216, 59, 0.28);
   }
   .link-main-note {
-    margin: 8px 0 0; font-size: 12.5px; line-height: 1.45; font-weight: 500;
+    margin: 8px 0 0; font-size: 11px; line-height: 1.45; font-weight: 500;
     color: #C9D5E6; text-align: center; word-break: keep-all;
   }
   .link-sub-link {
@@ -1285,9 +1285,84 @@
   }
   .link-more-btn:active { background: var(--yellow); color: var(--navy); border-color: var(--yellow); }
   .link-more-note { margin: 0; font-size: 11.5px; line-height: 1.5; color: #C9D5E6; text-align: center; word-break: keep-all; }
+
+  /* ---------- 주문내용 확인 목록(PNG) 시트 ---------- */
+  body.confirm-open { overflow: hidden; }
+  .confirm-back {
+    position: fixed; inset: 0; z-index: 94;
+    background: rgba(15, 23, 36, 0.55);
+    opacity: 0; pointer-events: none; transition: opacity 180ms ease-out;
+  }
+  .confirm-back.open { opacity: 1; pointer-events: auto; }
+  .confirm-sheet {
+    position: fixed; left: 50%; bottom: 0; z-index: 95;
+    width: min(100%, 560px); max-height: 92vh;
+    transform: translate(-50%, 104%); visibility: hidden; pointer-events: none;
+    transition: transform 240ms cubic-bezier(.22,.8,.3,1), visibility 0s linear 240ms;
+    background: #FFFFFF; border-radius: 26px 26px 0 0;
+    box-shadow: 0 -12px 40px rgba(10, 24, 44, 0.30);
+    display: flex; flex-direction: column; outline: none;
+  }
+  .confirm-sheet.open {
+    transform: translate(-50%, 0); visibility: visible; pointer-events: auto;
+    transition: transform 240ms cubic-bezier(.22,.8,.3,1), visibility 0s linear 0s;
+  }
+  .confirm-grab { width: 42px; height: 5px; border-radius: 3px; background: #D5DBE4; margin: 9px auto 2px; flex: none; }
+  .confirm-head {
+    flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 4px 8px 10px 18px; border-bottom: 1px solid var(--line); background: #FFFFFF;
+  }
+  .confirm-head h2 {
+    margin: 0; flex: 1; min-width: 0; font-size: 17px; font-weight: 800;
+    letter-spacing: -0.04em; line-height: 1.3; color: var(--navy);
+  }
+  .confirm-close {
+    flex: none; width: 44px; height: 44px; border-radius: 50%; border: 0;
+    background: #F1F3F6; font-size: 24px; line-height: 1; color: #1F242B;
+  }
+  .confirm-close:active { background: #E1E6EE; }
+  .confirm-scroll {
+    flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    padding: 14px 16px 12px; background: #F1F4F8;
+  }
+  .confirm-img-wrap {
+    border-radius: 14px; overflow: hidden; border: 1px solid #DDE3EB; background: #FFFFFF;
+    box-shadow: 0 8px 22px rgba(19, 41, 74, 0.12);
+  }
+  .confirm-img-wrap img { width: 100%; height: auto; display: block; }
+  #confirmImg[hidden], .confirm-loading[hidden] { display: none; }
+  .confirm-loading { padding: 48px 12px; text-align: center; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .confirm-tip { margin: 10px 2px 0; font-size: 12px; line-height: 1.5; color: #4B5563; text-align: center; word-break: keep-all; }
+  .confirm-save {
+    display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px;
+    margin-top: 8px; border-radius: 12px; border: 1.5px dashed #A9B6C7; background: #FFFFFF;
+    color: var(--navy); font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em;
+    text-decoration: none; text-align: center; word-break: keep-all;
+  }
+  .confirm-save:active { background: var(--yellow); border-color: var(--yellow); }
+  .confirm-foot {
+    flex: none; display: flex; gap: 8px; padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line); background: #FFFFFF;
+  }
+  .confirm-back-btn {
+    flex: 1 1 0; min-width: 0; min-height: 52px; padding: 0 6px; border-radius: 14px;
+    border: 1.5px solid #C9D3E0; background: #FFFFFF; color: var(--navy);
+    font-size: 13px; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap;
+  }
+  .confirm-back-btn:active { background: #EEF1F5; }
+  .confirm-go-btn {
+    flex: 1.12 1 0; min-width: 0; display: flex; align-items: center; justify-content: center;
+    min-height: 52px; padding: 0 6px; border-radius: 14px;
+    background: var(--yellow); color: var(--navy); font-size: 15px; font-weight: 800;
+    letter-spacing: -0.03em; white-space: nowrap; text-decoration: none;
+    box-shadow: 0 6px 16px rgba(255, 216, 59, 0.32);
+  }
+  .confirm-go-btn:active { filter: brightness(.96); transform: scale(.985); }
   @media (max-width: 350px) {
     .link-guide-title { font-size: 14.5px; }
     .link-guide-hint { font-size: 11.5px; }
+    .confirm-back-btn { font-size: 11.5px; }
+    .confirm-go-btn { font-size: 13.5px; }
   }
 </style>
 </head>
@@ -1386,10 +1461,10 @@
           <p class="link-empty" data-link-empty>아직 담은 링크가 없습니다. 링크·수량을 입력한 뒤 ‘목록에 추가’ 버튼을 눌러 주세요.</p>
         </fieldset>
 
-        <!-- 하단 통일 액션: 정식 견적서 신청 1 메인 + 카톡 보조 링크 + 접이식 다른 방법 (정적 href 유지) -->
+        <!-- 하단 통일 액션: 주문내용 확인(PNG) → 링크 접수 1 메인 + 카톡 보조 링크 + 접이식 다른 방법 -->
         <div class="finder-row link-cta-unified">
-          <a class="home-miss-form link-main-cta" id="linkOrderForm" href="https://docs.google.com/forms/d/e/1FAIpQLSdl7WT6Li-iYydOeVZngMY7DB4kySwI0gBwLZbfMOlOHRm4pQ/viewform">정식 견적서 신청하기</a>
-          <p class="link-main-note">포장·스티커·하역까지 한 번에 선택 · 누르면 자동 복사</p>
+          <button type="button" class="home-miss-form link-main-cta" id="linkOrderForm" aria-haspopup="dialog" aria-controls="confirmSheet">주문내용 확인 · 접수</button>
+          <p class="link-main-note">확인서(PNG)를 먼저 확인한 뒤 링크 접수로 이어집니다.</p>
           <a class="link-sub-link" id="linkOrderKakao" href="https://pf.kakao.com/_EwFxhn/chat">사진 첨부·궁금한 점만 카톡으로 묻기 ›</a>
           <details class="link-more" id="linkMore">
             <summary class="link-more-summary"><span class="link-more-arrow" aria-hidden="true">▸</span> 다른 방법 (메일·품의서)</summary>
@@ -1410,6 +1485,28 @@
 
     <footer class="foot" id="foot"></footer>
   </main>
+
+  <!-- 주문내용 확인 목록(PNG) 미리보기 시트 -->
+  <div class="confirm-back" id="confirmBack" aria-hidden="true"></div>
+  <section class="confirm-sheet" id="confirmSheet" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" aria-hidden="true" tabindex="-1">
+    <div class="confirm-grab" aria-hidden="true"></div>
+    <div class="confirm-head">
+      <h2 id="confirmTitle">주문내용 확인 목록 (PNG)</h2>
+      <button type="button" class="confirm-close" id="confirmClose" aria-label="닫기">×</button>
+    </div>
+    <div class="confirm-scroll" id="confirmScroll">
+      <div class="confirm-img-wrap">
+        <img id="confirmImg" alt="알파종합 주문내용 확인 목록" hidden>
+        <div class="confirm-loading" id="confirmLoading">확인서 이미지를 만드는 중…</div>
+      </div>
+      <p class="confirm-tip">이미지를 길게 눌러 저장하거나 카톡으로 바로 보낼 수 있습니다.</p>
+      <a class="confirm-save" id="confirmSave" href="#" download="알파종합_주문내용확인목록.png">PNG 이미지 저장</a>
+    </div>
+    <div class="confirm-foot">
+      <button type="button" class="confirm-back-btn" id="confirmBackBtn">← 돌아가서 수정하기</button>
+      <a class="confirm-go-btn" id="confirmGoBtn" href="https://docs.google.com/forms/d/e/1FAIpQLSdl7WT6Li-iYydOeVZngMY7DB4kySwI0gBwLZbfMOlOHRm4pQ/viewform">이대로 링크 접수하기</a>
+    </div>
+  </section>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
@@ -1476,6 +1573,335 @@
     var s = String(u || "").trim();
     s = s.replace(/^https?:\/\//i, "").replace(/^www\./i, "");
     return s || "링크 없음";
+  }
+
+  /* ================ 주문내용 확인 목록 (PNG) 생성 ================ */
+  var CONFIRM_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdl7WT6Li-iYydOeVZngMY7DB4kySwI0gBwLZbfMOlOHRm4pQ/viewform";
+  var CONFIRM_FONT = '"Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
+  var lastConfirmDataUrl = "";
+  var confirmTicket = 0;
+
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function confirmStamp(d) {
+    d = d || new Date();
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()) + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+  }
+  function confirmFileStamp(d) {
+    d = d || new Date();
+    return String(d.getFullYear()).slice(-2) + pad2(d.getMonth() + 1) + pad2(d.getDate()) + "_" + pad2(d.getHours()) + pad2(d.getMinutes());
+  }
+  /* 확인서에 넣을 항목: 담은 링크 목록(+ 수정 중인 입력값) + 아직 추가하지 않은 입력창의 링크 */
+  function collectConfirmItems() {
+    var cur = readInputs();
+    var out = [];
+    for (var i = 0; i < linkItems.length; i++) {
+      var it = (i === editingIdx ? cur : linkItems[i]);
+      if (linkHasContent(it)) out.push(pickLink(it));
+    }
+    if (editingIdx < 0 && cur.url) out.push(pickLink(cur));
+    return out;
+  }
+  function rrPath(c, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+  /* 한글 어절 단위 줄바꿈 + 긴 URL은 글자 단위로 분할, maxLines 초과 시 마지막 줄에 말줄임 */
+  function wrapCanvasText(c, text, maxWidth, maxLines) {
+    var s = String(text == null ? "" : text).replace(/\s+/g, " ").trim();
+    if (!s) return [];
+    // 괄호 안 공백은 묶어서 "(견적서 아님)"이 두 줄로 어색하게 갈라지지 않게 한다
+    s = s.replace(/\(([^)]*)\)/g, function (g) { return g.replace(/ /g, "\u00A0"); });
+    var words = s.split(" "), out = [], line = "";
+    function hardBreak(w) {
+      while (w.length && c.measureText(w).width > maxWidth) {
+        var cut = w.length;
+        while (cut > 1 && c.measureText(w.slice(0, cut)).width > maxWidth) cut--;
+        out.push(w.slice(0, cut));
+        w = w.slice(cut);
+      }
+      return w;
+    }
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i];
+      if (c.measureText(w).width > maxWidth) {
+        if (line) { out.push(line); line = ""; }
+        line = hardBreak(w);
+        continue;
+      }
+      var test = line ? line + " " + w : w;
+      if (c.measureText(test).width <= maxWidth) line = test;
+      else { if (line) out.push(line); line = w; }
+    }
+    if (line) out.push(line);
+    if (maxLines && out.length > maxLines) {
+      out = out.slice(0, maxLines);
+      var last = out[maxLines - 1];
+      while (last.length > 1 && c.measureText(last + "…").width > maxWidth) last = last.slice(0, -1);
+      out[maxLines - 1] = last.replace(/[\s\u00A0]+$/, "") + "…";
+    }
+    for (var k = 0; k < out.length; k++) out[k] = out[k].replace(/\u00A0/g, " ");
+    return out;
+  }
+
+  function buildConfirmCanvas(items, when) {
+    var S = 2, W = 390, PAD = 16, CARD_PAD = 12, CARD_GAP = 10, BADGE_W = 36, BADGE_H = 22;
+    var HEAD_H = 112, BAR_H = 4;
+    var contentW = W - PAD * 2;
+    var innerW = contentW - CARD_PAD * 2;
+    var urlX = CARD_PAD + BADGE_W + 8;
+    var urlW = contentW - urlX - CARD_PAD;
+    var labelW = 76;
+    var valW = innerW - labelW;
+    var F = CONFIRM_FONT;
+    function font(w, s) { return w + " " + s + "px " + F; }
+
+    // 측정용 캔버스
+    var mc = document.createElement("canvas");
+    var m = mc.getContext("2d");
+
+    // 1) 항목 카드 레이아웃 측정
+    var cards = [];
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      var raw = String(it.url || "").trim();
+      var short = raw ? shortUrl(raw) : "";
+      var host = short ? short.split(/[\/?#]/)[0] : "";
+      var rest = short ? short.slice(host.length) : "";
+      m.font = font(800, 13);
+      var hostLines = raw ? wrapCanvasText(m, host, urlW, 2) : ["링크 미입력"];
+      m.font = font(500, 11.5);
+      var restLines = rest ? wrapCanvasText(m, rest, urlW, 3) : [];
+      var urlH = hostLines.length * 17 + restLines.length * 15.5;
+      var headRowH = Math.max(BADGE_H, urlH);
+
+      // 수량·단위 / 색상·규격 / (메모)
+      var rows = [];
+      var qtyVal = linkQtyText(it) || "미지정";
+      var optParts = [];
+      if ((it.color || "").trim()) optParts.push((it.color || "").trim());
+      if ((it.size || "").trim()) optParts.push((it.size || "").trim());
+      var optVal = optParts.length ? optParts.join(" / ") : "미지정";
+      m.font = font(700, 12.5);
+      var qtyLines = wrapCanvasText(m, qtyVal, valW, 2);
+      var optLines = wrapCanvasText(m, optVal, valW, 2);
+      rows.push({ label: "수량 · 단위", lines: qtyLines, muted: !linkQtyText(it) });
+      rows.push({ label: "색상 · 규격", lines: optLines, muted: !optParts.length });
+      if ((it.memo || "").trim()) {
+        var memoLines = wrapCanvasText(m, String(it.memo).trim(), valW, 3);
+        rows.push({ label: "메모", lines: memoLines, muted: false });
+      }
+      var specH = 0;
+      for (var r = 0; r < rows.length; r++) {
+        specH += rows[r].lines.length * 16.5 + (r > 0 ? 4 : 0);
+      }
+      var cardH = CARD_PAD + headRowH + 10 + 1 + 11 + specH + CARD_PAD;
+      cards.push({ hostLines: hostLines, restLines: restLines, urlH: urlH, headRowH: headRowH, rows: rows, specH: specH, h: cardH });
+    }
+
+    // 2) 하단 안내 박스 측정
+    var boxX = PAD, boxY_pad = 12, boxPadX = 13;
+    var boxTextW = contentW - boxPadX * 2;
+    var notes = [
+      { text: "※ 본 이미지는 링크 접수 전 주문내용 확인용 목록입니다. (견적서 아님)", font: font(600, 11), lh: 16, color: "#5A4A1D", gap: 4 },
+      { text: "※ 접수 후 단가·재고·마진 확인을 거쳐 정식 견적서·제안서를 발송해 드립니다.", font: font(600, 11), lh: 16, color: "#5A4A1D", gap: 8 },
+      { text: "문의: 카카오톡 채널 \u2018알파종합\u2019 · 010-8414-7502", font: font(700, 11.5), lh: 17, color: "#13294A", gap: 0 }
+    ];
+    var boxInnerH = 0;
+    for (var n = 0; n < notes.length; n++) {
+      m.font = notes[n].font;
+      notes[n].lines = wrapCanvasText(m, notes[n].text, boxTextW, 3);
+      boxInnerH += notes[n].lines.length * notes[n].lh + notes[n].gap;
+    }
+    var boxH = boxY_pad + boxInnerH + boxY_pad - notes[notes.length - 1].gap;
+
+    // 3) 전체 높이
+    var y = HEAD_H + 16;
+    for (var ci = 0; ci < cards.length; ci++) { cards[ci].y = y; y += cards[ci].h + (ci < cards.length - 1 ? CARD_GAP : 0); }
+    var boxY = y + 14;
+    var totalH = Math.ceil(boxY + boxH + 18);
+
+    // 4) 실제 그리기
+    var canvas = document.createElement("canvas");
+    canvas.width = W * S;
+    canvas.height = totalH * S;
+    var c = canvas.getContext("2d");
+    c.scale(S, S);
+    c.textBaseline = "top";
+
+    // 배경
+    c.fillStyle = "#F1F4F8";
+    c.fillRect(0, 0, W, totalH);
+
+    // 상단 다크 네이비 헤더
+    c.fillStyle = "#13294A";
+    c.fillRect(0, 0, W, HEAD_H);
+    c.fillStyle = "#FFD83B";
+    c.fillRect(0, HEAD_H - BAR_H, W, BAR_H);
+    c.textAlign = "left";
+    c.font = font(800, 12.5);
+    c.fillStyle = "#FFD83B";
+    c.fillText("알파종합", 16, 18);
+    c.font = font(800, 20);
+    c.fillStyle = "#FFFFFF";
+    c.fillText("링크 주문내용 확인 목록", 16, 38);
+    c.font = font(500, 11.5);
+    c.fillStyle = "#C9D5E6";
+    c.fillText("작성 일시 " + confirmStamp(when), 16, 70);
+    // 총 N건 배지
+    var countText = "총 " + items.length + "건";
+    c.font = font(800, 12);
+    var cw = c.measureText(countText).width;
+    var pw = Math.ceil(cw) + 22, ph = 26, px = W - 16 - pw, py = 16;
+    rrPath(c, px, py, pw, ph, 13);
+    c.fillStyle = "rgba(255, 216, 59, 0.16)";
+    c.fill();
+    c.strokeStyle = "rgba(255, 216, 59, 0.55)";
+    c.lineWidth = 1;
+    c.stroke();
+    c.fillStyle = "#FFE27A";
+    c.textAlign = "center";
+    c.textBaseline = "middle";
+    c.fillText(countText, px + pw / 2, py + ph / 2 + 0.5);
+    c.textAlign = "left";
+    c.textBaseline = "top";
+
+    // 항목 카드
+    for (var k = 0; k < cards.length; k++) {
+      var cd = cards[k], cy = cd.y, cx = PAD;
+      c.save();
+      c.shadowColor = "rgba(19, 41, 74, 0.08)";
+      c.shadowBlur = 8;
+      c.shadowOffsetY = 2;
+      rrPath(c, cx, cy, contentW, cd.h, 14);
+      c.fillStyle = "#FFFFFF";
+      c.fill();
+      c.restore();
+      rrPath(c, cx + 0.5, cy + 0.5, contentW - 1, cd.h - 1, 13.5);
+      c.strokeStyle = "#DCE3EC";
+      c.lineWidth = 1;
+      c.stroke();
+
+      // 번호 배지 #1
+      var bx = cx + CARD_PAD, by = cy + CARD_PAD;
+      rrPath(c, bx, by, BADGE_W, BADGE_H, 6);
+      c.fillStyle = "#13294A";
+      c.fill();
+      c.font = font(800, 12);
+      c.fillStyle = "#FFD83B";
+      c.textAlign = "center";
+      c.textBaseline = "middle";
+      c.fillText("#" + (k + 1), bx + BADGE_W / 2, by + BADGE_H / 2 + 0.5);
+      c.textAlign = "left";
+      c.textBaseline = "top";
+
+      // 도메인 · 축약 URL
+      var tx = cx + urlX;
+      var ty = cy + CARD_PAD;
+      c.font = font(800, 13);
+      c.fillStyle = "#13294A";
+      for (var h = 0; h < cd.hostLines.length; h++) { c.fillText(cd.hostLines[h], tx, ty); ty += 17; }
+      c.font = font(500, 11.5);
+      c.fillStyle = "#5B6470";
+      for (var q = 0; q < cd.restLines.length; q++) { c.fillText(cd.restLines[q], tx, ty); ty += 15.5; }
+
+      // 구분선
+      var divY = cy + CARD_PAD + cd.headRowH + 10;
+      c.fillStyle = "#EDF0F4";
+      c.fillRect(cx + CARD_PAD, divY, innerW, 1);
+
+      // 수량 · 단위 / 색상 · 규격 / 메모
+      var ry = divY + 11;
+      for (var r2 = 0; r2 < cd.rows.length; r2++) {
+        var row = cd.rows[r2];
+        if (r2 > 0) ry += 4;
+        c.font = font(600, 11.5);
+        c.fillStyle = "#5B6470";
+        c.fillText(row.label, cx + CARD_PAD, ry + 1.5);
+        c.font = font(700, 12.5);
+        c.fillStyle = row.muted ? "#8A94A1" : "#1F242B";
+        for (var l = 0; l < row.lines.length; l++) { c.fillText(row.lines[l], cx + CARD_PAD + labelW, ry); ry += 16.5; }
+      }
+    }
+
+    // 하단 안내 박스
+    rrPath(c, boxX, boxY, contentW, boxH, 14);
+    c.fillStyle = "#FFF9E8";
+    c.fill();
+    c.strokeStyle = "#F2DE9E";
+    c.lineWidth = 1;
+    c.stroke();
+    var ny = boxY + boxY_pad;
+    for (var n2 = 0; n2 < notes.length; n2++) {
+      c.font = notes[n2].font;
+      c.fillStyle = notes[n2].color;
+      for (var ln = 0; ln < notes[n2].lines.length; ln++) { c.fillText(notes[n2].lines[ln], boxX + boxPadX, ny); ny += notes[n2].lh; }
+      ny += notes[n2].gap;
+    }
+
+    return canvas;
+  }
+
+  function openConfirmSheet() {
+    var items = collectConfirmItems();
+    if (!items.length) {
+      toast("먼저 상품 링크를 입력하거나 목록에 추가해 주세요.");
+      focusUrl(true);
+      return;
+    }
+    saveDraft();
+    var sheet = $("confirmSheet"), back = $("confirmBack");
+    var img = $("confirmImg"), loading = $("confirmLoading"), save = $("confirmSave");
+    var when = new Date();
+    var ticket = ++confirmTicket;
+    img.hidden = true;
+    img.removeAttribute("src");
+    lastConfirmDataUrl = "";
+    loading.hidden = false;
+    loading.textContent = "확인서 이미지를 만드는 중…";
+    if (save) { save.href = "#"; save.download = "알파종합_주문내용확인목록_" + confirmFileStamp(when) + ".png"; }
+    if (sheet) { sheet.classList.add("open"); sheet.setAttribute("aria-hidden", "false"); }
+    if (back) { back.classList.add("open"); back.setAttribute("aria-hidden", "false"); }
+    document.body.classList.add("confirm-open");
+    var sc = $("confirmScroll");
+    if (sc) sc.scrollTop = 0;
+    try { sheet.focus({ preventScroll: true }); } catch (e) {}
+
+    function render() {
+      if (ticket !== confirmTicket) return;
+      try {
+        var canvas = buildConfirmCanvas(items, when);
+        var dataUrl = canvas.toDataURL("image/png");
+        lastConfirmDataUrl = dataUrl;
+        img.alt = "알파종합 주문내용 확인 목록";
+        img.src = dataUrl;
+        if (save) save.href = dataUrl;
+        img.hidden = false;
+        loading.hidden = true;
+      } catch (err) {
+        loading.textContent = "확인서 이미지를 만들지 못했어요. 잠시 후 다시 시도해 주세요.";
+      }
+    }
+    var fonts = document.fonts;
+    if (fonts && fonts.ready && fonts.ready.then && fonts.status !== "loaded") {
+      fonts.ready.then(render, render);
+    } else {
+      render();
+    }
+  }
+
+  function closeConfirmSheet() {
+    confirmTicket++;
+    var sheet = $("confirmSheet"), back = $("confirmBack");
+    if (sheet) { sheet.classList.remove("open"); sheet.setAttribute("aria-hidden", "true"); }
+    if (back) { back.classList.remove("open"); back.setAttribute("aria-hidden", "true"); }
+    document.body.classList.remove("confirm-open");
+    try { (document.activeElement && document.activeElement.blur && document.activeElement.blur()); } catch (e) {}
   }
 
   /* ---------------- 입력창 1개 (URL → 수량·단위 → 색상·규격 접기) ---------------- */
@@ -1835,7 +2261,48 @@
       }
     });
 
-    bindCopyThenOpen($("linkOrderForm"), linkOrderText, "입력한 링크·수량을 복사했어요. 복사한 내용을 참고해 열리는 신청서의 항목을 채워 주세요.");
+    // 메인 버튼: 주문내용 확인 목록(PNG) 시트 열기 (입력값은 그대로 보존)
+    var linkMainBtn = $("linkOrderForm");
+    if (linkMainBtn) linkMainBtn.addEventListener("click", function (e) {
+      if (e && e.preventDefault) e.preventDefault();
+      openConfirmSheet();
+    });
+    var confirmCloseBtn = $("confirmClose");
+    if (confirmCloseBtn) confirmCloseBtn.addEventListener("click", closeConfirmSheet);
+    var confirmBackBtn = $("confirmBackBtn");
+    if (confirmBackBtn) confirmBackBtn.addEventListener("click", closeConfirmSheet);
+    var confirmBackEl = $("confirmBack");
+    if (confirmBackEl) confirmBackEl.addEventListener("click", closeConfirmSheet);
+    document.addEventListener("keydown", function (e) {
+      var cs = $("confirmSheet");
+      if (e && (e.key === "Escape" || e.key === "Esc") && cs && cs.classList.contains("open")) closeConfirmSheet();
+    });
+    // PNG 이미지 저장: download 시도 + 카톡 인앱 브라우저에선 길게 저장 팁도 함께
+    var confirmSaveEl = $("confirmSave");
+    if (confirmSaveEl) confirmSaveEl.addEventListener("click", function (e) {
+      if (!lastConfirmDataUrl) {
+        if (e && e.preventDefault) e.preventDefault();
+        toast("확인서 이미지를 아직 만들지 못했어요.");
+        return;
+      }
+      if (/kakaotalk/i.test(navigator.userAgent || "")) {
+        toast("이미지를 길게 눌러 저장하거나 카톡으로 바로 보내 주세요.");
+      }
+    });
+    // 이대로 링크 접수하기: 전체 목록 자동 복사(동기 execCommand 1순위) + 구글 폼 #2 이동(정적 href)
+    var confirmGoBtn = $("confirmGoBtn");
+    if (confirmGoBtn) confirmGoBtn.addEventListener("click", function (e) {
+      saveDraft();
+      var goText = linkOrderText();
+      if (!goText) {
+        if (e && e.preventDefault) e.preventDefault();
+        toast("먼저 상품 링크를 입력해 주세요.");
+        focusUrl(true);
+        return;
+      }
+      copyForNavigation(goText, "입력한 링크·수량을 복사했어요. 열리는 신청서에 붙여넣어 주세요.", "입력 내용을 길게 눌러 복사해 주세요.");
+      setTimeout(closeConfirmSheet, 0);
+    });
     bindCopyThenOpen($("linkOrderKakao"), linkOrderText, "입력한 링크·수량을 복사했어요. 카톡 채팅에 붙여 넣어 주세요.");
 
     // 통일 하단 액션 접이식 내부: 이메일 양식 복사
@@ -1855,6 +2322,7 @@
     });
     window.addEventListener("pageshow", function (ev) {
       if (ev && ev.persisted) {
+        closeConfirmSheet();
         loadDraft();
         renderList();
         syncInputUI();
