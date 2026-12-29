@@ -48,6 +48,7 @@
     region: "",
     postcodeAddr: "",
     address: "",
+    addressDetail: "",
     entrance: "",
     school: "",
     manager: "",
@@ -504,6 +505,10 @@
         regionNoticeHtml() +
       '</div>' +
       '<div class="bp-field">' +
+        '<label class="bp-label" for="bpAddressDetail">상세 주소 <em>선택</em></label>' +
+        '<input class="bp-input" id="bpAddressDetail" type="text" maxlength="200" autocomplete="off" placeholder="예: 본관 2층 행정실, 101동 202호" value="' + esc(state.addressDetail) + '">' +
+      '</div>' +
+      '<div class="bp-field">' +
         '<label class="bp-label" for="bpEntrance">공동현관 / 출입방법 <em>선택</em></label>' +
         '<input class="bp-input" id="bpEntrance" type="text" maxlength="200" autocomplete="off" placeholder="예: 공동현관 비번 1234# (학교는 생략)" value="' + esc(state.entrance) + '">' +
         '<p class="bp-help">자택 배송 시 공동현관 비번, 군부대는 위병소 안내를 적어 주세요. 입력하신 출입 정보는 배송 후 파기합니다.</p>' +
@@ -618,6 +623,14 @@
     return parts.join("\n");
   }
 
+  /* 배송지 주소 + 상세 주소 합치기 (둘 다 있으면 공백 1칸) */
+  function composeAddress() {
+    var base = String(state.address || "").trim();
+    var det = String(state.addressDetail || "").trim();
+    if (base && det) return base + " " + det;
+    return base || det;
+  }
+
   function reviewDlHtml() {
     var rows = [];
     rows.push(["유형", state.type]);
@@ -626,7 +639,7 @@
     rows.push(["연락처", state.contact]);
     rows.push(["지역", state.region]);
     rows.push(["배송지 유형", state.deliveryType || "-"]);
-    rows.push(["배송지 주소", state.address || "-"]);
+    rows.push(["배송지 주소", composeAddress() || "-"]);
     if ((state.entrance || "").trim()) rows.push(["출입방법", state.entrance]);
     rows.push(["결제 방식", state.payment || "-"]);
     var names = [];
@@ -818,10 +831,10 @@
     showErr("");
     updateChrome();
 
-    if (hit) {
-      var ent = $("bpEntrance");
-      if (ent) { try { ent.focus({ preventScroll: false }); } catch (e2) { try { ent.focus(); } catch (e3) {} } }
-    } else {
+    // 주소 검색 직후 상세 주소 입력란으로 포커스 → 모바일 키보드로 이어서 입력
+    var det = $("bpAddressDetail");
+    if (det) { try { det.focus({ preventScroll: false }); } catch (e2) { try { det.focus(); } catch (e3) {} } }
+    if (!hit) {
       var notice = $("bpRegionNotice");
       if (notice && notice.scrollIntoView) { try { notice.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e1) {} }
     }
@@ -938,6 +951,7 @@
       else if (!(state.region === REGION_OTHER && state.postcodeAddr && state.address === state.postcodeAddr)) state.region = "";
       syncRegionNotice();
     }
+    else if (t.id === "bpAddressDetail") { state.addressDetail = t.value; }
     else if (t.id === "bpEntrance") { state.entrance = t.value; }
     else if (t.id === "bpSchool") { state.school = t.value; t.classList.remove("is-invalid"); }
     else if (t.id === "bpManager") { state.manager = t.value; t.classList.remove("is-invalid"); }
@@ -1158,7 +1172,7 @@
       contact: String(state.contact || "").trim(),
       region: state.region,
       deliveryType: state.deliveryType,
-      address: String(state.address || "").trim(),
+      address: composeAddress(),
       entrance: String(state.entrance || "").trim(),
       items: items,
       itemsSummary: lines.join("\n"),
@@ -1275,6 +1289,7 @@
     state.region = "";
     state.postcodeAddr = "";
     state.address = "";
+    state.addressDetail = "";
     state.entrance = "";
     state.school = "";
     state.manager = "";
