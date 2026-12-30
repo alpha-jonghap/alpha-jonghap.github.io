@@ -28,14 +28,27 @@
   var DOMAIN_MSG = "쿠팡·네이버 쇼핑몰 링크만 접수할 수 있습니다. 링크가 쿠팡(coupang.com) 또는 네이버(naver.com · naver.me) 상품인지 확인해 주세요.";
   var STEP_LABELS = ["1/4 상품 확인", "2/4 배송·지역", "3/4 연락처·결제", "4/4 동의·접수"];
   var STEP_SHORT = ["상품확인", "배송·지역", "연락처·결제", "동의·접수"];
+  /* 화면 표시 라벨과 서버 전송 값(value)을 분리 — value는 Code.gs CARD_PAYMENT('법인카드 현장결제')·시트 드롭다운과 그대로 호환 유지 */
   var PAY_OPTIONS = [
-    "S2B",
-    "기관 후불 정산 (계좌이체·세금계산서)",
-    "법인카드 현장결제",
-    "상담 후 결정"
+    { value: "S2B", label: "S2B(학교장터), G2B(나라장터)" },
+    { value: "기관 후불 정산 (계좌이체·세금계산서)", label: "기관 후불 정산 (계좌이체·세금계산서)" },
+    { value: "법인카드 현장결제", label: "법인카드 현장결제(200만원 이하)" },
+    { value: "상담 후 결정", label: "상담 후 결정" }
   ];
+  function paymentLabel(v) {
+    for (var pi = 0; pi < PAY_OPTIONS.length; pi++) {
+      if (PAY_OPTIONS[pi].value === v) return PAY_OPTIONS[pi].label;
+    }
+    return v || "";
+  }
   var DELIVERY_TYPES = ["학교·기관·군부대", "자택", "기타"];
   var QTY_UNITS = ["개", "박스", "세트", "팩", "봉", "권", "장", "통", "기타"];
+  /* ② 링크 주문 전용 — 상품 진행 방식(택1) · 1번(keep) 기본 선택 */
+  var PROGRESS_MODES = [
+    { value: "keep", label: "링크한 제품 그대로 구매", title: "링크한 제품 그대로 구매해 주세요.", desc: "(품절 및 가격·배송비 변동 시 사전 안내)" },
+    { value: "recommend", label: "검증된 인기 대체상품 추천", title: "검증된 인기 대체상품으로 추천해 주세요.", desc: "(리뷰·가성비·유지비 등 핵심 항목 비교 후 선택)" }
+  ];
+  var PROGRESS_MODE_DEFAULT = "keep";
 
   var state = {
     open: false,
@@ -54,6 +67,7 @@
     manager: "",
     contact: "",
     payment: "",
+    progressMode: "keep",
     request: "",
     sticker: false,
     stickerLines: ["", "", "", ""],
@@ -260,6 +274,13 @@
     ".bp-chips{display:flex;flex-wrap:wrap;gap:7px;}",
     ".bp-chips.bp-col{flex-direction:column;flex-wrap:nowrap;}",
     ".bp-chip{min-height:42px;padding:9px 13px;border-radius:11px;border:1.5px solid #CBD5E1;background:#fff;font-size:13.5px;font-weight:700;color:#3D4A5C;font-family:inherit;cursor:pointer;text-align:left;line-height:1.35;word-break:keep-all;}",
+    ".bp-modes{display:flex;flex-direction:column;gap:8px;}",
+    ".bp-mode{display:flex;align-items:flex-start;gap:10px;margin:0;padding:12px 13px;border-radius:14px;border:1.5px solid #CBD5E1;background:#fff;cursor:pointer;}",
+    ".bp-mode.is-on{border-color:#13294A;background:#EEF3FA;box-shadow:inset 0 0 0 1px #13294A;}",
+    ".bp-mode input{flex:0 0 auto;width:20px;height:20px;margin:1px 0 0;accent-color:#13294A;}",
+    ".bp-mode-body{flex:1 1 auto;min-width:0;display:block;}",
+    ".bp-mode-title{display:block;font-size:14px;font-weight:800;color:#13294A;line-height:1.4;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;}",
+    ".bp-mode-desc{display:block;margin-top:2px;font-size:12px;font-weight:600;color:#5B6470;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;}",
     ".bp-chip[aria-pressed='true'],.bp-chip[aria-checked='true']{border-color:#13294A;background:#13294A;color:#fff;}",
     ".bp-err{margin:7px 0 0;padding:9px 11px;border-radius:10px;background:#FEF2F2;border:1px solid #FECACA;color:#B91C1C;font-size:12.5px;font-weight:700;line-height:1.5;word-break:keep-all;}",
     ".bp-step-err{margin:0 0 12px;}",
@@ -470,6 +491,7 @@
         return '<p><b>' + esc(x.label) + '</b>' + esc(x.value) + '</p>';
       }).join("") + '</div>';
     }
+    h += progressModeHtml();
     h += '<p class="bp-note">수량·단위·옵션은 상품 카드에서 바로 고칠 수 있어요. 확인한 뒤 ‘다음’을 눌러 주세요. 상품 링크는 접수 내용에 자동으로 함께 저장됩니다.</p>';
     return h;
   }
@@ -498,7 +520,7 @@
       '<div class="bp-field">' +
         '<label class="bp-label" for="bpAddress">배송지 주소 <em class="req">필수</em></label>' +
         '<div class="bp-addr-row">' +
-          '<input class="bp-input" id="bpAddress" type="text" maxlength="200" autocomplete="off" placeholder="예: ○○초등학교 행정실" value="' + esc(state.address) + '" aria-describedby="bpRegionStatus bpRegionNotice">' +
+          '<input class="bp-input" id="bpAddress" type="text" maxlength="200" autocomplete="off" value="' + esc(state.address) + '" aria-describedby="bpRegionStatus bpRegionNotice">' +
           '<button type="button" class="bp-addr-btn" id="bpAddrSearch" aria-label="주소 검색">주소 검색</button>' +
         '</div>' +
         '<div class="bp-region-status" id="bpRegionStatus" aria-live="polite"></div>' +
@@ -520,6 +542,50 @@
     return state.type === "②" || !!(state.cfg && state.cfg.page === "link-order");
   }
 
+  /* ---------------- ② 링크 주문 전용: 상품 진행 방식(택1) ---------------- */
+  function progressModeOf(v) {
+    for (var i = 0; i < PROGRESS_MODES.length; i++) {
+      if (PROGRESS_MODES[i].value === v) return PROGRESS_MODES[i];
+    }
+    return PROGRESS_MODES[0];
+  }
+  function progressModeLabel(v) { return progressModeOf(v).label; }
+  /* payload.request 첫 줄에 들어가는 표시 — ②에서만 반환, ①·③은 빈 문자열 */
+  function progressModeLine() {
+    if (!isLinkMode()) return "";
+    return "[상품 진행 방식] " + progressModeLabel(state.progressMode);
+  }
+  function progressModeHtml() {
+    if (!isLinkMode()) return "";
+    var cur = progressModeOf(state.progressMode).value;
+    var opts = PROGRESS_MODES.map(function (m) {
+      var on = m.value === cur;
+      return (
+        '<label class="bp-mode' + (on ? " is-on" : "") + '">' +
+          '<input type="radio" name="bpProgressMode" value="' + esc(m.value) + '" data-bp-mode="' + esc(m.value) + '"' + (on ? " checked" : "") + '>' +
+          '<span class="bp-mode-body">' +
+            '<span class="bp-mode-title">' + esc(m.title) + '</span>' +
+            '<span class="bp-mode-desc">' + esc(m.desc) + '</span>' +
+          '</span>' +
+        '</label>'
+      );
+    }).join("");
+    return (
+      '<div class="bp-field" id="bpProgressModeField">' +
+        '<span class="bp-label" id="bpProgressModeLabel">상품 진행 방식 <em>택1</em></span>' +
+        '<div class="bp-modes" role="radiogroup" aria-labelledby="bpProgressModeLabel">' + opts + '</div>' +
+      '</div>'
+    );
+  }
+  function syncModeCards() {
+    if (!root) return;
+    var cards = root.querySelectorAll(".bp-mode");
+    for (var i = 0; i < cards.length; i++) {
+      var inp = cards[i].querySelector("input[data-bp-mode]");
+      cards[i].classList.toggle("is-on", !!(inp && inp.checked));
+    }
+  }
+
   function todayKst() {
     try {
       var s = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
@@ -533,7 +599,7 @@
 
   function step3Html() {
     var pOpts = PAY_OPTIONS.map(function (p) {
-      return '<button type="button" class="bp-chip" data-bp-payment="' + esc(p) + '" aria-pressed="' + (state.payment === p ? "true" : "false") + '">' + esc(p) + '</button>';
+      return '<button type="button" class="bp-chip" data-bp-payment="' + esc(p.value) + '" aria-pressed="' + (state.payment === p.value ? "true" : "false") + '">' + esc(p.label) + '</button>';
     }).join("");
     var tOpts = TIME_OPTIONS.map(function (v) {
       return '<button type="button" class="bp-chip" data-bp-time="' + esc(v) + '" aria-pressed="' + (state.deliveryTime === v ? "true" : "false") + '">' + esc(v) + '</button>';
@@ -556,7 +622,7 @@
       (budgetText ? '<p class="bp-sum">합계·예산 · ' + esc(budgetText) + '</p>' : '') +
       '<div class="bp-field">' +
         '<label class="bp-label" for="bpSchool">학교·기관·군부대명 <em class="req">필수</em></label>' +
-        '<input class="bp-input" id="bpSchool" type="text" maxlength="100" autocomplete="organization" placeholder="예: ○○초, ○○시청, 1234부대" value="' + esc(state.school) + '">' +
+        '<input class="bp-input" id="bpSchool" type="text" maxlength="100" autocomplete="organization" placeholder="학교·기관·군부대명을 입력해 주세요" value="' + esc(state.school) + '">' +
       '</div>' +
       '<div class="bp-field">' +
         '<label class="bp-label" for="bpManager">담당자 (성함·부서) <em class="req">필수</em></label>' +
@@ -582,7 +648,7 @@
           '<span class="bp-sticker-help">30세트 이상 또는 10만 원 이상 무료 제작·부착 (최대 4행)</span></span>' +
         '</label>' +
         '<div class="bp-sticker-box" id="bpStickerBox"' + (state.sticker ? "" : " hidden") + '>' +
-          stickerRowHtml(0, "예) ○○초 / ○○시청 / 1234부대") +
+          stickerRowHtml(0, "예) 학교명 또는 기관명") +
           stickerRowHtml(1, "예) 2027학년도 졸업축하") +
           stickerRowHtml(2, "예) 건강하고 행복하게 자라렴") +
           stickerRowHtml(3, "예) 알파종합 응원") +
@@ -609,6 +675,9 @@
       var dt = String(state.deliveryTime || "").trim();
       if (dd) parts.push("[희망 납품일] " + dd + (dt ? " (" + dt.replace(/\s*\(([^)]*)\)/, " $1") + ")" : ""));
       else if (dt) parts.push("[희망 시간대] " + dt);
+    } else {
+      var pmLine = progressModeLine();
+      if (pmLine) parts.push(pmLine);
     }
     var base = String(state.request || "").trim();
     if (base) parts.push(base);
@@ -641,7 +710,8 @@
     rows.push(["배송지 유형", state.deliveryType || "-"]);
     rows.push(["배송지 주소", composeAddress() || "-"]);
     if ((state.entrance || "").trim()) rows.push(["출입방법", state.entrance]);
-    rows.push(["결제 방식", state.payment || "-"]);
+    rows.push(["결제 방식", paymentLabel(state.payment) || "-"]);
+    if (isLinkMode()) rows.push(["상품 진행 방식", progressModeLabel(state.progressMode)]);
     var names = [];
     for (var i = 0; i < state.items.length; i++) {
       var it = state.items[i];
@@ -657,8 +727,12 @@
     for (var pi = 0; pi < state.items.length; pi++) {
       if (/^data:image\/(jpeg|jpg|png|webp);base64,/i.test(String(state.items[pi].photo || ""))) pCnt++;
     }
-    if (pCnt) rows.push(["상품 사진", pCnt + "장 (주문·납품 검수용)"]);
+    if (pCnt) rows.push(["사진", pCnt + "장 (검수용)"]);
     var reqText = composeRequest();
+    if (isLinkMode()) {
+      var pmL = progressModeLine();
+      if (pmL && reqText.indexOf(pmL) === 0) reqText = reqText.slice(pmL.length).replace(/^\n+/, "");
+    }
     if (reqText) rows.push(["요청사항", reqText]);
     var h = '<dl>';
     for (var r = 0; r < rows.length; r++) h += '<dt>' + esc(rows[r][0]) + '</dt><dd>' + esc(rows[r][1]) + '</dd>';
@@ -673,7 +747,7 @@
       '<label class="bp-consent" for="bpConsent">' +
         '<input type="checkbox" id="bpConsent"' + (state.consent ? " checked" : "") + '>' +
         '<span><b>개인정보 수집·이용 동의 (필수)</b>접수 확인·안내를 위해 학교·기관명, 담당자, 연락처, 배송지, 출입 정보를 수집하며, 납품 완료 후 파기합니다.' +
-        '<br>· 상품 캡처 사진 (선택 · 주문·납품 검수용) — 첨부하신 사진은 주문·납품 검수용으로 담당자에게만 전달되며, 납품 완료 후 파기합니다.</span>' +
+        '<br>· 사진 (선택 · 검수용) — 첨부하신 사진은 담당자에게만 전달되며, 납품 완료 후 삭제합니다.</span>' +
       '</label>' +
       '<p class="bp-note">접수 후 담당자가 내용을 확인해 안내드립니다.</p>'
     );
@@ -685,6 +759,7 @@
     if (s.row) rows.push(["접수번호", "#" + s.row]);
     if (s.receivedAt) rows.push(["접수일시", s.receivedAt]);
     rows.push(["유형", state.type]);
+    if (isLinkMode()) rows.push(["상품 진행 방식", progressModeLabel(state.progressMode)]);
     rows.push(["학교·기관·군부대명", state.school]);
     rows.push(["지역", state.region]);
     rows.push(["상품", state.items.length ? state.items.length + "건" : "구성 메모"]);
@@ -748,7 +823,7 @@
     } else {
       status.hidden = false;
       status.className = "bp-region-status is-ask";
-      status.innerHTML = '<span class="bp-region-ask">주소 검색으로 배송 가능 지역을 확인해 주세요.</span>';
+      status.innerHTML = '<span class="bp-region-ask">[주소 검색]으로 정확한 도로명 주소를 입력해 주세요.</span>';
     }
   }
 
@@ -943,6 +1018,14 @@
       }
       return;
     }
+    var modeIn = t.closest ? t.closest("input[data-bp-mode]") : null;
+    if (modeIn) {
+      if (modeIn.checked) {
+        state.progressMode = progressModeOf(modeIn.value).value;
+        syncModeCards();
+      }
+      return;
+    }
     if (t.id === "bpAddress") {
       state.address = t.value;
       t.classList.remove("is-invalid");
@@ -1063,7 +1146,7 @@
       if (ALLOWED_REGIONS.indexOf(state.region) < 0) {
         syncRegionNotice();
         if (state.region === REGION_OTHER) return false;   // 그 외 지역 — 안내 박스 + 권역 확대 알림 신청 버튼 표시
-        showErr("주소 검색으로 배송 가능 지역을 확인해 주세요.");
+        showErr("[주소 검색]으로 정확한 도로명 주소를 입력해 주세요.");
         syncRegionNotice();
         markInvalid("bpAddress");
         return false;
@@ -1196,7 +1279,7 @@
         state.step = 1; render(); showErr(DOMAIN_MSG); return;
       }
     }
-    if (ALLOWED_REGIONS.indexOf(payload.region) < 0) { state.step = 2; render(); syncRegionNotice(); if (payload.region !== REGION_OTHER) showErr("주소 검색으로 배송 가능 지역을 확인해 주세요."); return; }
+    if (ALLOWED_REGIONS.indexOf(payload.region) < 0) { state.step = 2; render(); syncRegionNotice(); if (payload.region !== REGION_OTHER) showErr("[주소 검색]으로 정확한 도로명 주소를 입력해 주세요."); return; }
 
     state.submitting = true;
     state.error = "";
@@ -1295,6 +1378,7 @@
     state.manager = "";
     state.contact = "";
     state.payment = "";
+    state.progressMode = PROGRESS_MODE_DEFAULT;
     state.request = "";
     state.sticker = false;
     state.stickerLines = ["", "", "", ""];
